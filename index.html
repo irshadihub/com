@@ -74,6 +74,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="triggerPwaInstall()" class="pwa-install-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 shadow transition cursor-pointer">
+                    <i class="fa-solid fa-download mr-1"></i>Install App
+                </button>
+
                 <button type="button" onclick="shareEntireHub()" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white/15 hover:bg-white/25 text-amber-300 border border-amber-400/40 transition cursor-pointer">
                     <i class="fa-solid fa-share-nodes mr-1"></i>Share Site
                 </button>
@@ -138,6 +142,7 @@
             <button type="button" onclick="navigateTo('tuition'); toggleMobileDrawer();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-700 hover:bg-orange-50 cursor-pointer">📚 <span class="i18n-tuition">Sinhala Tuition</span></button>
             <button type="button" onclick="navigateTo('dawah'); toggleMobileDrawer();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 hover:bg-emerald-50 cursor-pointer">🕌 <span class="i18n-dawah">Irshadi Da'wah</span></button>
             <button type="button" onclick="navigateTo('about'); toggleMobileDrawer();" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">📞 <span class="i18n-about">About &amp; Contact</span></button>
+            <button type="button" onclick="triggerPwaInstall(); toggleMobileDrawer();" class="pwa-install-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 cursor-pointer">📲 Install App</button>
         </div>
     </header>
 
@@ -652,8 +657,9 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-                    <h2 class="text-lg font-black text-slate-900 mb-4">Upload Image &amp; Publish New Update</h2>
+                    <h2 id="upd-form-heading" class="text-lg font-black text-slate-900 mb-4">Upload Image &amp; Publish New Update</h2>
                     <form id="update-editor-form" class="space-y-4">
+                        <input type="hidden" id="edit-upd-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Update Title</label>
@@ -677,7 +683,10 @@
                             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Update Details</label>
                             <textarea id="upd-desc" rows="2" required placeholder="Details..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 text-amber-300 font-extrabold text-xs cursor-pointer">Publish Update</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="upd-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-slate-900 text-amber-300 font-extrabold text-xs cursor-pointer">Publish Update</button>
+                            <button id="upd-cancel-btn" type="button" onclick="resetUpdateForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-updates-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
@@ -686,8 +695,9 @@
             <!-- 2. DIGITAL SERVICE ADMIN -->
             <div id="adm-panel-digital_adm" style="display:none;" class="space-y-8">
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm">
-                    <h2 class="text-lg font-black text-blue-950 mb-4">Upload Completed Work (By Digital Field)</h2>
+                    <h2 id="dw-form-heading" class="text-lg font-black text-blue-950 mb-4">Upload Completed Work (By Digital Field)</h2>
                     <form id="adm-work-form" class="space-y-4">
+                        <input type="hidden" id="edit-dw-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Work Title</label>
@@ -708,21 +718,25 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Completed Work Image</label>
-                            <input id="dw-image-file" type="file" accept="image/*" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Completed Work Image <span class="text-[10px] font-normal text-slate-400">(Optional when editing)</span></label>
+                            <input id="dw-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Short Description</label>
                             <textarea id="dw-desc" rows="2" placeholder="Details about this work..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Completed Work</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="dw-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Completed Work</button>
+                            <button id="dw-cancel-btn" type="button" onclick="resetWorkForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-works-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm">
-                    <h2 class="text-lg font-black text-blue-950 mb-4">Upload Customer Feedback (With Image)</h2>
+                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-4">Upload Customer Feedback (With Image)</h2>
                     <form id="adm-fb-form" class="space-y-4">
+                        <input type="hidden" id="edit-dfb-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Name</label>
@@ -738,14 +752,17 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image</label>
-                            <input id="dfb-image-file" type="file" accept="image/*" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-400">(Optional when editing)</span></label>
+                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
                         <div>
                             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Note (Optional)</label>
                             <input id="dfb-comment" type="text" placeholder="Short feedback note..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Customer Feedback</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="dfb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Customer Feedback</button>
+                            <button id="dfb-cancel-btn" type="button" onclick="resetFeedbackForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-fb-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
@@ -754,8 +771,9 @@
             <!-- 3. TUITION ADMIN -->
             <div id="adm-panel-tuition_adm" style="display:none;" class="space-y-8">
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-orange-200 shadow-sm">
-                    <h2 class="text-lg font-black text-orange-950 mb-4">Update Conducted Class Picture</h2>
+                    <h2 id="tcls-form-heading" class="text-lg font-black text-orange-950 mb-4">Update Conducted Class Picture</h2>
                     <form id="adm-class-form" class="space-y-4">
+                        <input type="hidden" id="edit-tcls-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Class Title / Batch</label>
@@ -767,17 +785,21 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Class Photo</label>
-                            <input id="tcls-image-file" type="file" accept="image/*" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Class Photo <span class="text-[10px] font-normal text-slate-400">(Optional when editing)</span></label>
+                            <input id="tcls-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs cursor-pointer">Add Conducted Class Photo</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="tcls-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs cursor-pointer">Add Conducted Class Photo</button>
+                            <button id="tcls-cancel-btn" type="button" onclick="resetClassForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-classes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-orange-200 shadow-sm">
-                    <h2 class="text-lg font-black text-orange-950 mb-4">Update Institute Name List (With Picture &amp; Details)</h2>
+                    <h2 id="tinst-form-heading" class="text-lg font-black text-orange-950 mb-4">Update Institute Name List (With Picture &amp; Details)</h2>
                     <form id="adm-inst-form" class="space-y-4">
+                        <input type="hidden" id="edit-tinst-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Institute Name</label>
@@ -796,7 +818,10 @@
                             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Institute Details</label>
                             <textarea id="tinst-desc" rows="2" required placeholder="Grades taught, facilities, or class details..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs cursor-pointer">Save Institute</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="tinst-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs cursor-pointer">Save Institute</button>
+                            <button id="tinst-cancel-btn" type="button" onclick="resetInstituteForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-institutes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
@@ -805,8 +830,9 @@
             <!-- 4. DA'WAH ADMIN -->
             <div id="adm-panel-dawah_adm" style="display:none;" class="space-y-8">
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm">
-                    <h2 class="text-lg font-black text-emerald-950 mb-4">Upload Recent Bayan &amp; Details (With Image)</h2>
+                    <h2 id="dwb-form-heading" class="text-lg font-black text-emerald-950 mb-4">Upload Recent Bayan &amp; Details (With Image)</h2>
                     <form id="adm-bayan-form" class="space-y-4">
+                        <input type="hidden" id="edit-dwb-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bayan Title</label>
@@ -825,7 +851,10 @@
                             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bayan Summary &amp; Details</label>
                             <textarea id="dwb-desc" rows="2" required placeholder="Key points or details..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
                         </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">Publish Bayan</button>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="dwb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">Publish Bayan</button>
+                            <button id="dwb-cancel-btn" type="button" onclick="resetBayanForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
                     </form>
                     <div id="adm-bayans-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
@@ -926,6 +955,26 @@
         </div>
     </div>
 
+    <!-- PWA Install Guide Modal (Fallback for iOS / In-App Browsers) -->
+    <div id="pwa-install-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closePwaInstallModal()">
+        <div class="max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-400 p-6 space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900">Install Irshadi Hub App</h3>
+                        <p class="text-xs text-slate-500">Add to your Home Screen / Desktop</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePwaInstallModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-lg cursor-pointer">&times;</button>
+            </div>
+            <div id="pwa-install-instructions" class="text-xs sm:text-sm text-slate-700 space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200"></div>
+            <button type="button" onclick="closePwaInstallModal()" class="w-full py-3 rounded-xl bg-slate-900 text-amber-300 font-extrabold text-xs cursor-pointer">Got It</button>
+        </div>
+    </div>
+
     <!-- Persistent Footer -->
     <footer class="bg-slate-950 text-white py-10 px-4 sm:px-6 lg:px-8 mt-auto border-t-4 border-amber-400/60">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
@@ -939,6 +988,7 @@
                 <button type="button" onclick="navigateTo('tuition')" class="hover:text-orange-400 cursor-pointer">Tuition</button>
                 <button type="button" onclick="navigateTo('dawah')" class="hover:text-emerald-400 cursor-pointer">Da'wah</button>
                 <button type="button" onclick="navigateTo('about')" class="hover:text-amber-300 cursor-pointer">About &amp; Contact</button>
+                <button type="button" onclick="triggerPwaInstall()" class="pwa-install-btn text-emerald-400 hover:underline cursor-pointer">Install App</button>
                 <button type="button" onclick="shareEntireHub()" class="text-amber-300 hover:underline cursor-pointer">Share Site</button>
             </div>
             <div class="text-xs text-slate-400">
@@ -1164,6 +1214,22 @@
                     await supabaseClient.from(tableName).insert([rowObj]);
                 } catch (_) {}
             }
+        }
+
+        async function updateRowInCloud(tableName, storageKey, id, updatedFields) {
+            const current = safeGet(storageKey, []);
+            const idx = current.findIndex(item => String(item.id) === String(id));
+            if (idx === -1) return null;
+            const merged = { ...current[idx], ...updatedFields };
+            current[idx] = merged;
+            safeSet(storageKey, current);
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
+                } catch (_) {}
+            }
+            return merged;
         }
 
         async function deleteRowFromCloud(tableName, storageKey, id) {
@@ -1521,29 +1587,63 @@
                         ${u.image_url ? `<img src="${escapeAttr(u.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">` : ''}
                         <div class="min-w-0">
                             <p class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(u.title)}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(getItemShareUrl('update', u.id))}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(u.category)}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteById('ih_updates', '${KEYS.updates}', '${escapeAttr(u.id)}', renderUpdates)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editUpdateItem('${escapeAttr(u.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_updates', '${KEYS.updates}', '${escapeAttr(u.id)}', renderUpdates)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('') : `<p class="text-xs text-slate-500">No updates yet.</p>`;
+        }
+
+        function editUpdateItem(id) {
+            const u = safeGet(KEYS.updates, []).find(i => String(i.id) === String(id));
+            if (!u) return;
+            document.getElementById('edit-upd-id').value = u.id;
+            document.getElementById('upd-title').value = u.title || '';
+            document.getElementById('upd-category').value = u.category || 'General';
+            document.getElementById('upd-desc').value = u.description || '';
+            document.getElementById('upd-form-heading').textContent = 'Edit Update';
+            document.getElementById('upd-submit-btn').textContent = 'Save Changes';
+            document.getElementById('upd-cancel-btn').style.display = 'inline-block';
+            document.getElementById('update-editor-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetUpdateForm() {
+            document.getElementById('update-editor-form').reset();
+            document.getElementById('edit-upd-id').value = '';
+            document.getElementById('upd-form-heading').textContent = 'Upload Image & Publish New Update';
+            document.getElementById('upd-submit-btn').textContent = 'Publish Update';
+            document.getElementById('upd-cancel-btn').style.display = 'none';
         }
 
         document.getElementById('update-editor-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-upd-id').value;
             const file = document.getElementById('upd-image-file').files[0];
             const imageUrl = file ? await uploadImageToCloudOrDataUrl(file, 'updates') : '';
-            await insertRowToCloud('ih_updates', KEYS.updates, {
-                id: 'upd_' + Date.now(),
+            const payload = {
                 title: document.getElementById('upd-title').value.trim(),
                 category: document.getElementById('upd-category').value,
-                description: document.getElementById('upd-desc').value.trim(),
-                image_url: imageUrl
-            });
-            document.getElementById('update-editor-form').reset();
+                description: document.getElementById('upd-desc').value.trim()
+            };
+            if (editId) {
+                if (imageUrl) payload.image_url = imageUrl;
+                await updateRowInCloud('ih_updates', KEYS.updates, editId, payload);
+                showToast('Update edited & saved!');
+            } else {
+                await insertRowToCloud('ih_updates', KEYS.updates, {
+                    id: 'upd_' + Date.now(),
+                    ...payload,
+                    image_url: imageUrl
+                });
+                showToast('Update published & saved!');
+            }
+            resetUpdateForm();
             renderUpdates();
-            showToast('Update published & saved!');
         });
 
         function populateServiceFieldSelects() {
@@ -1602,7 +1702,10 @@
                             <p class="text-[11px] text-blue-700 truncate">${escapeHtml(w.field)}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteById('ih_digital_works', '${KEYS.works}', '${escapeAttr(w.id)}', renderDigitalWorks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editWorkItem('${escapeAttr(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_digital_works', '${KEYS.works}', '${escapeAttr(w.id)}', renderDigitalWorks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('') : '';
         }
@@ -1612,22 +1715,56 @@
             renderDigitalWorks();
         }
 
+        function editWorkItem(id) {
+            const w = safeGet(KEYS.works, []).find(i => String(i.id) === String(id));
+            if (!w) return;
+            document.getElementById('edit-dw-id').value = w.id;
+            document.getElementById('dw-title').value = w.title || '';
+            document.getElementById('dw-field').value = w.field || DIGITAL_FIELDS[0].name;
+            document.getElementById('dw-desc').value = w.description || '';
+            document.getElementById('dw-form-heading').textContent = 'Edit Completed Work';
+            document.getElementById('dw-submit-btn').textContent = 'Save Work Changes';
+            document.getElementById('dw-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-work-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetWorkForm() {
+            document.getElementById('adm-work-form').reset();
+            document.getElementById('edit-dw-id').value = '';
+            document.getElementById('dw-form-heading').textContent = 'Upload Completed Work (By Digital Field)';
+            document.getElementById('dw-submit-btn').textContent = 'Publish Completed Work';
+            document.getElementById('dw-cancel-btn').style.display = 'none';
+        }
+
         document.getElementById('adm-work-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-dw-id').value;
             const file = document.getElementById('dw-image-file').files[0];
-            if (!file) return;
-            const imgUrl = await uploadImageToCloudOrDataUrl(file, 'works');
-            await insertRowToCloud('ih_digital_works', KEYS.works, {
-                id: 'dw_' + Date.now(),
+            if (!editId && !file) {
+                showToast('Please select a work image!');
+                return;
+            }
+            const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'works') : '';
+            const payload = {
                 title: document.getElementById('dw-title').value.trim(),
                 field: document.getElementById('dw-field').value,
-                description: document.getElementById('dw-desc').value.trim(),
-                image_url: imgUrl
-            });
-            document.getElementById('adm-work-form').reset();
+                description: document.getElementById('dw-desc').value.trim()
+            };
+            if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
+                await updateRowInCloud('ih_digital_works', KEYS.works, editId, payload);
+                showToast('Completed work updated!');
+            } else {
+                await insertRowToCloud('ih_digital_works', KEYS.works, {
+                    id: 'dw_' + Date.now(),
+                    ...payload,
+                    image_url: imgUrl
+                });
+                showToast('Completed work published & saved!');
+            }
+            resetWorkForm();
             renderDigitalWorks();
-            showToast('Completed work published & saved!');
         });
 
         function renderDigitalFeedbacks() {
@@ -1653,27 +1790,64 @@
                             <p class="text-[11px] text-slate-500 truncate">${escapeHtml(fb.comment || '')}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteById('ih_digital_feedbacks', '${KEYS.feedbacks}', '${escapeAttr(fb.id)}', renderDigitalFeedbacks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editFeedbackItem('${escapeAttr(fb.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_digital_feedbacks', '${KEYS.feedbacks}', '${escapeAttr(fb.id)}', renderDigitalFeedbacks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('') : '';
+        }
+
+        function editFeedbackItem(id) {
+            const fb = safeGet(KEYS.feedbacks, []).find(i => String(i.id) === String(id));
+            if (!fb) return;
+            document.getElementById('edit-dfb-id').value = fb.id;
+            document.getElementById('dfb-name').value = fb.client_name || '';
+            document.getElementById('dfb-rating').value = String(fb.rating || 5);
+            document.getElementById('dfb-comment').value = fb.comment || '';
+            document.getElementById('dfb-form-heading').textContent = 'Edit Customer Feedback';
+            document.getElementById('dfb-submit-btn').textContent = 'Save Feedback Changes';
+            document.getElementById('dfb-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-fb-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFeedbackForm() {
+            document.getElementById('adm-fb-form').reset();
+            document.getElementById('edit-dfb-id').value = '';
+            document.getElementById('dfb-form-heading').textContent = 'Upload Customer Feedback (With Image)';
+            document.getElementById('dfb-submit-btn').textContent = 'Publish Customer Feedback';
+            document.getElementById('dfb-cancel-btn').style.display = 'none';
         }
 
         document.getElementById('adm-fb-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-dfb-id').value;
             const file = document.getElementById('dfb-image-file').files[0];
-            if (!file) return;
-            const imgUrl = await uploadImageToCloudOrDataUrl(file, 'feedbacks');
-            await insertRowToCloud('ih_digital_feedbacks', KEYS.feedbacks, {
-                id: 'dfb_' + Date.now(),
+            if (!editId && !file) {
+                showToast('Please select a feedback image!');
+                return;
+            }
+            const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'feedbacks') : '';
+            const payload = {
                 client_name: document.getElementById('dfb-name').value.trim(),
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
-                comment: document.getElementById('dfb-comment').value.trim(),
-                image_url: imgUrl
-            });
-            document.getElementById('adm-fb-form').reset();
+                comment: document.getElementById('dfb-comment').value.trim()
+            };
+            if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
+                await updateRowInCloud('ih_digital_feedbacks', KEYS.feedbacks, editId, payload);
+                showToast('Customer feedback updated!');
+            } else {
+                await insertRowToCloud('ih_digital_feedbacks', KEYS.feedbacks, {
+                    id: 'dfb_' + Date.now(),
+                    ...payload,
+                    image_url: imgUrl
+                });
+                showToast('Customer feedback published & saved!');
+            }
+            resetFeedbackForm();
             renderDigitalFeedbacks();
-            showToast('Customer feedback published & saved!');
         });
 
         function scrollToServiceRequest(fieldName, prefillNote = '') {
@@ -1714,7 +1888,10 @@
                             <p class="text-[11px] text-orange-700 truncate">${escapeHtml(c.meta)}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteById('ih_tuition_classes', '${KEYS.classes}', '${escapeAttr(c.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editClassItem('${escapeAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_tuition_classes', '${KEYS.classes}', '${escapeAttr(c.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('');
 
@@ -1737,43 +1914,110 @@
                         <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(i.name)}</p>
                         <p class="text-[11px] text-slate-500 truncate">${escapeHtml(i.location)}</p>
                     </div>
-                    <button type="button" onclick="deleteById('ih_tuition_institutes', '${KEYS.institutes}', '${escapeAttr(i.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editInstituteItem('${escapeAttr(i.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_tuition_institutes', '${KEYS.institutes}', '${escapeAttr(i.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function editClassItem(id) {
+            const c = safeGet(KEYS.classes, []).find(i => String(i.id) === String(id));
+            if (!c) return;
+            document.getElementById('edit-tcls-id').value = c.id;
+            document.getElementById('tcls-title').value = c.title || '';
+            document.getElementById('tcls-meta').value = c.meta || '';
+            document.getElementById('tcls-form-heading').textContent = 'Edit Conducted Class Photo';
+            document.getElementById('tcls-submit-btn').textContent = 'Save Class Changes';
+            document.getElementById('tcls-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-class-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetClassForm() {
+            document.getElementById('adm-class-form').reset();
+            document.getElementById('edit-tcls-id').value = '';
+            document.getElementById('tcls-form-heading').textContent = 'Update Conducted Class Picture';
+            document.getElementById('tcls-submit-btn').textContent = 'Add Conducted Class Photo';
+            document.getElementById('tcls-cancel-btn').style.display = 'none';
         }
 
         document.getElementById('adm-class-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-tcls-id').value;
             const file = document.getElementById('tcls-image-file').files[0];
-            if (!file) return;
-            const imgUrl = await uploadImageToCloudOrDataUrl(file, 'classes');
-            await insertRowToCloud('ih_tuition_classes', KEYS.classes, {
-                id: 'tcls_' + Date.now(),
+            if (!editId && !file) {
+                showToast('Please select a class photo!');
+                return;
+            }
+            const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'classes') : '';
+            const payload = {
                 title: document.getElementById('tcls-title').value.trim(),
-                meta: document.getElementById('tcls-meta').value.trim(),
-                image_url: imgUrl
-            });
-            document.getElementById('adm-class-form').reset();
+                meta: document.getElementById('tcls-meta').value.trim()
+            };
+            if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
+                await updateRowInCloud('ih_tuition_classes', KEYS.classes, editId, payload);
+                showToast('Conducted class updated!');
+            } else {
+                await insertRowToCloud('ih_tuition_classes', KEYS.classes, {
+                    id: 'tcls_' + Date.now(),
+                    ...payload,
+                    image_url: imgUrl
+                });
+                showToast('Conducted class photo added & saved!');
+            }
+            resetClassForm();
             renderTuitionData();
-            showToast('Conducted class photo added & saved!');
         });
+
+        function editInstituteItem(id) {
+            const inst = safeGet(KEYS.institutes, []).find(i => String(i.id) === String(id));
+            if (!inst) return;
+            document.getElementById('edit-tinst-id').value = inst.id;
+            document.getElementById('tinst-name').value = inst.name || '';
+            document.getElementById('tinst-loc').value = inst.location || '';
+            document.getElementById('tinst-desc').value = inst.description || '';
+            document.getElementById('tinst-form-heading').textContent = 'Edit Institute Details';
+            document.getElementById('tinst-submit-btn').textContent = 'Save Institute Changes';
+            document.getElementById('tinst-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-inst-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetInstituteForm() {
+            document.getElementById('adm-inst-form').reset();
+            document.getElementById('edit-tinst-id').value = '';
+            document.getElementById('tinst-form-heading').textContent = 'Update Institute Name List (With Picture & Details)';
+            document.getElementById('tinst-submit-btn').textContent = 'Save Institute';
+            document.getElementById('tinst-cancel-btn').style.display = 'none';
+        }
 
         document.getElementById('adm-inst-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-tinst-id').value;
             const file = document.getElementById('tinst-image-file').files[0];
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'institutes') : '';
-            await insertRowToCloud('ih_tuition_institutes', KEYS.institutes, {
-                id: 'tinst_' + Date.now(),
+            const payload = {
                 name: document.getElementById('tinst-name').value.trim(),
                 location: document.getElementById('tinst-loc').value.trim(),
-                description: document.getElementById('tinst-desc').value.trim(),
-                image_url: imgUrl
-            });
-            document.getElementById('adm-inst-form').reset();
+                description: document.getElementById('tinst-desc').value.trim()
+            };
+            if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
+                await updateRowInCloud('ih_tuition_institutes', KEYS.institutes, editId, payload);
+                showToast('Institute updated!');
+            } else {
+                await insertRowToCloud('ih_tuition_institutes', KEYS.institutes, {
+                    id: 'tinst_' + Date.now(),
+                    ...payload,
+                    image_url: imgUrl
+                });
+                showToast('Institute saved!');
+            }
+            resetInstituteForm();
             renderTuitionData();
-            showToast('Institute saved!');
         });
 
         function renderRecentBayans() {
@@ -1799,26 +2043,60 @@
                             <p class="text-[11px] text-emerald-700 truncate">${escapeHtml(b.meta)}</p>
                         </div>
                     </div>
-                    <button type="button" onclick="deleteById('ih_dawah_bayans', '${KEYS.bayans}', '${escapeAttr(b.id)}', renderRecentBayans)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold shrink-0 cursor-pointer">Delete</button>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="editBayanItem('${escapeAttr(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                        <button type="button" onclick="deleteById('ih_dawah_bayans', '${KEYS.bayans}', '${escapeAttr(b.id)}', renderRecentBayans)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        function editBayanItem(id) {
+            const b = safeGet(KEYS.bayans, []).find(i => String(i.id) === String(id));
+            if (!b) return;
+            document.getElementById('edit-dwb-id').value = b.id;
+            document.getElementById('dwb-title').value = b.title || '';
+            document.getElementById('dwb-meta').value = b.meta || '';
+            document.getElementById('dwb-desc').value = b.description || '';
+            document.getElementById('dwb-form-heading').textContent = 'Edit Recent Bayan & Details';
+            document.getElementById('dwb-submit-btn').textContent = 'Save Bayan Changes';
+            document.getElementById('dwb-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-bayan-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetBayanForm() {
+            document.getElementById('adm-bayan-form').reset();
+            document.getElementById('edit-dwb-id').value = '';
+            document.getElementById('dwb-form-heading').textContent = 'Upload Recent Bayan & Details (With Image)';
+            document.getElementById('dwb-submit-btn').textContent = 'Publish Bayan';
+            document.getElementById('dwb-cancel-btn').style.display = 'none';
         }
 
         document.getElementById('adm-bayan-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-dwb-id').value;
             const file = document.getElementById('dwb-image-file').files[0];
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'bayans') : '';
-            await insertRowToCloud('ih_dawah_bayans', KEYS.bayans, {
-                id: 'dwb_' + Date.now(),
+            const payload = {
                 title: document.getElementById('dwb-title').value.trim(),
                 meta: document.getElementById('dwb-meta').value.trim(),
-                description: document.getElementById('dwb-desc').value.trim(),
-                image_url: imgUrl
-            });
-            document.getElementById('adm-bayan-form').reset();
+                description: document.getElementById('dwb-desc').value.trim()
+            };
+            if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
+                await updateRowInCloud('ih_dawah_bayans', KEYS.bayans, editId, payload);
+                showToast('Recent bayan updated!');
+            } else {
+                await insertRowToCloud('ih_dawah_bayans', KEYS.bayans, {
+                    id: 'dwb_' + Date.now(),
+                    ...payload,
+                    image_url: imgUrl
+                });
+                showToast('Recent bayan published & saved!');
+            }
+            resetBayanForm();
             renderRecentBayans();
-            showToast('Recent bayan published & saved!');
         });
 
         function renderSiteFiles() {
@@ -2185,6 +2463,76 @@
         })();
     </script>
 <script>
+  let deferredInstallPrompt = null;
+
+  function isAppInstalledMode() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+
+  function updateInstallButtonsState() {
+    const installed = isAppInstalledMode();
+    document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
+      if (installed) {
+        btn.style.display = 'none';
+      }
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
+      btn.style.display = '';
+    });
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButtonsState();
+    if (typeof showToast === 'function') {
+      showToast('Irshadi Hub App installed!');
+    }
+  });
+
+  async function triggerPwaInstall() {
+    if (isAppInstalledMode()) {
+      if (typeof showToast === 'function') showToast('App is already installed!');
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    // Fallback instructions for Safari (iOS) or browsers that require manual menu install
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const box = document.getElementById('pwa-install-instructions');
+    if (box) {
+      box.innerHTML = isIOS
+        ? `<p><strong>1.</strong> Tap the <strong>Share</strong> icon (<i class="fa-solid fa-arrow-up-from-bracket text-blue-600"></i>) in Safari's toolbar.</p>
+           <p><strong>2.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
+           <p><strong>3.</strong> Tap <strong>"Add"</strong> in the top-right corner to install <strong>Irshadi Hub</strong>.</p>`
+        : `<p><strong>1.</strong> Open your browser menu (<strong>⋮</strong> or <strong>⋯</strong> in the top corner).</p>
+           <p><strong>2.</strong> Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+           <p><strong>3.</strong> Confirm to install <strong>Irshadi Hub</strong> on your device.</p>`;
+    }
+    const modal = document.getElementById('pwa-install-modal');
+    if (modal) modal.style.display = 'flex';
+  }
+
+  function closePwaInstallModal() {
+    const modal = document.getElementById('pwa-install-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  window.addEventListener('DOMContentLoaded', updateInstallButtonsState);
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js')
