@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Irshadi Hub | Mr. M.U.M. Noushad Irshadi</title>
 
+    <!-- Open Graph Meta Tags for WhatsApp / Social Share -->
+    <meta property="og:site_name" content="Irshadi Hub">
+    <meta property="og:title" content="Irshadi Hub | Mr. M.U.M. Noushad Irshadi">
+    <meta property="og:description" content="Digital Service • Sinhala Tuition Class • Irshadi Da'wah">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="My Pic.jpeg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@700;800;900&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,6 +48,9 @@
         }
         .rainbow-strip {
             background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981, #f59e0b, #f97316, #ec4899);
+        }
+        .long-post-body {
+            white-space: pre-line;
         }
     </style>
 <link rel="manifest" href="manifest.json">
@@ -145,7 +155,6 @@
     <!-- 1. HOME PAGE VIEW                                                     -->
     <!-- ===================================================================== -->
     <main id="page-home" class="page-section flex-1">
-        <!-- Colorful Hero with Name, Qualifications & Attached Picture -->
         <section class="colorful-hub-bg text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-400/70">
             <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                 <div class="md:col-span-8 text-center md:text-left space-y-4">
@@ -225,7 +234,7 @@
                         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-700 text-white flex items-center justify-center text-2xl mb-5 shadow-md group-hover:scale-105 transition">🕌</div>
                         <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider mb-3">Green • Separate Da'wah Space</span>
                         <h2 id="card-dawah-title" class="text-2xl font-extrabold text-emerald-950 mb-2.5">Irshadi Da'wah</h2>
-                        <p id="card-dawah-desc" class="text-sm text-slate-600 leading-relaxed">Recent bayans with photos, articles, reminders &amp; Q&amp;A in a dedicated space separate from commercial work.</p>
+                        <p id="card-dawah-desc" class="text-sm text-slate-600 leading-relaxed">YouTube videos, photos, long Islamic articles, reminders &amp; Q&amp;A in a dedicated space separate from commercial work.</p>
                     </div>
                     <div class="mt-7 pt-4 border-t border-emerald-100 flex items-center justify-between text-emerald-700 font-extrabold text-sm">
                         <span class="i18n-open-page">Open Section</span>
@@ -459,7 +468,7 @@
                         <h1 id="dawah-page-heading" class="text-3xl sm:text-4xl font-black flex items-center gap-3">
                             <span>🕌</span> <span>Irshadi Da'wah</span>
                         </h1>
-                        <p id="dawah-page-sub" class="text-sm text-emerald-100 mt-1">Recent Bayans with Images • Articles • Reminders • YouTube &amp; Telegram • Q&amp;A</p>
+                        <p id="dawah-page-sub" class="text-sm text-emerald-100 mt-1">YouTube Videos • Photos • Long Islamic Articles &amp; Reminders • Q&amp;A</p>
                     </div>
 
                     <div class="flex items-center gap-1.5 bg-emerald-950/70 p-1.5 rounded-2xl border border-emerald-400/30 w-fit">
@@ -472,6 +481,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">
+            <!-- Daily Reminder -->
             <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-3xl p-6 sm:p-7">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block mb-1">
                     <i class="fa-solid fa-leaf mr-1"></i> Daily Islamic Reminder
@@ -479,21 +489,31 @@
                 <p id="dawah-reminder-text" class="text-base sm:text-lg font-bold text-emerald-950 leading-relaxed"></p>
             </div>
 
+            <!-- YouTube Videos, Bayans & Long Islamic Posts -->
             <div>
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">Recent Sessions &amp; Bayans</span>
-                <h2 class="text-2xl font-extrabold text-emerald-950 mb-5">Recent Bayans &amp; Details</h2>
-                <div id="dawah-recent-bayans-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">YouTube Videos, Photos &amp; Long Islamic Posts</span>
+                        <h2 class="text-2xl font-extrabold text-emerald-950">Recent Bayans, Videos &amp; Islamic Articles</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setDawahFilter('All')" data-dw-filter="All" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer">All</button>
+                        <button type="button" onclick="setDawahFilter('Video')" data-dw-filter="Video" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">YouTube Videos</button>
+                        <button type="button" onclick="setDawahFilter('Article')" data-dw-filter="Article" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">Long Posts &amp; Photos</button>
+                    </div>
+                </div>
+                <div id="dawah-recent-bayans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-3xl border border-emerald-200 shadow-sm">
-                    <h2 class="text-2xl font-extrabold text-emerald-950 mb-4">Da'wah Articles</h2>
+                    <h2 class="text-2xl font-extrabold text-emerald-950 mb-4">Featured Da'wah Reflections</h2>
                     <div id="dawah-articles-list" class="space-y-4"></div>
                 </div>
 
                 <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-3xl border border-emerald-200 shadow-sm flex flex-col justify-between">
                     <div>
-                        <h2 class="text-2xl font-extrabold text-emerald-950 mb-4">Short Bayans &amp; Channels</h2>
+                        <h2 class="text-2xl font-extrabold text-emerald-950 mb-4">Short Reminders &amp; Channels</h2>
                         <div id="dawah-bayans-list" class="space-y-3 mb-6"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-emerald-100">
@@ -580,7 +600,7 @@
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <h1 class="text-2xl font-black text-slate-900">Admin Customizer Login</h1>
-                <p class="text-xs text-slate-500 mt-1">Customize full site, upload images &amp; manage files.</p>
+                <p class="text-xs text-slate-500 mt-1">Customize full site, upload images, YouTube links &amp; Islamic posts.</p>
             </div>
 
             <form id="admin-login-form" class="space-y-4">
@@ -615,7 +635,7 @@
                 <button type="button" data-adm-tab="home_updates" onclick="switchAdminTab('home_updates')" class="adm-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">Home &amp; Updates</button>
                 <button type="button" data-adm-tab="digital_adm" onclick="switchAdminTab('digital_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-blue-700 hover:bg-blue-50 text-xs font-extrabold cursor-pointer">Digital (Works &amp; Feedback)</button>
                 <button type="button" data-adm-tab="tuition_adm" onclick="switchAdminTab('tuition_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-orange-700 hover:bg-orange-50 text-xs font-extrabold cursor-pointer">Tuition (Classes &amp; Institutes)</button>
-                <button type="button" data-adm-tab="dawah_adm" onclick="switchAdminTab('dawah_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">Da'wah (Bayans)</button>
+                <button type="button" data-adm-tab="dawah_adm" onclick="switchAdminTab('dawah_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">Da'wah (YouTube &amp; Long Posts)</button>
                 <button type="button" data-adm-tab="customize_adm" onclick="switchAdminTab('customize_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-purple-700 hover:bg-purple-50 text-xs font-extrabold cursor-pointer">Full Page Customize</button>
                 <button type="button" data-adm-tab="files_adm" onclick="switchAdminTab('files_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-xs font-extrabold cursor-pointer">Site Files</button>
             </div>
@@ -822,32 +842,43 @@
                 </div>
             </div>
 
-            <!-- 4. DA'WAH ADMIN -->
+            <!-- 4. DA'WAH ADMIN (YOUTUBE VIDEO + PHOTO + LONG ISLAMIC POSTS) -->
             <div id="adm-panel-dawah_adm" style="display:none;" class="space-y-8">
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm">
-                    <h2 id="dwb-form-heading" class="text-lg font-black text-emerald-950 mb-4">Upload Recent Bayan &amp; Details (With Image)</h2>
+                    <h2 id="dwb-form-heading" class="text-lg font-black text-emerald-950 mb-1">Upload Da'wah YouTube Video, Photo &amp; Long Islamic Post</h2>
+                    <p class="text-xs text-slate-500 mb-4">YouTube link போட்டால் வீடியோவாகத் தெரியும்; கீழே எவ்வளவு பெரிய இஸ்லாமியக் கருத்தையும் / கட்டுரையும் தாராளமாக எழுதலாம்.</p>
+
                     <form id="adm-bayan-form" class="space-y-4">
                         <input type="hidden" id="edit-dwb-id">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bayan Title</label>
-                                <input id="dwb-title" type="text" required placeholder="e.g. Friday Bayan / Youth Reminder" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Title (தலைப்பு)</label>
+                                <input id="dwb-title" type="text" required placeholder="e.g. பயான் தலைப்பு அல்லது இஸ்லாமியக் கருத்து தலைப்பு" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Language / Venue</label>
-                                <input id="dwb-meta" type="text" required placeholder="e.g. Tamil / Sinhala / English • Masjid" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Category / Language / Venue</label>
+                                <input id="dwb-meta" type="text" required placeholder="e.g. YouTube Bayan • தமிழ் / Sinhala / Masjid" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bayan Photo / Poster (Optional)</label>
-                            <input id="dwb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">YouTube Video Link (Optional)</label>
+                                <input id="dwb-youtube-url" type="url" placeholder="https://youtu.be/... or https://youtube.com/watch?v=..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Photo / Poster Image (Optional)</label>
+                                <input id="dwb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            </div>
                         </div>
+
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Bayan Summary &amp; Details</label>
-                            <textarea id="dwb-desc" rows="2" required placeholder="Key points or details..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Long Islamic Post / Article / Details (கீழே நிறைய Text எழுதலாம்)</label>
+                            <textarea id="dwb-desc" rows="7" required placeholder="இங்கு குர்ஆன் / ஹதீஸ் குறிப்புகள், பயான் சுருக்கம், அல்லது எவ்வளவு பெரிய இஸ்லாமியக் கட்டுரையையும் பாராகிராஃப் பிரித்து எழுதலாம்..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
                         </div>
+
                         <div class="flex flex-wrap gap-2">
-                            <button id="dwb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">Publish Bayan</button>
+                            <button id="dwb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">Publish Da'wah Post / Video</button>
                             <button id="dwb-cancel-btn" type="button" onclick="resetBayanForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
                         </div>
                     </form>
@@ -920,9 +951,9 @@
         </div>
     </section>
 
-    <!-- HD Lightbox Modal -->
-    <div id="lightbox-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="closeLightbox()">
-        <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col" onclick="event.stopPropagation()">
+    <!-- HD Lightbox & Video / Full Article Modal -->
+    <div id="lightbox-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 overflow-y-auto" onclick="closeLightbox()">
+        <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-3.5 bg-slate-950 text-white">
                 <div class="min-w-0 pr-3">
                     <span id="lb-tag" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 block"></span>
@@ -930,12 +961,20 @@
                 </div>
                 <button type="button" onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-amber-400 flex items-center justify-center text-lg shrink-0 cursor-pointer">&times;</button>
             </div>
-            <div class="bg-slate-950 flex items-center justify-center">
-                <img id="lb-img" src="" alt="" class="w-full max-h-[62vh] object-contain">
+
+            <!-- YouTube Embed Container -->
+            <div id="lb-video-wrap" style="display:none;" class="bg-black w-full aspect-video">
+                <iframe id="lb-video-frame" src="" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="p-4 sm:p-5 bg-white border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <p id="lb-desc" class="text-xs text-slate-600 text-center sm:text-left"></p>
-                <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+
+            <!-- Image Container -->
+            <div id="lb-img-wrap" class="bg-slate-950 flex items-center justify-center">
+                <img id="lb-img" src="" alt="" class="w-full max-h-[58vh] object-contain">
+            </div>
+
+            <div class="p-5 sm:p-6 bg-white border-t border-slate-100 space-y-4 max-h-[45vh] overflow-y-auto">
+                <p id="lb-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body"></p>
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
                     <button id="lb-copy-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
                         <i class="fa-solid fa-link mr-1"></i>Copy Link
                     </button>
@@ -950,7 +989,7 @@
         </div>
     </div>
 
-    <!-- PWA Install Guide Modal (Fallback for iOS / In-App Browsers) -->
+    <!-- PWA Install Guide Modal -->
     <div id="pwa-install-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closePwaInstallModal()">
         <div class="max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-emerald-400 p-6 space-y-4" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between">
@@ -1009,6 +1048,7 @@
         const WHATSAPP_NUMBER = '94741764088';
         const ADMIN_EMAIL = 'moulaviushanmohammadnowshar@gmail.com';
         const ADMIN_PASS = ['Irshadi', '4088'].join('');
+        const SITE_NAME = 'Irshadi Hub';
 
         const DIGITAL_FIELDS = [
             { name: 'Web Design', icon: 'fa-code', desc: 'Responsive websites, hubs & clean mobile layouts.' },
@@ -1054,7 +1094,7 @@
                 cardTuitionTitle: 'For Sinhala Tuition Class',
                 cardTuitionDesc: 'Conducted class gallery, institute locations, timetable, online/physical options & student registration.',
                 cardDawahTitle: 'Irshadi Da\'wah',
-                cardDawahDesc: 'Recent bayans with photos, articles, reminders & Q&A in a dedicated space separate from commercial work.'
+                cardDawahDesc: 'YouTube videos, photos, long Islamic articles, reminders & Q&A in a dedicated space separate from commercial work.'
             },
             si: {
                 subtitle: 'ඩිජිටල් • සිංහල පන්ති • දහම් පණිවිඩ',
@@ -1071,7 +1111,7 @@
                 cardTuitionTitle: 'සිංහල උපකාරක පන්තිය',
                 cardTuitionDesc: 'පැවැත්වූ පන්ති ඡායාරූප, ආයතන ලැයිස්තුව, කාලසටහන සහ ලියාපදිංචිය.',
                 cardDawahTitle: 'ඉර්ෂාදි දහම්',
-                cardDawahDesc: 'මෑතකදී පැවැත්වූ බයාන්, ලිපි, මතක් කිරීම් සහ ප්‍රශ්නෝත්තර වෙන් වූ දහම් අංශය.'
+                cardDawahDesc: 'YouTube වීඩියෝ, ඡායාරූප, දීර්ඝ ඉස්ලාමීය ලිපි, මතක් කිරීම් සහ ප්‍රශ්නෝත්තර.'
             },
             ta: {
                 subtitle: 'டிஜிட்டல் • சிங்கள டியூஷன் • தஃவா',
@@ -1088,7 +1128,7 @@
                 cardTuitionTitle: 'சிங்கள டியூஷன் வகுப்பு',
                 cardTuitionDesc: 'நடத்திய வகுப்பு படங்கள், கல்வி நிலையங்கள், கால அட்டவணை & மாணவர் பதிவு.',
                 cardDawahTitle: 'இர்ஷாதி தஃவா',
-                cardDawahDesc: 'சமீபத்திய பயான்கள் (படங்களுடன்), கட்டுரைகள், நினைவூட்டல்கள் & கேள்வி-பதில்.'
+                cardDawahDesc: 'YouTube வீடியோக்கள், படங்கள், நீண்ட இஸ்லாமியக் கட்டுரைகள், நினைவூட்டல்கள் & கேள்வி-பதில்.'
             }
         };
 
@@ -1146,8 +1186,37 @@
         let currentLang = 'en';
         let currentDawahLang = 'ta';
         let activeWorkFilter = 'All';
+        let activeDawahFilter = 'All';
 
         try { document.getElementById('footer-year').textContent = new Date().getFullYear(); } catch (_) {}
+
+        /* --- YouTube URL Helpers --- */
+        function extractYouTubeId(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return '';
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([a-zA-Z0-9_-]{11})/,
+                /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+                /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+                /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+                /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
+            ];
+            for (const rx of patterns) {
+                const m = raw.match(rx);
+                if (m && m[1]) return m[1];
+            }
+            return '';
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            const id = extractYouTubeId(url);
+            return id ? `https://www.youtube.com/embed/${id}?rel=0` : '';
+        }
+
+        function getYouTubeThumbUrl(url) {
+            const id = extractYouTubeId(url);
+            return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+        }
 
         function setSyncPill(text, ok) {
             const pill = document.getElementById('sync-status-pill');
@@ -1326,6 +1395,13 @@
             return `${getBaseUrl()}?item=${encodeURIComponent(`${type}:${id}`)}`;
         }
 
+        function getSectionLabelForType(type) {
+            if (type === 'work' || type === 'feedback') return 'Digital Service';
+            if (type === 'class' || type === 'institute') return 'Sinhala Tuition';
+            if (type === 'bayan') return 'Irshadi Da\'wah';
+            return 'Updates';
+        }
+
         function copyToClipboard(text, toastMsg = 'Link copied!') {
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
@@ -1350,22 +1426,28 @@
             copyToClipboard(getItemShareUrl(type, id), 'Direct link copied!');
         }
 
-        function shareItemWhatsApp(type, id, title) {
+        /* --- Rich WhatsApp Share Across All 3 Sections (Digital, Tuition, Da'wah) --- */
+        function shareItemWhatsApp(type, id, title, extraUrl = '') {
             const url = getItemShareUrl(type, id);
-            const text = `*${title}* — *Irshadi Hub*:%0A${encodeURIComponent(url)}`;
-            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+            const sectionLabel = getSectionLabelForType(type);
+            let message = `🕌 *${SITE_NAME}* — *${sectionLabel}*\n📌 *${title}*\n🔗 ${url}`;
+            if (extraUrl) {
+                message += `\n▶️ *YouTube:* ${extraUrl}`;
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
         }
 
         function shareEntireHub() {
             const url = getBaseUrl();
+            const shareText = `🕌 *${SITE_NAME}* | Mr. M.U.M. Noushad Irshadi\n💻 Digital Service • 📚 Sinhala Tuition • 🕌 Irshadi Da'wah\n🔗 ${url}`;
             if (navigator.share) {
                 navigator.share({
-                    title: 'Irshadi Hub | Mr. M.U.M. Noushad Irshadi',
-                    text: 'Explore Digital Service, Sinhala Tuition Class & Irshadi Da\'wah on Irshadi Hub.',
+                    title: `${SITE_NAME} | Mr. M.U.M. Noushad Irshadi`,
+                    text: shareText,
                     url
                 }).catch(() => {});
             } else {
-                copyToClipboard(url, 'Irshadi Hub link copied!');
+                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
             }
         }
 
@@ -1545,13 +1627,13 @@
             `).join('');
         }
 
-        function shareRowHtml(type, id, title) {
+        function shareRowHtml(type, id, title, extraUrl = '') {
             return `
                 <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 gap-2">
                     <button type="button" onclick="event.stopPropagation(); copyItemLink('${escapeAttr(type)}', '${escapeAttr(id)}')" class="py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-link text-slate-600"></i>Copy Link
                     </button>
-                    <button type="button" onclick="event.stopPropagation(); shareItemWhatsApp('${escapeAttr(type)}', '${escapeAttr(id)}', '${escapeAttr(title)}')" class="py-1.5 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
+                    <button type="button" onclick="event.stopPropagation(); shareItemWhatsApp('${escapeAttr(type)}', '${escapeAttr(id)}', '${escapeAttr(title)}', '${escapeAttr(extraUrl)}')" class="py-1.5 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1 cursor-pointer">
                         <i class="fa-brands fa-whatsapp"></i>Share
                     </button>
                 </div>
@@ -1569,7 +1651,7 @@
                         <div class="p-5">
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase mb-2">${escapeHtml(u.category)}</span>
                             <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(u.title)}</h3>
-                            <p class="text-xs text-slate-600 mt-1.5">${escapeHtml(u.description)}</p>
+                            <p class="text-xs text-slate-600 mt-1.5 long-post-body">${escapeHtml(u.description)}</p>
                             ${shareRowHtml('update', u.id, u.title)}
                         </div>
                     </div>
@@ -2015,27 +2097,77 @@
             renderTuitionData();
         });
 
+        /* --- Da'wah YouTube Video + Photo + Long Islamic Posts --- */
+        function setDawahFilter(filterType) {
+            activeDawahFilter = filterType;
+            document.querySelectorAll('.dw-filter-btn').forEach(btn => {
+                const active = btn.dataset.dwFilter === filterType;
+                btn.className = active
+                    ? 'dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer'
+                    : 'dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer';
+            });
+            renderRecentBayans();
+        }
+
         function renderRecentBayans() {
-            const list = safeGet(KEYS.bayans, []);
-            document.getElementById('dawah-recent-bayans-grid').innerHTML = list.length ? list.map(b => `
-                <article class="bg-white rounded-2xl border border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition">
-                    ${b.image_url ? `<img src="${escapeAttr(b.image_url)}" alt="${escapeAttr(b.title)}" onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="w-full h-44 object-cover bg-slate-900 cursor-pointer">` : ''}
-                    <div class="p-5">
-                        <span class="text-[11px] font-extrabold text-emerald-700 block">${escapeHtml(b.meta)}</span>
-                        <h3 class="font-extrabold text-base text-emerald-950 mt-0.5">${escapeHtml(b.title)}</h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(b.description)}</p>
-                        ${shareRowHtml('bayan', b.id, b.title)}
+            const allList = safeGet(KEYS.bayans, []);
+            const filtered = allList.filter(b => {
+                const hasYt = Boolean(extractYouTubeId(b.youtube_url));
+                if (activeDawahFilter === 'Video') return hasYt;
+                if (activeDawahFilter === 'Article') return !hasYt;
+                return true;
+            });
+
+            document.getElementById('dawah-recent-bayans-grid').innerHTML = filtered.length ? filtered.map(b => {
+                const ytId = extractYouTubeId(b.youtube_url);
+                const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
+                const fullText = String(b.description || '');
+                const isLong = fullText.length > 210 || fullText.split('\n').length > 4;
+                const previewText = isLong ? fullText.slice(0, 210).trim() + '...' : fullText;
+
+                return `
+                <article class="bg-white rounded-2xl border border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        ${thumb ? `
+                            <div onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="relative w-full h-48 bg-slate-950 cursor-pointer group overflow-hidden">
+                                <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                ${ytId ? `
+                                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                                        <span class="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center text-xl shadow-xl">
+                                            <i class="fa-solid fa-play ml-0.5"></i>
+                                        </span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        <div class="p-5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-extrabold text-emerald-700">${escapeHtml(b.meta)}</span>
+                                ${ytId ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold"><i class="fa-brands fa-youtube mr-1"></i>Video</span>` : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Post</span>`}
+                            </div>
+                            <h3 class="font-extrabold text-base text-emerald-950">${escapeHtml(b.title)}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>
+                            <button type="button" onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="mt-2.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer">
+                                <span>${ytId ? 'Watch Video &amp; Read Details' : 'Read Full Islamic Post'}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </button>
+                            ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
+                        </div>
                     </div>
                 </article>
-            `).join('') : `<p class="text-xs text-slate-500 col-span-full">No recent bayans uploaded yet.</p>`;
+                `;
+            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos or posts added yet.</p>`;
 
-            document.getElementById('adm-bayans-list').innerHTML = list.map(b => `
+            document.getElementById('adm-bayans-list').innerHTML = allList.map(b => {
+                const ytId = extractYouTubeId(b.youtube_url);
+                const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
+                return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        ${b.image_url ? `<img src="${escapeAttr(b.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">` : ''}
+                        ${thumb ? `<img src="${escapeAttr(thumb)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></div>`}
                         <div class="min-w-0">
                             <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(b.title)}</p>
-                            <p class="text-[11px] text-emerald-700 truncate">${escapeHtml(b.meta)}</p>
+                            <p class="text-[11px] text-emerald-700 truncate">${ytId ? 'YouTube Video • ' : ''}${escapeHtml(b.meta)}</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -2043,7 +2175,8 @@
                         <button type="button" onclick="deleteById('ih_dawah_bayans', '${KEYS.bayans}', '${escapeAttr(b.id)}', renderRecentBayans)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function editBayanItem(id) {
@@ -2052,9 +2185,10 @@
             document.getElementById('edit-dwb-id').value = b.id;
             document.getElementById('dwb-title').value = b.title || '';
             document.getElementById('dwb-meta').value = b.meta || '';
+            document.getElementById('dwb-youtube-url').value = b.youtube_url || '';
             document.getElementById('dwb-desc').value = b.description || '';
-            document.getElementById('dwb-form-heading').textContent = 'Edit Recent Bayan & Details';
-            document.getElementById('dwb-submit-btn').textContent = 'Save Bayan Changes';
+            document.getElementById('dwb-form-heading').textContent = 'Edit Da\'wah Video / Post';
+            document.getElementById('dwb-submit-btn').textContent = 'Save Changes';
             document.getElementById('dwb-cancel-btn').style.display = 'inline-block';
             document.getElementById('adm-bayan-form').scrollIntoView({ behavior: 'smooth' });
         }
@@ -2062,8 +2196,8 @@
         function resetBayanForm() {
             document.getElementById('adm-bayan-form').reset();
             document.getElementById('edit-dwb-id').value = '';
-            document.getElementById('dwb-form-heading').textContent = 'Upload Recent Bayan & Details (With Image)';
-            document.getElementById('dwb-submit-btn').textContent = 'Publish Bayan';
+            document.getElementById('dwb-form-heading').textContent = 'Upload Da\'wah YouTube Video, Photo & Long Islamic Post';
+            document.getElementById('dwb-submit-btn').textContent = 'Publish Da\'wah Post / Video';
             document.getElementById('dwb-cancel-btn').style.display = 'none';
         }
 
@@ -2076,19 +2210,20 @@
             const payload = {
                 title: document.getElementById('dwb-title').value.trim(),
                 meta: document.getElementById('dwb-meta').value.trim(),
-                description: document.getElementById('dwb-desc').value.trim()
+                youtube_url: document.getElementById('dwb-youtube-url').value.trim(),
+                description: document.getElementById('dwb-desc').value
             };
             if (editId) {
                 if (imgUrl) payload.image_url = imgUrl;
                 await updateRowInCloud('ih_dawah_bayans', KEYS.bayans, editId, payload);
-                showToast('Recent bayan updated!');
+                showToast('Da\'wah post / video updated!');
             } else {
                 await insertRowToCloud('ih_dawah_bayans', KEYS.bayans, {
                     id: 'dwb_' + Date.now(),
                     ...payload,
                     image_url: imgUrl
                 });
-                showToast('Recent bayan published & saved!');
+                showToast('Da\'wah post / video published & saved!');
             }
             resetBayanForm();
             renderRecentBayans();
@@ -2197,36 +2332,66 @@
             let title = '';
             let desc = '';
             let reqField = '';
+            let ytEmbed = '';
+            let imgSrc = '';
+            let extraShareUrl = '';
 
             if (type === 'update') {
                 item = safeGet(KEYS.updates, []).find(u => String(u.id) === String(id));
-                if (item) { tag = `Update • ${item.category}`; title = item.title; desc = item.description; }
+                if (item) { tag = `Update • ${item.category}`; title = item.title; desc = item.description; imgSrc = item.image_url || ''; }
             } else if (type === 'work') {
                 item = safeGet(KEYS.works, []).find(w => String(w.id) === String(id));
-                if (item) { tag = `Completed Work • ${item.field}`; title = item.title; desc = item.description; reqField = item.field; }
+                if (item) { tag = `Completed Work • ${item.field}`; title = item.title; desc = item.description; reqField = item.field; imgSrc = item.image_url || ''; }
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
-                if (item) { tag = `Customer Feedback (${item.rating || 5} ★)`; title = item.client_name; desc = item.comment; }
+                if (item) { tag = `Customer Feedback (${item.rating || 5} ★)`; title = item.client_name; desc = item.comment; imgSrc = item.image_url || ''; }
             } else if (type === 'class') {
                 item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
-                if (item) { tag = `Conducted Class • ${item.meta}`; title = item.title; desc = item.meta; }
+                if (item) { tag = `Conducted Class • ${item.meta}`; title = item.title; desc = item.meta; imgSrc = item.image_url || ''; }
             } else if (type === 'institute') {
                 item = safeGet(KEYS.institutes, []).find(i => String(i.id) === String(id));
-                if (item) { tag = `Institute • ${item.location}`; title = item.name; desc = item.description; }
+                if (item) { tag = `Institute • ${item.location}`; title = item.name; desc = item.description; imgSrc = item.image_url || ''; }
             } else if (type === 'bayan') {
                 item = safeGet(KEYS.bayans, []).find(b => String(b.id) === String(id));
-                if (item) { tag = `Irshadi Da'wah • ${item.meta}`; title = item.title; desc = item.description; }
+                if (item) {
+                    tag = `Irshadi Da'wah • ${item.meta}`;
+                    title = item.title;
+                    desc = item.description;
+                    ytEmbed = getYouTubeEmbedUrl(item.youtube_url);
+                    imgSrc = item.image_url || (!ytEmbed ? DEFAULT_HERO_IMG : '');
+                    extraShareUrl = item.youtube_url || '';
+                }
             }
 
             if (!item) return;
 
             document.getElementById('lb-tag').textContent = tag;
             document.getElementById('lb-title').textContent = title;
-            document.getElementById('lb-img').src = item.image_url || DEFAULT_HERO_IMG;
             document.getElementById('lb-desc').textContent = desc || '';
 
+            const videoWrap = document.getElementById('lb-video-wrap');
+            const videoFrame = document.getElementById('lb-video-frame');
+            const imgWrap = document.getElementById('lb-img-wrap');
+            const lbImg = document.getElementById('lb-img');
+
+            if (ytEmbed) {
+                videoFrame.src = ytEmbed;
+                videoWrap.style.display = 'block';
+            } else {
+                videoFrame.src = '';
+                videoWrap.style.display = 'none';
+            }
+
+            if (imgSrc) {
+                lbImg.src = imgSrc;
+                imgWrap.style.display = 'flex';
+            } else {
+                lbImg.src = '';
+                imgWrap.style.display = 'none';
+            }
+
             document.getElementById('lb-copy-btn').onclick = () => copyItemLink(type, id);
-            document.getElementById('lb-wa-btn').onclick = () => shareItemWhatsApp(type, id, title);
+            document.getElementById('lb-wa-btn').onclick = () => shareItemWhatsApp(type, id, title, extraShareUrl);
 
             const reqBtn = document.getElementById('lb-req-btn');
             if (reqField) {
@@ -2243,6 +2408,8 @@
         }
 
         function closeLightbox() {
+            const videoFrame = document.getElementById('lb-video-frame');
+            if (videoFrame) videoFrame.src = '';
             document.getElementById('lightbox-modal').style.display = 'none';
         }
 
@@ -2504,7 +2671,6 @@
       return;
     }
 
-    // Fallback instructions for Safari (iOS) or browsers that require manual menu install
     const ua = navigator.userAgent || '';
     const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
     const box = document.getElementById('pwa-install-instructions');
