@@ -5,12 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Irshadi Hub | Mr. M.U.M. Noushad Irshadi</title>
 
-    <!-- Open Graph Meta Tags for WhatsApp / Social Share -->
+    <!-- Primary Open Graph Meta Tags for WhatsApp / Social Share -->
     <meta property="og:site_name" content="Irshadi Hub">
     <meta property="og:title" content="Irshadi Hub | Mr. M.U.M. Noushad Irshadi">
     <meta property="og:description" content="Digital Service • Sinhala Tuition Class • Irshadi Da'wah">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="My Pic.jpeg">
+    <meta property="og:url" content="https://irshadihub.github.io/com/">
+    <meta property="og:image" content="https://irshadihub.github.io/com/My%20Pic.jpeg">
+    <meta property="og:image:secure_url" content="https://irshadihub.github.io/com/My%20Pic.jpeg">
+    <meta property="og:image:alt" content="Irshadi Hub | Mr. M.U.M. Noushad Irshadi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Irshadi Hub | Mr. M.U.M. Noushad Irshadi">
+    <meta name="twitter:description" content="Digital Service • Sinhala Tuition Class • Irshadi Da'wah">
+    <meta name="twitter:image" content="https://irshadihub.github.io/com/My%20Pic.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +60,8 @@
             white-space: pre-line;
         }
     </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
 </head>
 <body class="bg-gradient-to-br from-slate-100 via-indigo-50/40 to-amber-50/40 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
@@ -636,6 +643,7 @@
                 <button type="button" data-adm-tab="digital_adm" onclick="switchAdminTab('digital_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-blue-700 hover:bg-blue-50 text-xs font-extrabold cursor-pointer">Digital (Works &amp; Feedback)</button>
                 <button type="button" data-adm-tab="tuition_adm" onclick="switchAdminTab('tuition_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-orange-700 hover:bg-orange-50 text-xs font-extrabold cursor-pointer">Tuition (Classes &amp; Institutes)</button>
                 <button type="button" data-adm-tab="dawah_adm" onclick="switchAdminTab('dawah_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">Da'wah (YouTube &amp; Long Posts)</button>
+                <button type="button" data-adm-tab="share_pages_adm" onclick="switchAdminTab('share_pages_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-teal-700 hover:bg-teal-50 text-xs font-extrabold cursor-pointer">WhatsApp Thumbnail Pages</button>
                 <button type="button" data-adm-tab="customize_adm" onclick="switchAdminTab('customize_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-purple-700 hover:bg-purple-50 text-xs font-extrabold cursor-pointer">Full Page Customize</button>
                 <button type="button" data-adm-tab="files_adm" onclick="switchAdminTab('files_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-xs font-extrabold cursor-pointer">Site Files</button>
             </div>
@@ -886,7 +894,19 @@
                 </div>
             </div>
 
-            <!-- 5. FULL PAGE CUSTOMIZER -->
+            <!-- 5. WHATSAPP THUMBNAIL SHARE PAGES GENERATOR -->
+            <div id="adm-panel-share_pages_adm" style="display:none;" class="bg-white p-6 sm:p-8 rounded-3xl border border-teal-200 shadow-sm space-y-5">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-[11px] font-extrabold uppercase">Dynamic WhatsApp Preview Generator</span>
+                    <h2 class="text-xl font-black text-slate-900 mt-2">ஒவ்வொரு பதிவிற்கும் தனி WhatsApp Thumbnail Share HTML</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                        WhatsApp-ல் ஒரு link-ஐ அனுப்பும்போது அந்தப் பதிவிற்குரிய <strong>சரியான படம் / YouTube Thumbnail மற்றும் தலைப்பு</strong> தெரிய வேண்டுமென்றால், கீழே உள்ள ஒவ்வொரு பதிவிற்கும் உரிய <strong>Share HTML File</strong>-ஐ Download செய்து உங்கள் GitHub folder-ல் (<code>index.html</code> இருக்கும் அதே இடத்தில்) Upload செய்யவும்.
+                    </p>
+                </div>
+                <div id="adm-share-pages-list" class="space-y-3"></div>
+            </div>
+
+            <!-- 6. FULL PAGE CUSTOMIZER -->
             <div id="adm-panel-customize_adm" style="display:none;" class="bg-white p-6 sm:p-8 rounded-3xl border border-purple-200 shadow-sm">
                 <h2 class="text-lg font-black text-purple-950 mb-4">Customize Page Headings &amp; Subtitles</h2>
                 <form id="full-page-custom-form" class="space-y-4">
@@ -920,7 +940,7 @@
                 </form>
             </div>
 
-            <!-- 6. SITE FILES MANAGER -->
+            <!-- 7. SITE FILES MANAGER -->
             <div id="adm-panel-files_adm" style="display:none;" class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
                 <h2 id="file-form-heading" class="text-lg font-black text-slate-900 mb-4">Create / Edit Site File</h2>
                 <form id="site-file-form" class="space-y-4">
@@ -975,6 +995,9 @@
             <div class="p-5 sm:p-6 bg-white border-t border-slate-100 space-y-4 max-h-[45vh] overflow-y-auto">
                 <p id="lb-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body"></p>
                 <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button id="lb-dl-og-btn" type="button" style="display:none;" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-file-code mr-1"></i>Download Share Page
+                    </button>
                     <button id="lb-copy-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
                         <i class="fa-solid fa-link mr-1"></i>Copy Link
                     </button>
@@ -1049,6 +1072,9 @@
         const ADMIN_EMAIL = 'moulaviushanmohammadnowshar@gmail.com';
         const ADMIN_PASS = ['Irshadi', '4088'].join('');
         const SITE_NAME = 'Irshadi Hub';
+        const DEFAULT_BASE_URL = 'https://irshadihub.github.io/com/';
+        const DEFAULT_HERO_IMG = 'My Pic.jpeg';
+        const DEFAULT_HERO_ABS_IMG = 'https://irshadihub.github.io/com/My%20Pic.jpeg';
 
         const DIGITAL_FIELDS = [
             { name: 'Web Design', icon: 'fa-code', desc: 'Responsive websites, hubs & clean mobile layouts.' },
@@ -1075,8 +1101,6 @@
             history: 'ih_v6_history',
             adminAuth: 'ih_v6_admin_auth'
         };
-
-        const DEFAULT_HERO_IMG = 'My Pic.jpeg';
 
         const UI_TEXT = {
             en: {
@@ -1216,6 +1240,189 @@
         function getYouTubeThumbUrl(url) {
             const id = extractYouTubeId(url);
             return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+        }
+
+        /* --- Resolve Absolute Thumbnail URL for Social Crawlers --- */
+        function getBaseUrl() {
+            const raw = window.location.href.split('#')[0].split('?')[0];
+            if (raw.startsWith('http://') || raw.startsWith('https://')) {
+                return raw.endsWith('/') ? raw : raw.substring(0, raw.lastIndexOf('/') + 1);
+            }
+            return DEFAULT_BASE_URL;
+        }
+
+        function resolveAbsoluteImageUrl(imgUrl, fallbackYoutubeUrl = '') {
+            const base = getBaseUrl();
+            const raw = String(imgUrl || '').trim();
+            if (raw && (raw.startsWith('https://') || raw.startsWith('http://'))) {
+                return raw;
+            }
+            const ytThumb = getYouTubeThumbUrl(fallbackYoutubeUrl);
+            if (ytThumb) return ytThumb;
+            if (raw && !raw.startsWith('data:')) {
+                return base + encodeURI(raw.replace(/^\/+/, ''));
+            }
+            let savedHero = '';
+            try { savedHero = localStorage.getItem(KEYS.heroImg) || ''; } catch (_) {}
+            if (savedHero && (savedHero.startsWith('https://') || savedHero.startsWith('http://'))) {
+                return savedHero;
+            }
+            return base + 'My%20Pic.jpeg';
+        }
+
+        /* --- Update Document Head OG Meta Tags Dynamically --- */
+        function updatePageMetaTags(title, description, imageUrl, pageUrl) {
+            const safeTitle = title || 'Irshadi Hub | Mr. M.U.M. Noushad Irshadi';
+            const safeDesc = description || 'Digital Service • Sinhala Tuition Class • Irshadi Da\'wah';
+            const safeImg = resolveAbsoluteImageUrl(imageUrl);
+            const safeUrl = pageUrl || getBaseUrl();
+
+            document.title = safeTitle;
+            const setMeta = (selector, value) => {
+                const el = document.querySelector(selector);
+                if (el) el.setAttribute('content', value);
+            };
+            setMeta('meta[property="og:title"]', safeTitle);
+            setMeta('meta[property="og:description"]', safeDesc);
+            setMeta('meta[property="og:image"]', safeImg);
+            setMeta('meta[property="og:image:secure_url"]', safeImg);
+            setMeta('meta[property="og:url"]', safeUrl);
+            setMeta('meta[name="twitter:title"]', safeTitle);
+            setMeta('meta[name="twitter:description"]', safeDesc);
+            setMeta('meta[name="twitter:image"]', safeImg);
+        }
+
+        /* --- Find Item Metadata by Type & ID --- */
+        function getItemMeta(type, id) {
+            let item = null;
+            if (type === 'update') {
+                item = safeGet(KEYS.updates, []).find(u => String(u.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: 'Updates',
+                    title: item.title,
+                    description: item.description || 'Latest Update on Irshadi Hub',
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
+            } else if (type === 'work') {
+                item = safeGet(KEYS.works, []).find(w => String(w.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: `Digital Service • ${item.field}`,
+                    title: item.title,
+                    description: item.description || `${item.field} — Completed Work at Irshadi Hub`,
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
+            } else if (type === 'feedback') {
+                item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: 'Digital Service • Customer Feedback',
+                    title: `${item.client_name} (${item.rating || 5} ★)`,
+                    description: item.comment || 'Verified Customer Feedback at Irshadi Hub',
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
+            } else if (type === 'class') {
+                item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: 'Sinhala Tuition Class',
+                    title: item.title,
+                    description: item.meta || 'Conducted Sinhala Class at Irshadi Hub',
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
+            } else if (type === 'institute') {
+                item = safeGet(KEYS.institutes, []).find(i => String(i.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: `Sinhala Tuition • ${item.location}`,
+                    title: item.name,
+                    description: item.description || item.location,
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
+            } else if (type === 'bayan') {
+                item = safeGet(KEYS.bayans, []).find(b => String(b.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: `Irshadi Da'wah • ${item.meta}`,
+                    title: item.title,
+                    description: String(item.description || '').slice(0, 180).replace(/\s+/g, ' ').trim() || 'Irshadi Da\'wah Reminder & Video',
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url, item.youtube_url),
+                    youtubeUrl: item.youtube_url || ''
+                };
+            }
+            return null;
+        }
+
+        function getShareFileName(type, id) {
+            const safeSlug = `${type}-${String(id).replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+            return `share-${safeSlug}.html`;
+        }
+
+        function getStaticSharePageUrl(type, id) {
+            return `${getBaseUrl()}${getShareFileName(type, id)}`;
+        }
+
+        function getItemShareUrl(type, id) {
+            return `${getBaseUrl()}?item=${encodeURIComponent(`${type}:${id}`)}`;
+        }
+
+        /* --- Build Standalone Static HTML with Exact Item OG Thumbnail --- */
+        function buildStaticOgShareHtml(meta) {
+            const targetRedirect = getItemShareUrl(meta.type, meta.id);
+            const sharePageUrl = getStaticSharePageUrl(meta.type, meta.id);
+            const ogTitle = `${meta.title} | ${SITE_NAME}`;
+            const ogDesc = `${meta.section} — ${meta.description}`.slice(0, 220);
+            const ogImg = meta.imageUrl;
+
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(ogTitle)}</title>
+    <meta property="og:site_name" content="${SITE_NAME}">
+    <meta property="og:title" content="${escapeHtml(ogTitle)}">
+    <meta property="og:description" content="${escapeHtml(ogDesc)}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="${escapeHtml(sharePageUrl)}">
+    <meta property="og:image" content="${escapeHtml(ogImg)}">
+    <meta property="og:image:secure_url" content="${escapeHtml(ogImg)}">
+    <meta property="og:image:alt" content="${escapeHtml(meta.title)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtml(ogTitle)}">
+    <meta name="twitter:description" content="${escapeHtml(ogDesc)}">
+    <meta name="twitter:image" content="${escapeHtml(ogImg)}">
+    <meta http-equiv="refresh" content="0; url=${escapeHtml(targetRedirect)}">
+    <script>window.location.replace(${JSON.stringify(targetRedirect)});<\/script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#0f172a;color:#fff;">
+    <p>Opening <strong>${escapeHtml(meta.title)}</strong> on ${SITE_NAME}...</p>
+    <p><a href="${escapeHtml(targetRedirect)}" style="color:#fbbf24;">Click here if not redirected</a></p>
+</body>
+</html>`;
+        }
+
+        function downloadStaticShareHtml(type, id) {
+            const meta = getItemMeta(type, id);
+            if (!meta) return;
+            const htmlContent = buildStaticOgShareHtml(meta);
+            const fileName = getShareFileName(type, id);
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Downloaded ${fileName}! Upload it to GitHub for WhatsApp thumbnail.`);
         }
 
         function setSyncPill(text, ok) {
@@ -1371,6 +1578,7 @@
                 renderTuitionData();
                 renderRecentBayans();
                 renderSiteFiles();
+                renderSharePagesManager();
                 checkSharedItemUrl();
             } catch (_) {
                 setSyncPill('Local Saved', true);
@@ -1384,15 +1592,7 @@
             text.textContent = msg;
             box.style.display = 'flex';
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2800);
-        }
-
-        function getBaseUrl() {
-            return window.location.href.split('#')[0].split('?')[0];
-        }
-
-        function getItemShareUrl(type, id) {
-            return `${getBaseUrl()}?item=${encodeURIComponent(`${type}:${id}`)}`;
+            window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3200);
         }
 
         function getSectionLabelForType(type) {
@@ -1426,6 +1626,10 @@
             copyToClipboard(getItemShareUrl(type, id), 'Direct link copied!');
         }
 
+        function copyStaticSharePageLink(type, id) {
+            copyToClipboard(getStaticSharePageUrl(type, id), 'Thumbnail Share Page URL copied!');
+        }
+
         /* --- Rich WhatsApp Share Across All 3 Sections (Digital, Tuition, Da'wah) --- */
         function shareItemWhatsApp(type, id, title, extraUrl = '') {
             const url = getItemShareUrl(type, id);
@@ -1433,6 +1637,17 @@
             let message = `🕌 *${SITE_NAME}* — *${sectionLabel}*\n📌 *${title}*\n🔗 ${url}`;
             if (extraUrl) {
                 message += `\n▶️ *YouTube:* ${extraUrl}`;
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        }
+
+        function shareStaticPageWhatsApp(type, id) {
+            const meta = getItemMeta(type, id);
+            if (!meta) return;
+            const sharePageUrl = getStaticSharePageUrl(type, id);
+            let message = `🕌 *${SITE_NAME}* — *${meta.section}*\n📌 *${meta.title}*\n🔗 ${sharePageUrl}`;
+            if (meta.youtubeUrl) {
+                message += `\n▶️ *YouTube:* ${meta.youtubeUrl}`;
             }
             window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
         }
@@ -1668,11 +1883,13 @@
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('update', '${escapeAttr(u.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editUpdateItem('${escapeAttr(u.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_updates', '${KEYS.updates}', '${escapeAttr(u.id)}', renderUpdates)" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
             `).join('') : `<p class="text-xs text-slate-500">No updates yet.</p>`;
+            renderSharePagesManager();
         }
 
         function editUpdateItem(id) {
@@ -1780,11 +1997,13 @@
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('work', '${escapeAttr(w.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editWorkItem('${escapeAttr(w.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_digital_works', '${KEYS.works}', '${escapeAttr(w.id)}', renderDigitalWorks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
             `).join('') : '';
+            renderSharePagesManager();
         }
 
         function setWorkFilter(name) {
@@ -1868,11 +2087,13 @@
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('feedback', '${escapeAttr(fb.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editFeedbackItem('${escapeAttr(fb.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_digital_feedbacks', '${KEYS.feedbacks}', '${escapeAttr(fb.id)}', renderDigitalFeedbacks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
             `).join('') : '';
+            renderSharePagesManager();
         }
 
         function editFeedbackItem(id) {
@@ -1966,6 +2187,7 @@
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('class', '${escapeAttr(c.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editClassItem('${escapeAttr(c.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_tuition_classes', '${KEYS.classes}', '${escapeAttr(c.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
@@ -1992,11 +2214,13 @@
                         <p class="text-[11px] text-slate-500 truncate">${escapeHtml(i.location)}</p>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('institute', '${escapeAttr(i.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editInstituteItem('${escapeAttr(i.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_tuition_institutes', '${KEYS.institutes}', '${escapeAttr(i.id)}', renderTuitionData)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
             `).join('');
+            renderSharePagesManager();
         }
 
         function editClassItem(id) {
@@ -2171,12 +2395,14 @@
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('bayan', '${escapeAttr(b.id)}')" title="Download WhatsApp Thumbnail Page" class="px-2.5 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer">OG HTML</button>
                         <button type="button" onclick="editBayanItem('${escapeAttr(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
                         <button type="button" onclick="deleteById('ih_dawah_bayans', '${KEYS.bayans}', '${escapeAttr(b.id)}', renderRecentBayans)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
                 `;
             }).join('');
+            renderSharePagesManager();
         }
 
         function editBayanItem(id) {
@@ -2228,6 +2454,44 @@
             resetBayanForm();
             renderRecentBayans();
         });
+
+        /* --- Render All Items in WhatsApp Thumbnail Share Pages Manager --- */
+        function renderSharePagesManager() {
+            const container = document.getElementById('adm-share-pages-list');
+            if (!container) return;
+            const items = [];
+            safeGet(KEYS.bayans, []).forEach(b => items.push(getItemMeta('bayan', b.id)));
+            safeGet(KEYS.works, []).forEach(w => items.push(getItemMeta('work', w.id)));
+            safeGet(KEYS.feedbacks, []).forEach(f => items.push(getItemMeta('feedback', f.id)));
+            safeGet(KEYS.classes, []).forEach(c => items.push(getItemMeta('class', c.id)));
+            safeGet(KEYS.institutes, []).forEach(i => items.push(getItemMeta('institute', i.id)));
+            safeGet(KEYS.updates, []).forEach(u => items.push(getItemMeta('update', u.id)));
+
+            const validItems = items.filter(Boolean);
+            container.innerHTML = validItems.length ? validItems.map(m => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${escapeAttr(m.imageUrl)}" alt="" class="w-16 h-12 rounded-xl object-cover border border-slate-300 bg-slate-900 shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-extrabold uppercase text-teal-700 block">${escapeHtml(m.section)}</span>
+                            <p class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(m.title)}</p>
+                            <p class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(getStaticSharePageUrl(m.type, m.id))}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button type="button" onclick="downloadStaticShareHtml('${escapeAttr(m.type)}', '${escapeAttr(m.id)}')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer">
+                            <i class="fa-solid fa-download mr-1"></i>Download HTML
+                        </button>
+                        <button type="button" onclick="copyStaticSharePageLink('${escapeAttr(m.type)}', '${escapeAttr(m.id)}')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-extrabold cursor-pointer">
+                            <i class="fa-solid fa-link mr-1"></i>Copy URL
+                        </button>
+                        <button type="button" onclick="shareStaticPageWhatsApp('${escapeAttr(m.type)}', '${escapeAttr(m.id)}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                            <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp
+                        </button>
+                    </div>
+                </div>
+            `).join('') : `<p class="text-xs text-slate-500">No items published yet.</p>`;
+        }
 
         function renderSiteFiles() {
             const files = safeGet(KEYS.files, []);
@@ -2314,7 +2578,7 @@
         }
 
         function switchAdminTab(tab) {
-            const panels = ['home_updates', 'digital_adm', 'tuition_adm', 'dawah_adm', 'customize_adm', 'files_adm'];
+            const panels = ['home_updates', 'digital_adm', 'tuition_adm', 'dawah_adm', 'share_pages_adm', 'customize_adm', 'files_adm'];
             panels.forEach(p => {
                 document.getElementById(`adm-panel-${p}`).style.display = p === tab ? 'block' : 'none';
             });
@@ -2324,6 +2588,7 @@
                     ? 'adm-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer'
                     : 'adm-tab-btn px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-xs font-extrabold cursor-pointer';
             });
+            if (tab === 'share_pages_adm') renderSharePagesManager();
         }
 
         function openItemByRef(type, id) {
@@ -2365,6 +2630,16 @@
 
             if (!item) return;
 
+            const meta = getItemMeta(type, id);
+            if (meta) {
+                updatePageMetaTags(
+                    `${meta.title} | ${SITE_NAME}`,
+                    `${meta.section} — ${meta.description}`,
+                    meta.imageUrl,
+                    getItemShareUrl(type, id)
+                );
+            }
+
             document.getElementById('lb-tag').textContent = tag;
             document.getElementById('lb-title').textContent = title;
             document.getElementById('lb-desc').textContent = desc || '';
@@ -2390,6 +2665,12 @@
                 imgWrap.style.display = 'none';
             }
 
+            const dlOgBtn = document.getElementById('lb-dl-og-btn');
+            if (dlOgBtn) {
+                dlOgBtn.style.display = isAdminLoggedIn ? 'inline-block' : 'none';
+                dlOgBtn.onclick = () => downloadStaticShareHtml(type, id);
+            }
+
             document.getElementById('lb-copy-btn').onclick = () => copyItemLink(type, id);
             document.getElementById('lb-wa-btn').onclick = () => shareItemWhatsApp(type, id, title, extraShareUrl);
 
@@ -2411,6 +2692,12 @@
             const videoFrame = document.getElementById('lb-video-frame');
             if (videoFrame) videoFrame.src = '';
             document.getElementById('lightbox-modal').style.display = 'none';
+            updatePageMetaTags(
+                'Irshadi Hub | Mr. M.U.M. Noushad Irshadi',
+                'Digital Service • Sinhala Tuition Class • Irshadi Da\'wah',
+                DEFAULT_HERO_ABS_IMG,
+                getBaseUrl()
+            );
         }
 
         function checkSharedItemUrl() {
@@ -2434,6 +2721,7 @@
             document.getElementById('quick-hero-img-btn').style.display = isAdminLoggedIn ? 'inline-flex' : 'none';
             document.getElementById('admin-login-card').style.display = isAdminLoggedIn ? 'none' : 'block';
             document.getElementById('admin-studio-panel').style.display = isAdminLoggedIn ? 'block' : 'none';
+            if (isAdminLoggedIn) renderSharePagesManager();
         }
 
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
@@ -2612,6 +2900,7 @@
             renderUpdates();
             renderHistory();
             renderSiteFiles();
+            renderSharePagesManager();
 
             if (hasAdminFlag()) {
                 adminRequested = true;
@@ -2624,83 +2913,83 @@
             await syncAllFromCloud();
         })();
     </script>
-<script>
-  let deferredInstallPrompt = null;
+    <script>
+      let deferredInstallPrompt = null;
 
-  function isAppInstalledMode() {
-    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  }
-
-  function updateInstallButtonsState() {
-    const installed = isAppInstalledMode();
-    document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
-      if (installed) {
-        btn.style.display = 'none';
+      function isAppInstalledMode() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       }
-    });
-  }
 
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
-      btn.style.display = '';
-    });
-  });
+      function updateInstallButtonsState() {
+        const installed = isAppInstalledMode();
+        document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
+          if (installed) {
+            btn.style.display = 'none';
+          }
+        });
+      }
 
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    updateInstallButtonsState();
-    if (typeof showToast === 'function') {
-      showToast('Irshadi Hub App installed!');
-    }
-  });
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.querySelectorAll('.pwa-install-btn').forEach((btn) => {
+          btn.style.display = '';
+        });
+      });
 
-  async function triggerPwaInstall() {
-    if (isAppInstalledMode()) {
-      if (typeof showToast === 'function') showToast('App is already installed!');
-      return;
-    }
-
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
+      window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
+        updateInstallButtonsState();
+        if (typeof showToast === 'function') {
+          showToast('Irshadi Hub App installed!');
+        }
+      });
+
+      async function triggerPwaInstall() {
+        if (isAppInstalledMode()) {
+          if (typeof showToast === 'function') showToast('App is already installed!');
+          return;
+        }
+
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            deferredInstallPrompt = null;
+          }
+          return;
+        }
+
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        const box = document.getElementById('pwa-install-instructions');
+        if (box) {
+          box.innerHTML = isIOS
+            ? `<p><strong>1.</strong> Tap the <strong>Share</strong> icon (<i class="fa-solid fa-arrow-up-from-bracket text-blue-600"></i>) in Safari's toolbar.</p>
+               <p><strong>2.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
+               <p><strong>3.</strong> Tap <strong>"Add"</strong> in the top-right corner to install <strong>Irshadi Hub</strong>.</p>`
+            : `<p><strong>1.</strong> Open your browser menu (<strong>⋮</strong> or <strong>⋯</strong> in the top corner).</p>
+               <p><strong>2.</strong> Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+               <p><strong>3.</strong> Confirm to install <strong>Irshadi Hub</strong> on your device.</p>`;
+        }
+        const modal = document.getElementById('pwa-install-modal');
+        if (modal) modal.style.display = 'flex';
       }
-      return;
-    }
 
-    const ua = navigator.userAgent || '';
-    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-    const box = document.getElementById('pwa-install-instructions');
-    if (box) {
-      box.innerHTML = isIOS
-        ? `<p><strong>1.</strong> Tap the <strong>Share</strong> icon (<i class="fa-solid fa-arrow-up-from-bracket text-blue-600"></i>) in Safari's toolbar.</p>
-           <p><strong>2.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
-           <p><strong>3.</strong> Tap <strong>"Add"</strong> in the top-right corner to install <strong>Irshadi Hub</strong>.</p>`
-        : `<p><strong>1.</strong> Open your browser menu (<strong>⋮</strong> or <strong>⋯</strong> in the top corner).</p>
-           <p><strong>2.</strong> Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
-           <p><strong>3.</strong> Confirm to install <strong>Irshadi Hub</strong> on your device.</p>`;
-    }
-    const modal = document.getElementById('pwa-install-modal');
-    if (modal) modal.style.display = 'flex';
-  }
+      function closePwaInstallModal() {
+        const modal = document.getElementById('pwa-install-modal');
+        if (modal) modal.style.display = 'none';
+      }
 
-  function closePwaInstallModal() {
-    const modal = document.getElementById('pwa-install-modal');
-    if (modal) modal.style.display = 'none';
-  }
+      window.addEventListener('DOMContentLoaded', updateInstallButtonsState);
 
-  window.addEventListener('DOMContentLoaded', updateInstallButtonsState);
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then((reg) => console.log('Service Worker registered:', reg.scope))
-        .catch((err) => console.log('Service Worker failed:', err));
-    });
-  }
-</script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js')
+            .then((reg) => console.log('Service Worker registered:', reg.scope))
+            .catch((err) => console.log('Service Worker failed:', err));
+        });
+      }
+    </script>
 </body>
 </html>
