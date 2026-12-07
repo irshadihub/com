@@ -90,7 +90,7 @@
                 <span dir="rtl" lang="ar" class="font-amiri text-base sm:text-lg text-amber-300 font-bold">
                     بسم الله الرحمن الرحيم
                 </span>
-                <button type="button" onclick="syncAllFromCloud(false); showToast('Refreshing latest posts...');" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="manualForceSync()" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
                     <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Syncing...</span>
                     <i class="fa-solid fa-arrows-rotate text-[10px] text-amber-300 hover:rotate-180 transition duration-300"></i>
                 </button>
@@ -1819,11 +1819,21 @@
         function initSupabaseClient() {
             try {
                 if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
-                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+                        auth: { persistSession: false, autoRefreshToken: false }
+                    });
                 }
-            } catch (_) {
+            } catch (err) {
+                console.warn('Supabase init warning:', err);
                 supabaseClient = null;
             }
+        }
+
+        function manualForceSync() {
+            isSyncingNow = false;
+            setSyncPill('Syncing...', false);
+            syncAllFromCloud(false);
+            showToast('Refreshing latest posts...');
         }
 
         async function uploadImageToCloudOrDataUrl(file, folder = 'hub', maxWidth = 850, quality = 0.72) {
@@ -2056,10 +2066,16 @@
 
         async function fetchTableSafe(tableName) {
             try {
-                let res = await supabaseClient.from(tableName).select('*').order('created_at', { ascending: false });
+                let res = await promiseWithTimeout(
+                    supabaseClient.from(tableName).select('*').order('created_at', { ascending: false }),
+                    6000
+                );
                 if (res.error) {
                     // Fallback if created_at column does not exist yet
-                    res = await supabaseClient.from(tableName).select('*');
+                    res = await promiseWithTimeout(
+                        supabaseClient.from(tableName).select('*'),
+                        6000
+                    );
                 }
                 return res;
             } catch (err) {
@@ -2100,6 +2116,10 @@
                     'ih_dawah_bayans',
                     'ih_site_files'
                 ];
+                if (typeof supabaseClient.channel !== 'function') {
+                    realtimeSubscribed = false;
+                    return;
+                }
                 const channel = supabaseClient.channel('irshadi-hub-live-sync');
                 tables.forEach(tbl => {
                     channel.on('postgres_changes', { event: '*', schema: 'public', table: tbl }, () => {
@@ -2119,6 +2139,13 @@
             }
         }
 
+        function promiseWithTimeout(promise, ms = 8000) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Sync timeout')), ms))
+            ]);
+        }
+
         async function syncAllFromCloud(silent = false) {
             if (isSyncingNow) return;
             if (silent && isLightboxOpen()) {
@@ -2126,30 +2153,37 @@
             }
             isSyncingNow = true;
             if (!supabaseClient) {
-                setSyncPill('Local Saved', false);
+                initSupabaseClient();
+            }
+            if (!supabaseClient) {
+                setSyncPill('Local Ready', true);
+                isSyncingNow = false;
                 return;
             }
             if (!silent) setSyncPill('Syncing...', false);
             try {
-                const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await Promise.all([
-                    supabaseClient.from('ih_site_settings').select('*'),
-                    fetchTableSafe('ih_updates'),
-                    fetchTableSafe('ih_digital_works'),
-                    fetchTableSafe('ih_digital_feedbacks'),
-                    fetchTableSafe('ih_tuition_classes'),
-                    fetchTableSafe('ih_tuition_institutes'),
-                    fetchTableSafe('ih_dawah_bayans'),
-                    fetchTableSafe('ih_site_files')
-                ]);
+                const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await promiseWithTimeout(
+                    Promise.all([
+                        supabaseClient.from('ih_site_settings').select('*'),
+                        fetchTableSafe('ih_updates'),
+                        fetchTableSafe('ih_digital_works'),
+                        fetchTableSafe('ih_digital_feedbacks'),
+                        fetchTableSafe('ih_tuition_classes'),
+                        fetchTableSafe('ih_tuition_institutes'),
+                        fetchTableSafe('ih_dawah_bayans'),
+                        fetchTableSafe('ih_site_files')
+                    ]),
+                    8000
+                );
 
                 const results = [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes];
                 const successCount = results.filter(r => !r?.error).length;
                 if (successCount === 0) {
-                    setSyncPill('Local Only (Offline)', false);
+                    setSyncPill('Local Ready', true);
                     return;
                 }
 
-                setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Partial Cloud Sync', true);
+                setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Synced • Local Ready', true);
 
                 if (!settingsRes.error && Array.isArray(settingsRes.data)) {
                     const cloudSettingIds = new Set(settingsRes.data.map(r => r.id));
