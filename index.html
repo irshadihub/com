@@ -1745,7 +1745,26 @@
             }
         }
 
+        function isLightboxOpen() {
+            const modal = document.getElementById('lightbox-modal');
+            return Boolean(modal && modal.style.display !== 'none');
+        }
+
+        function isVideoPlayingInLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            const videoWrap = document.getElementById('lb-video-wrap');
+            const videoFrame = document.getElementById('lb-video-frame');
+            return Boolean(
+                modal && modal.style.display !== 'none' &&
+                videoWrap && videoWrap.style.display !== 'none' &&
+                videoFrame && videoFrame.src
+            );
+        }
+
         async function syncAllFromCloud(silent = false) {
+            if (silent && isLightboxOpen()) {
+                return;
+            }
             if (!supabaseClient) {
                 setSyncPill('Local Saved', false);
                 return;
@@ -1801,7 +1820,9 @@
                 setDawahLang(currentDawahLang);
                 renderSiteFiles();
                 renderSharePagesManager();
-                checkSharedItemUrl();
+                if (!isLightboxOpen()) {
+                    checkSharedItemUrl();
+                }
             } catch (_) {
                 setSyncPill('Local Saved', true);
             }
@@ -3435,14 +3456,14 @@
             initSupabaseClient();
             await syncAllFromCloud();
 
-            // Auto-refresh when switching back to tab/app or every 25 seconds for instant cross-device visibility
+            // Auto-refresh when switching back to tab/app or every 25 seconds (paused while video/modal is open)
             document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
+                if (document.visibilityState === 'visible' && !isLightboxOpen()) {
                     syncAllFromCloud(true);
                 }
             });
             setInterval(() => {
-                if (document.visibilityState === 'visible' && !isAdminLoggedIn) {
+                if (document.visibilityState === 'visible' && !isAdminLoggedIn && !isLightboxOpen()) {
                     syncAllFromCloud(true);
                 }
             }, 25000);
