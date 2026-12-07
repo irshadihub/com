@@ -1421,7 +1421,68 @@
 
         function getYouTubeThumbUrl(url) {
             const id = extractYouTubeId(url);
-            return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : '';
+            return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
+        }
+
+        function getYouTubeFallbackThumbUrl(url) {
+            const id = extractYouTubeId(url);
+            return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+        }
+
+        /* --- Fetch Any Remote Image (including YouTube Thumbnails) & Strip Black Bars to Exact 1200x628 --- */
+        function cropUrlToWhatsAppOgDataUrl(imgUrl, fallbackUrl = '', targetW = 1200, targetH = 628, quality = 0.86) {
+            return new Promise((resolve) => {
+                if (!imgUrl) return resolve('');
+                const tryLoad = (src, allowFallback) => {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = () => {
+                        try {
+                            // YouTube returns a 120x90 grey placeholder if maxresdefault doesn't exist
+                            if (allowFallback && fallbackUrl && img.naturalWidth <= 120) {
+                                return tryLoad(fallbackUrl, false);
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = targetW;
+                            canvas.height = targetH;
+                            const ctx = canvas.getContext('2d');
+
+                            // Detect & trim baked-in top/bottom black bars (common in 4:3 hqdefault YouTube thumbnails)
+                            let srcX = 0, srcY = 0, srcW = img.naturalWidth, srcH = img.naturalHeight;
+                            const isFourThree = Math.abs((srcW / srcH) - (4 / 3)) < 0.08;
+                            if (isFourThree) {
+                                // Trim 12.5% top and 12.5% bottom black letterbox bars -> converts 4:3 to pure 16:9 content
+                                const trimY = Math.round(srcH * 0.125);
+                                srcY = trimY;
+                                srcH = srcH - (trimY * 2);
+                            }
+
+                            const targetRatio = targetW / targetH;
+                            const cleanRatio = srcW / srcH;
+                            if (cleanRatio > targetRatio) {
+                                const newW = Math.round(srcH * targetRatio);
+                                srcX += Math.round((srcW - newW) / 2);
+                                srcW = newW;
+                            } else if (cleanRatio < targetRatio) {
+                                const newH = Math.round(srcW / targetRatio);
+                                srcY += Math.round((srcH - newH) / 2);
+                                srcH = newH;
+                            }
+
+                            ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, targetW, targetH);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        } catch (_) {
+                            resolve('');
+                        }
+                    };
+                    img.onerror = () => {
+                        if (allowFallback && fallbackUrl) tryLoad(fallbackUrl, false);
+                        else resolve('');
+                    };
+                    img.src = src;
+                };
+                tryLoad(imgUrl, true);
+            });
         }
 
         /* --- Auto Center-Crop Any Image to Exact 1200x628 (1.91:1) Without Black Bars --- */
@@ -1651,9 +1712,28 @@
 </html>`;
         }
 
-        function downloadStaticShareHtml(type, id) {
+        async function downloadStaticShareHtml(type, id) {
             const meta = getItemMeta(type, id);
             if (!meta) return;
+
+            // If imageUrl is a YouTube URL (which often has 4:3 black bars), auto-strip black bars and upload clean 1200x628 JPG first
+            if (meta.imageUrl && /ytimg\.com|youtube\.com/i.test(meta.imageUrl)) {
+                showToast('Preparing 1200×628 black-bar-free thumbnail...');
+                const ytMax = meta.youtubeUrl ? getYouTubeThumbUrl(meta.youtubeUrl) : meta.imageUrl;
+                const ytHq = meta.youtubeUrl ? getYouTubeFallbackThumbUrl(meta.youtubeUrl) : meta.imageUrl;
+                const cleanDataUrl = await cropUrlToWhatsAppOgDataUrl(ytMax, ytHq, 1200, 628, 0.86);
+                if (cleanDataUrl) {
+                    const cleanPublicUrl = await uploadDataUrlToStorage(cleanDataUrl, 'og-thumbs');
+                    if (cleanPublicUrl && !cleanPublicUrl.startsWith('data:')) {
+                        meta.imageUrl = cleanPublicUrl;
+                        if (type === 'bayan') {
+                            await updateRowInCloud('ih_dawah_bayans', KEYS.bayans, id, { image_url: cleanPublicUrl });
+                            renderRecentBayans();
+                        }
+                    }
+                }
+            }
+
             const htmlContent = buildStaticOgShareHtml(meta);
             const fileName = getShareFileName(type, id);
             const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -2938,10 +3018,12 @@
 
             if (clearBtn) clearBtn.style.display = 'none';
             const ytThumb = getYouTubeThumbUrl(ytUrl);
+            const ytFallback = getYouTubeFallbackThumbUrl(ytUrl);
             if (ytThumb) {
-                imgEl.src = ytThumb;
+                const cleanPreview = await cropUrlToWhatsAppOgDataUrl(ytThumb, ytFallback, 1200, 628, 0.86);
+                imgEl.src = cleanPreview || ytThumb;
                 box.style.display = 'flex';
-                if (noteEl) noteEl.textContent = 'YouTube வீடியோவின் Thumbnail தானாக எடுக்கப்பட்டுள்ளது. நீங்கள் விரும்பினால் மேலே Custom Thumbnail அப்லோட் செய்யலாம்.';
+                if (noteEl) noteEl.textContent = 'YouTube வீடியோவின் Thumbnail கருப்புக் கோடுகள் நீக்கப்பட்டு 1200×628 அளவிற்கு மாற்றப்பட்டுள்ளது! (வேண்டுமெனில் Custom Thumbnail-உம் அப்லோட் செய்யலாம்).';
                 return;
             }
 
@@ -2965,17 +3047,46 @@
             previewDawahThumbnail();
         }
 
+        async function uploadDataUrlToStorage(dataUrl, folder = 'bayans') {
+            if (!supabaseClient || !dataUrl || !dataUrl.startsWith('data:')) return dataUrl;
+            try {
+                const res = await fetch(dataUrl);
+                const blob = await res.blob();
+                const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+                const { error } = await supabaseClient.storage
+                    .from(STORAGE_BUCKET)
+                    .upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+                if (!error) {
+                    const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+                    if (data?.publicUrl) return data.publicUrl;
+                }
+            } catch (_) {}
+            return dataUrl;
+        }
+
         document.getElementById('adm-bayan-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminLoggedIn) return;
             const editId = document.getElementById('edit-dwb-id').value;
             const file = document.getElementById('dwb-image-file').files[0];
-            const imgUrl = file ? await uploadOgReadyThumbnail(file, 'bayans') : '';
+            const ytRawUrl = document.getElementById('dwb-youtube-url').value.trim();
+            let imgUrl = file ? await uploadOgReadyThumbnail(file, 'bayans') : '';
+
+            // If no custom image uploaded, auto-convert YouTube thumbnail to clean 1200x628 (stripping top/bottom black bars)
+            if (!imgUrl && ytRawUrl) {
+                const ytMax = getYouTubeThumbUrl(ytRawUrl);
+                const ytHq = getYouTubeFallbackThumbUrl(ytRawUrl);
+                const cleanYtDataUrl = await cropUrlToWhatsAppOgDataUrl(ytMax, ytHq, 1200, 628, 0.86);
+                if (cleanYtDataUrl) {
+                    imgUrl = await uploadDataUrlToStorage(cleanYtDataUrl, 'bayans');
+                }
+            }
+
             const uploadDateVal = document.getElementById('dwb-upload-date').value || new Date().toISOString().slice(0, 10);
             const payload = {
                 title: document.getElementById('dwb-title').value.trim(),
                 meta: document.getElementById('dwb-meta').value.trim(),
-                youtube_url: document.getElementById('dwb-youtube-url').value.trim(),
+                youtube_url: ytRawUrl,
                 upload_date: uploadDateVal,
                 duration: document.getElementById('dwb-duration').value.trim(),
                 description: document.getElementById('dwb-desc').value
