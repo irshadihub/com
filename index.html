@@ -251,37 +251,20 @@
             </div>
         </section>
 
-        <!-- Latest Updates -->
+        <!-- New Release -->
         <section class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-200/80 shadow-md">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block">New Announcements</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Latest Updates</h2>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block">Latest Videos &amp; Posts</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">New Release</h2>
                     </div>
-                    <span id="updates-count-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-amber-900 text-xs font-extrabold">0 Updates</span>
+                    <span id="updates-count-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-amber-900 text-xs font-extrabold">0 Releases</span>
                 </div>
                 <div id="public-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
-        <!-- Recently Viewed History -->
-        <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-200/80 shadow-md">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block">Activity Log</span>
-                        <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-                            Recently Viewed History <span class="text-sm font-semibold text-slate-500">(சமீபத்தில் பார்த்தவை)</span>
-                        </h2>
-                    </div>
-                    <button type="button" onclick="clearHistory()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-700 text-xs font-bold transition cursor-pointer">
-                        <i class="fa-solid fa-trash-can mr-1"></i>Clear History
-                    </button>
-                </div>
-                <div id="recent-history-list" class="flex flex-wrap gap-2.5"></div>
-            </div>
-        </section>
     </main>
 
     <!-- ===================================================================== -->
@@ -506,6 +489,7 @@
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="setDawahFilter('All')" data-dw-filter="All" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer">All</button>
                         <button type="button" onclick="setDawahFilter('Video')" data-dw-filter="Video" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">YouTube Videos</button>
+                        <button type="button" onclick="setDawahFilter('Short')" data-dw-filter="Short" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">YouTube Shorts</button>
                         <button type="button" onclick="setDawahFilter('Article')" data-dw-filter="Article" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">Long Posts &amp; Photos</button>
                     </div>
                 </div>
@@ -566,6 +550,32 @@
                     <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-2"></i>WhatsApp: <a href="https://wa.me/94741764088" target="_blank" rel="noopener" class="text-blue-700 hover:underline">+94 74 176 4088</a></p>
                     <p><i class="fa-solid fa-phone text-slate-600 mr-2"></i>Sri Lanka: <a href="tel:+94741764088" class="hover:underline">+94 74 176 4088</a> • Qatar: <a href="tel:+97477487004" class="hover:underline">+974 7748 7004</a></p>
                     <p><i class="fa-solid fa-envelope text-amber-600 mr-2"></i>Email: <a href="mailto:moulaviushanmohammadnowshar@gmail.com" class="text-blue-700 hover:underline break-all">moulaviushanmohammadnowshar@gmail.com</a></p>
+                </div>
+
+                <!-- Working Team Details -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-users text-indigo-600"></i> Our Working Team
+                        </h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">Irshadi Hub Team</span>
+                    </div>
+                    <div id="about-team-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 border border-blue-200/80 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">BN</div>
+                            <div class="min-w-0">
+                                <p class="font-extrabold text-sm text-slate-900 leading-snug">Mrs. Binth Nisar Badriyya</p>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 text-[11px] font-extrabold">Dip in IT</span>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/60 border border-emerald-200/80 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">BH</div>
+                            <div class="min-w-0">
+                                <p class="font-extrabold text-sm text-slate-900 leading-snug">Ms. Binth Hussain</p>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">BA</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -642,7 +652,8 @@
                 <button type="button" data-adm-tab="home_updates" onclick="switchAdminTab('home_updates')" class="adm-tab-btn px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold cursor-pointer">Home &amp; Updates</button>
                 <button type="button" data-adm-tab="digital_adm" onclick="switchAdminTab('digital_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-blue-700 hover:bg-blue-50 text-xs font-extrabold cursor-pointer">Digital (Works &amp; Feedback)</button>
                 <button type="button" data-adm-tab="tuition_adm" onclick="switchAdminTab('tuition_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-orange-700 hover:bg-orange-50 text-xs font-extrabold cursor-pointer">Tuition (Classes &amp; Institutes)</button>
-                <button type="button" data-adm-tab="dawah_adm" onclick="switchAdminTab('dawah_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">Da'wah (YouTube &amp; Long Posts)</button>
+                <button type="button" data-adm-tab="dawah_adm" onclick="switchAdminTab('dawah_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-emerald-700 hover:bg-emerald-50 text-xs font-extrabold cursor-pointer">Da'wah (Videos, Shorts &amp; Texts)</button>
+                <button type="button" data-adm-tab="visitors_adm" onclick="switchAdminTab('visitors_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-indigo-700 hover:bg-indigo-50 text-xs font-extrabold cursor-pointer"><i class="fa-solid fa-chart-line mr-1"></i>Site Visitors</button>
                 <button type="button" data-adm-tab="share_pages_adm" onclick="switchAdminTab('share_pages_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-teal-700 hover:bg-teal-50 text-xs font-extrabold cursor-pointer">WhatsApp Thumbnail Pages</button>
                 <button type="button" data-adm-tab="customize_adm" onclick="switchAdminTab('customize_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-purple-700 hover:bg-purple-50 text-xs font-extrabold cursor-pointer">Full Page Customize</button>
                 <button type="button" data-adm-tab="files_adm" onclick="switchAdminTab('files_adm')" class="adm-tab-btn px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-xs font-extrabold cursor-pointer">Site Files</button>
@@ -850,11 +861,11 @@
                 </div>
             </div>
 
-            <!-- 4. DA'WAH ADMIN (YOUTUBE VIDEO + PHOTO + LONG ISLAMIC POSTS) -->
+            <!-- 4. DA'WAH ADMIN (YOUTUBE VIDEO / SHORTS + PHOTO + LONG ISLAMIC POSTS + EDITABLE ISLAMIC TEXTS) -->
             <div id="adm-panel-dawah_adm" style="display:none;" class="space-y-8">
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm">
-                    <h2 id="dwb-form-heading" class="text-lg font-black text-emerald-950 mb-1">Upload Da'wah YouTube Video, Photo &amp; Long Islamic Post</h2>
-                    <p class="text-xs text-slate-500 mb-4">YouTube link போட்டால் வீடியோவாகத் தெரியும்; கீழே எவ்வளவு பெரிய இஸ்லாமியக் கருத்தையும் / கட்டுரையும் தாராளமாக எழுதலாம்.</p>
+                    <h2 id="dwb-form-heading" class="text-lg font-black text-emerald-950 mb-1">Upload Da'wah YouTube Video / Short, Photo &amp; Long Islamic Post</h2>
+                    <p class="text-xs text-slate-500 mb-4">YouTube video அல்லது YouTube Shorts link போட்டால் flexible screen-இல் இயங்கும்; Upload Date மற்றும் Video Time (Duration) ஆகியவற்றையும் இணைக்கலாம்.</p>
 
                     <form id="adm-bayan-form" class="space-y-4">
                         <input type="hidden" id="edit-dwb-id">
@@ -871,12 +882,23 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">YouTube Video Link (Optional)</label>
-                                <input id="dwb-youtube-url" type="url" placeholder="https://youtu.be/... or https://youtube.com/watch?v=..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">YouTube Video or Shorts Link (Optional)</label>
+                                <input id="dwb-youtube-url" type="url" placeholder="https://youtu.be/... or https://youtube.com/shorts/..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Photo / Poster Image (Optional)</label>
                                 <input id="dwb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Upload Date (பதிவேற்றிய திகதி)</label>
+                                <input id="dwb-upload-date" type="date" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Video Duration / Time (உ-ம்: 12:45 அல்லது 0:58)</label>
+                                <input id="dwb-duration" type="text" placeholder="e.g. 15:30 or 0:55" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                         </div>
 
@@ -892,6 +914,111 @@
                     </form>
                     <div id="adm-bayans-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
+
+                <!-- EDITABLE IRSHADI DA'WAH ISLAMIC TEXTS (REMINDER, ARTICLES, SHORT REMINDERS, Q&A) -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">Editable Da'wah Texts</span>
+                            <h2 class="text-lg font-black text-emerald-950 mt-1">Edit Irshadi Da'wah Islamic Texts (தமிழ் / සිංහල / English)</h2>
+                            <p class="text-xs text-slate-500">Da'wah பக்கத்தில் உள்ள Daily Islamic Reminder, Featured Reflections, Short Reminders மற்றும் Q&amp;A ஆகியவற்றை இங்கு திருத்தலாம்.</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-emerald-950 p-1.5 rounded-xl">
+                            <button type="button" onclick="loadDawahTextEditor('ta')" data-ed-dw-lang="ta" class="ed-dw-lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 text-emerald-950 cursor-pointer">தமிழ்</button>
+                            <button type="button" onclick="loadDawahTextEditor('si')" data-ed-dw-lang="si" class="ed-dw-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-100 cursor-pointer">සිංහල</button>
+                            <button type="button" onclick="loadDawahTextEditor('en')" data-ed-dw-lang="en" class="ed-dw-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-100 cursor-pointer">English</button>
+                        </div>
+                    </div>
+
+                    <form id="dawah-texts-editor-form" class="space-y-5">
+                        <input type="hidden" id="ed-dw-current-lang" value="ta">
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Daily Islamic Reminder</label>
+                            <textarea id="ed-dw-reminder" rows="2" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-emerald-800 block">Featured Reflection 1</span>
+                                <input id="ed-dw-art1-title" type="text" placeholder="Article 1 Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <textarea id="ed-dw-art1-sum" rows="3" placeholder="Article 1 Summary" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></textarea>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-emerald-800 block">Featured Reflection 2</span>
+                                <input id="ed-dw-art2-title" type="text" placeholder="Article 2 Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <textarea id="ed-dw-art2-sum" rows="3" placeholder="Article 2 Summary" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-slate-700 block">Short Reminder 1</span>
+                                <input id="ed-dw-bay1-title" type="text" placeholder="Reminder 1 Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <input id="ed-dw-bay1-meta" type="text" placeholder="Subtitle / Channel" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-slate-700 block">Short Reminder 2</span>
+                                <input id="ed-dw-bay2-title" type="text" placeholder="Reminder 2 Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <input id="ed-dw-bay2-meta" type="text" placeholder="Subtitle / Channel" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-emerald-800 block">Q&amp;A Item 1</span>
+                                <input id="ed-dw-qa1-q" type="text" placeholder="Question 1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <textarea id="ed-dw-qa1-a" rows="2" placeholder="Answer 1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></textarea>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200 space-y-2.5">
+                                <span class="text-xs font-extrabold text-emerald-800 block">Q&amp;A Item 2</span>
+                                <input id="ed-dw-qa2-q" type="text" placeholder="Question 2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <textarea id="ed-dw-qa2-a" rows="2" placeholder="Answer 2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs cursor-pointer">Save Islamic Texts</button>
+                            <button type="button" onclick="resetDawahTextsForLang()" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">Reset Default</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 4B. SITE VISITORS ANALYTICS PANEL -->
+            <div id="adm-panel-visitors_adm" style="display:none;" class="bg-white p-6 sm:p-8 rounded-3xl border border-indigo-200 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold uppercase">Live Visitor Monitor</span>
+                        <h2 class="text-xl font-black text-slate-900 mt-2">Site Visitors Log (யாரெல்லாம் Visit பண்ணியிருக்கிறார்கள்)</h2>
+                        <p class="text-xs text-slate-500 mt-1">உங்கள் இணையதளத்தைப் பார்வையிடுபவர்களின் நேரடி விவரங்கள், சாதனம் (Mobile/PC), நேரம் மற்றும் பார்த்த பக்கங்கள்.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="refreshVisitorLogs()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+                            <i class="fa-solid fa-rotate mr-1"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                        <span class="text-[11px] font-extrabold uppercase text-indigo-600 block">Total Visits</span>
+                        <strong id="vis-stat-total" class="text-2xl font-black text-indigo-950 mt-1 block">0</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-[11px] font-extrabold uppercase text-emerald-600 block">Today Visits</span>
+                        <strong id="vis-stat-today" class="text-2xl font-black text-emerald-950 mt-1 block">0</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <span class="text-[11px] font-extrabold uppercase text-amber-600 block">Unique Visitors</span>
+                        <strong id="vis-stat-unique" class="text-2xl font-black text-amber-950 mt-1 block">0</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                        <span class="text-[11px] font-extrabold uppercase text-blue-600 block">Mobile / Desktop</span>
+                        <strong id="vis-stat-device" class="text-sm font-black text-blue-950 mt-2 block">0 Mobile • 0 PC</strong>
+                    </div>
+                </div>
+
+                <div id="adm-visitors-list" class="space-y-3"></div>
             </div>
 
             <!-- 5. WHATSAPP THUMBNAIL SHARE PAGES GENERATOR -->
@@ -971,25 +1098,33 @@
         </div>
     </section>
 
-    <!-- HD Lightbox & Video / Full Article Modal -->
-    <div id="lightbox-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 overflow-y-auto" onclick="closeLightbox()">
-        <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-5 py-3.5 bg-slate-950 text-white">
+    <!-- HD Lightbox & Flexible Video / Shorts / Full Article Modal -->
+    <div id="lightbox-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="closeLightbox()">
+        <div id="lb-dialog" class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto transition-all duration-300" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-b border-white/10">
                 <div class="min-w-0 pr-3">
                     <span id="lb-tag" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 block"></span>
-                    <span id="lb-title" class="font-bold text-sm sm:text-base text-white truncate block"></span>
+                    <span id="lb-title" class="font-extrabold text-sm sm:text-lg text-white leading-snug block"></span>
+                    <div id="lb-meta-badges" style="display:none;" class="flex flex-wrap items-center gap-2 mt-1.5"></div>
                 </div>
-                <button type="button" onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-amber-400 flex items-center justify-center text-lg shrink-0 cursor-pointer">&times;</button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="lb-aspect-toggle" type="button" onclick="toggleLightboxAspect()" style="display:none;" title="Switch Landscape / Shorts View" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-expand mr-1"></i><span id="lb-aspect-label">Shorts / Wide</span>
+                    </button>
+                    <button type="button" onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-red-500/80 text-amber-400 hover:text-white flex items-center justify-center text-xl transition cursor-pointer">&times;</button>
+                </div>
             </div>
 
-            <!-- YouTube Embed Container -->
-            <div id="lb-video-wrap" style="display:none;" class="bg-black w-full aspect-video">
-                <iframe id="lb-video-frame" src="" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <!-- Flexible YouTube Video / Shorts Container -->
+            <div id="lb-video-wrap" style="display:none;" class="bg-black w-full flex items-center justify-center">
+                <div id="lb-video-ratio" class="w-full aspect-video max-h-[75vh] transition-all duration-300">
+                    <iframe id="lb-video-frame" src="" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
             </div>
 
             <!-- Image Container -->
             <div id="lb-img-wrap" class="bg-slate-950 flex items-center justify-center">
-                <img id="lb-img" src="" alt="" class="w-full max-h-[58vh] object-contain">
+                <img id="lb-img" src="" alt="" class="w-full max-h-[62vh] object-contain">
             </div>
 
             <div class="p-5 sm:p-6 bg-white border-t border-slate-100 space-y-4 max-h-[45vh] overflow-y-auto">
@@ -1098,7 +1233,8 @@
             institutes: 'ih_v6_tuition_institutes',
             bayans: 'ih_v6_dawah_bayans',
             files: 'ih_v6_site_files',
-            history: 'ih_v6_history',
+            dawahCustomTexts: 'ih_v6_dawah_custom_texts',
+            visitors: 'ih_v6_visitors',
             adminAuth: 'ih_v6_admin_auth'
         };
 
@@ -1232,9 +1368,13 @@
             return '';
         }
 
+        function isYouTubeShortUrl(url) {
+            return /youtube\.com\/shorts\//i.test(String(url || '').trim());
+        }
+
         function getYouTubeEmbedUrl(url) {
             const id = extractYouTubeId(url);
-            return id ? `https://www.youtube.com/embed/${id}?rel=0` : '';
+            return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1` : '';
         }
 
         function getYouTubeThumbUrl(url) {
@@ -1556,6 +1696,7 @@
                     settingsRes.data.forEach(row => {
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
+                        if (row.id === KEYS.dawahCustomTexts && row.data) safeSet(KEYS.dawahCustomTexts, row.data);
                         if (row.id === KEYS.heroImg && row.data?.image_url) {
                             try { localStorage.setItem(KEYS.heroImg, row.data.image_url); } catch (_) {}
                         }
@@ -1577,6 +1718,7 @@
                 renderDigitalFeedbacks();
                 renderTuitionData();
                 renderRecentBayans();
+                setDawahLang(currentDawahLang);
                 renderSiteFiles();
                 renderSharePagesManager();
                 checkSharedItemUrl();
@@ -1807,39 +1949,129 @@
             showToast('Page customization applied!');
         });
 
-        function recordHistory(label, page) {
-            const existing = safeGet(KEYS.history, []);
-            const filtered = existing.filter(i => i.label !== label);
-            filtered.unshift({
-                label,
-                page,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
-            safeSet(KEYS.history, filtered.slice(0, 8));
-            renderHistory();
-        }
-
-        function clearHistory() {
-            safeSet(KEYS.history, []);
-            renderHistory();
-            showToast('History cleared');
-        }
-
-        function renderHistory() {
-            const el = document.getElementById('recent-history-list');
-            if (!el) return;
-            const list = safeGet(KEYS.history, []);
-            if (!list.length) {
-                el.innerHTML = `<span class="text-xs text-slate-500">No recent views yet.</span>`;
-                return;
+        function getVisitorProfile() {
+            let vid = '';
+            try {
+                vid = localStorage.getItem('ih_visitor_uid') || '';
+                if (!vid) {
+                    vid = 'V-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                    localStorage.setItem('ih_visitor_uid', vid);
+                }
+            } catch (_) {
+                vid = 'V-GUEST';
             }
-            el.innerHTML = list.map(item => `
-                <button type="button" onclick="navigateTo('${escapeAttr(item.page)}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 border border-indigo-200 text-indigo-950 text-xs font-bold flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>
-                    <span>${escapeHtml(item.label)}</span>
-                    <span class="text-[10px] text-indigo-600/80">${escapeHtml(item.time || '')}</span>
-                </button>
-            `).join('');
+            const ua = navigator.userAgent || '';
+            const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+            let browser = 'Browser';
+            if (/Edg\//i.test(ua)) browser = 'Edge';
+            else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+            else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+            else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+
+            let os = 'Device';
+            if (/Android/i.test(ua)) os = 'Android';
+            else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+            else if (/Windows/i.test(ua)) os = 'Windows';
+            else if (/Mac/i.test(ua)) os = 'Mac';
+
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            const ref = document.referrer ? document.referrer.replace(/^https?:\/\//, '').split('/')[0] : 'Direct Visit';
+            return {
+                visitor_id: vid,
+                device_type: isMobile ? 'Mobile' : 'Desktop',
+                device_info: `${os} • ${browser}`,
+                timezone: tz,
+                referrer: ref
+            };
+        }
+
+        async function trackSiteVisit(pageLabel = 'Home') {
+            if (isAdminLoggedIn) return;
+            const profile = getVisitorProfile();
+            const now = new Date();
+            const dateStr = now.toISOString().slice(0, 10);
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const entry = {
+                id: 'vis_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                visitor_id: profile.visitor_id,
+                page_viewed: pageLabel,
+                device_type: profile.device_type,
+                device_info: profile.device_info,
+                timezone: profile.timezone,
+                referrer: profile.referrer,
+                visit_date: dateStr,
+                visit_time: timeStr,
+                created_at: now.toISOString()
+            };
+
+            const list = safeGet(KEYS.visitors, []);
+            list.unshift(entry);
+            safeSet(KEYS.visitors, list.slice(0, 200));
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('ih_visitors').insert([entry]);
+                } catch (_) {}
+            }
+            if (isAdminLoggedIn) renderVisitorLogs();
+        }
+
+        async function refreshVisitorLogs() {
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('ih_visitors')
+                        .select('*')
+                        .order('created_at', { ascending: false })
+                        .limit(200);
+                    if (!error && Array.isArray(data)) {
+                        safeSet(KEYS.visitors, mergeById(data, safeGet(KEYS.visitors, [])));
+                    }
+                } catch (_) {}
+            }
+            renderVisitorLogs();
+            showToast('Visitor log refreshed!');
+        }
+
+        function renderVisitorLogs() {
+            const listEl = document.getElementById('adm-visitors-list');
+            if (!listEl) return;
+            const logs = safeGet(KEYS.visitors, []);
+            const todayStr = new Date().toISOString().slice(0, 10);
+            const todayCount = logs.filter(v => v.visit_date === todayStr).length;
+            const uniqueIds = new Set(logs.map(v => v.visitor_id)).size;
+            const mobileCount = logs.filter(v => v.device_type === 'Mobile').length;
+            const pcCount = logs.filter(v => v.device_type !== 'Mobile').length;
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('vis-stat-total', String(logs.length));
+            setTxt('vis-stat-today', String(todayCount));
+            setTxt('vis-stat-unique', String(uniqueIds));
+            setTxt('vis-stat-device', `${mobileCount} Mobile • ${pcCount} PC`);
+
+            listEl.innerHTML = logs.length ? logs.slice(0, 80).map(v => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl ${v.device_type === 'Mobile' ? 'bg-indigo-100 text-indigo-700' : 'bg-blue-100 text-blue-700'} flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${v.device_type === 'Mobile' ? 'fa-mobile-screen-button' : 'fa-desktop'}"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-xs text-slate-900">${escapeHtml(v.visitor_id || 'Visitor')}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">${escapeHtml(v.page_viewed || 'Home')}</span>
+                                <span class="text-[11px] font-semibold text-slate-600">${escapeHtml(v.device_info || '')}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+                                Source: ${escapeHtml(v.referrer || 'Direct')} ${v.timezone ? `• Zone: ${escapeHtml(v.timezone)}` : ''}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <span class="text-xs font-extrabold text-slate-800 block">${escapeHtml(v.visit_date || '')}</span>
+                        <span class="text-[11px] text-slate-500">${escapeHtml(v.visit_time || '')}</span>
+                    </div>
+                </div>
+            `).join('') : `<p class="text-xs text-slate-500">No visitor records yet.</p>`;
         }
 
         function shareRowHtml(type, id, title, extraUrl = '') {
@@ -1857,12 +2089,12 @@
 
         function renderUpdates() {
             const list = safeGet(KEYS.updates, []);
-            document.getElementById('updates-count-badge').textContent = `${list.length} Updates`;
+            document.getElementById('updates-count-badge').textContent = `${list.length} Releases`;
 
             document.getElementById('public-updates-grid').innerHTML = list.length ? list.map(u => `
-                <article onclick="recordHistory('Update: ${escapeAttr(u.title)}', 'home')" class="rounded-2xl border border-amber-200/70 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden flex flex-col justify-between cursor-pointer hover:border-amber-400 transition">
+                <article onclick="openItemByRef('update', '${escapeAttr(u.id)}')" class="rounded-2xl border border-amber-200/70 bg-gradient-to-b from-white to-amber-50/30 overflow-hidden flex flex-col justify-between cursor-pointer hover:border-amber-400 transition">
                     <div>
-                        ${u.image_url ? `<img src="${escapeAttr(u.image_url)}" alt="" onclick="event.stopPropagation(); openItemByRef('update', '${escapeAttr(u.id)}')" class="w-full h-40 object-cover bg-slate-200 cursor-pointer">` : ''}
+                        ${u.image_url ? `<img src="${escapeAttr(u.image_url)}" alt="" class="w-full h-44 object-cover bg-slate-200 cursor-pointer">` : ''}
                         <div class="p-5">
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase mb-2">${escapeHtml(u.category)}</span>
                             <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(u.title)}</h3>
@@ -1871,7 +2103,7 @@
                         </div>
                     </div>
                 </article>
-            `).join('') : `<p class="text-xs text-slate-500 col-span-full">No updates posted yet.</p>`;
+            `).join('') : `<p class="text-xs text-slate-500 col-span-full">No new releases posted yet.</p>`;
 
             document.getElementById('adm-updates-list').innerHTML = list.length ? list.map(u => `
                 <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
@@ -2333,21 +2565,33 @@
             renderRecentBayans();
         }
 
+        function formatDisplayDate(rawDate) {
+            if (!rawDate) return '';
+            const d = new Date(rawDate);
+            if (isNaN(d.getTime())) return String(rawDate);
+            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
         function renderRecentBayans() {
             const allList = safeGet(KEYS.bayans, []);
             const filtered = allList.filter(b => {
                 const hasYt = Boolean(extractYouTubeId(b.youtube_url));
-                if (activeDawahFilter === 'Video') return hasYt;
+                const isShort = isYouTubeShortUrl(b.youtube_url);
+                if (activeDawahFilter === 'Video') return hasYt && !isShort;
+                if (activeDawahFilter === 'Short') return isShort;
                 if (activeDawahFilter === 'Article') return !hasYt;
                 return true;
             });
 
             document.getElementById('dawah-recent-bayans-grid').innerHTML = filtered.length ? filtered.map(b => {
                 const ytId = extractYouTubeId(b.youtube_url);
+                const isShort = isYouTubeShortUrl(b.youtube_url);
                 const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
                 const fullText = String(b.description || '');
                 const isLong = fullText.length > 210 || fullText.split('\n').length > 4;
                 const previewText = isLong ? fullText.slice(0, 210).trim() + '...' : fullText;
+                const displayDate = formatDisplayDate(b.upload_date || (b.created_at ? b.created_at.slice(0, 10) : ''));
+                const durationTxt = String(b.duration || '').trim();
 
                 return `
                 <article class="bg-white rounded-2xl border border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
@@ -2357,22 +2601,43 @@
                                 <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 ${ytId ? `
                                     <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
-                                        <span class="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center text-xl shadow-xl">
+                                        <span class="w-14 h-14 rounded-full ${isShort ? 'bg-pink-600' : 'bg-red-600'} text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
                                             <i class="fa-solid fa-play ml-0.5"></i>
                                         </span>
                                     </div>
+                                ` : ''}
+                                ${durationTxt ? `
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-black/85 text-white text-[11px] font-extrabold tracking-wide shadow">
+                                        <i class="fa-regular fa-clock mr-1 text-amber-300"></i>${escapeHtml(durationTxt)}
+                                    </span>
+                                ` : ''}
+                                ${isShort ? `
+                                    <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-pink-600 text-white text-[10px] font-extrabold uppercase shadow">
+                                        Shorts
+                                    </span>
                                 ` : ''}
                             </div>
                         ` : ''}
                         <div class="p-5">
                             <div class="flex items-center justify-between gap-2 mb-1">
                                 <span class="text-[11px] font-extrabold text-emerald-700">${escapeHtml(b.meta)}</span>
-                                ${ytId ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold"><i class="fa-brands fa-youtube mr-1"></i>Video</span>` : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Post</span>`}
+                                ${ytId
+                                    ? (isShort
+                                        ? `<span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-extrabold"><i class="fa-solid fa-bolt mr-1"></i>Short</span>`
+                                        : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold"><i class="fa-brands fa-youtube mr-1"></i>Video</span>`)
+                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Post</span>`
+                                }
                             </div>
                             <h3 class="font-extrabold text-base text-emerald-950">${escapeHtml(b.title)}</h3>
+                            ${(displayDate || durationTxt) ? `
+                                <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] font-semibold text-slate-500">
+                                    ${displayDate ? `<span><i class="fa-regular fa-calendar mr-1 text-emerald-600"></i>${escapeHtml(displayDate)}</span>` : ''}
+                                    ${durationTxt ? `<span><i class="fa-regular fa-clock mr-1 text-amber-600"></i>${escapeHtml(durationTxt)}</span>` : ''}
+                                </div>
+                            ` : ''}
                             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>
                             <button type="button" onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="mt-2.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer">
-                                <span>${ytId ? 'Watch Video &amp; Read Details' : 'Read Full Islamic Post'}</span>
+                                <span>${ytId ? (isShort ? 'Watch Short &amp; Read Details' : 'Watch Video &amp; Read Details') : 'Read Full Islamic Post'}</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </button>
                             ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
@@ -2380,18 +2645,19 @@
                     </div>
                 </article>
                 `;
-            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos or posts added yet.</p>`;
+            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos, shorts or posts added yet.</p>`;
 
             document.getElementById('adm-bayans-list').innerHTML = allList.map(b => {
                 const ytId = extractYouTubeId(b.youtube_url);
                 const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
+                const displayDate = formatDisplayDate(b.upload_date || '');
                 return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         ${thumb ? `<img src="${escapeAttr(thumb)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></div>`}
                         <div class="min-w-0">
                             <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(b.title)}</p>
-                            <p class="text-[11px] text-emerald-700 truncate">${ytId ? 'YouTube Video • ' : ''}${escapeHtml(b.meta)}</p>
+                            <p class="text-[11px] text-emerald-700 truncate">${ytId ? (isYouTubeShortUrl(b.youtube_url) ? 'Short • ' : 'Video • ') : ''}${escapeHtml(b.meta)}${displayDate ? ' • ' + escapeHtml(displayDate) : ''}${b.duration ? ' (' + escapeHtml(b.duration) + ')' : ''}</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -2412,8 +2678,10 @@
             document.getElementById('dwb-title').value = b.title || '';
             document.getElementById('dwb-meta').value = b.meta || '';
             document.getElementById('dwb-youtube-url').value = b.youtube_url || '';
+            document.getElementById('dwb-upload-date').value = b.upload_date || '';
+            document.getElementById('dwb-duration').value = b.duration || '';
             document.getElementById('dwb-desc').value = b.description || '';
-            document.getElementById('dwb-form-heading').textContent = 'Edit Da\'wah Video / Post';
+            document.getElementById('dwb-form-heading').textContent = 'Edit Da\'wah Video / Short / Post';
             document.getElementById('dwb-submit-btn').textContent = 'Save Changes';
             document.getElementById('dwb-cancel-btn').style.display = 'inline-block';
             document.getElementById('adm-bayan-form').scrollIntoView({ behavior: 'smooth' });
@@ -2422,7 +2690,8 @@
         function resetBayanForm() {
             document.getElementById('adm-bayan-form').reset();
             document.getElementById('edit-dwb-id').value = '';
-            document.getElementById('dwb-form-heading').textContent = 'Upload Da\'wah YouTube Video, Photo & Long Islamic Post';
+            document.getElementById('dwb-upload-date').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('dwb-form-heading').textContent = 'Upload Da\'wah YouTube Video / Short, Photo & Long Islamic Post';
             document.getElementById('dwb-submit-btn').textContent = 'Publish Da\'wah Post / Video';
             document.getElementById('dwb-cancel-btn').style.display = 'none';
         }
@@ -2433,10 +2702,13 @@
             const editId = document.getElementById('edit-dwb-id').value;
             const file = document.getElementById('dwb-image-file').files[0];
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'bayans') : '';
+            const uploadDateVal = document.getElementById('dwb-upload-date').value || new Date().toISOString().slice(0, 10);
             const payload = {
                 title: document.getElementById('dwb-title').value.trim(),
                 meta: document.getElementById('dwb-meta').value.trim(),
                 youtube_url: document.getElementById('dwb-youtube-url').value.trim(),
+                upload_date: uploadDateVal,
+                duration: document.getElementById('dwb-duration').value.trim(),
                 description: document.getElementById('dwb-desc').value
             };
             if (editId) {
@@ -2578,9 +2850,10 @@
         }
 
         function switchAdminTab(tab) {
-            const panels = ['home_updates', 'digital_adm', 'tuition_adm', 'dawah_adm', 'share_pages_adm', 'customize_adm', 'files_adm'];
+            const panels = ['home_updates', 'digital_adm', 'tuition_adm', 'dawah_adm', 'visitors_adm', 'share_pages_adm', 'customize_adm', 'files_adm'];
             panels.forEach(p => {
-                document.getElementById(`adm-panel-${p}`).style.display = p === tab ? 'block' : 'none';
+                const el = document.getElementById(`adm-panel-${p}`);
+                if (el) el.style.display = p === tab ? 'block' : 'none';
             });
             document.querySelectorAll('.adm-tab-btn').forEach(btn => {
                 const active = btn.dataset.admTab === tab;
@@ -2589,6 +2862,8 @@
                     : 'adm-tab-btn px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-xs font-extrabold cursor-pointer';
             });
             if (tab === 'share_pages_adm') renderSharePagesManager();
+            if (tab === 'visitors_adm') renderVisitorLogs();
+            if (tab === 'dawah_adm') loadDawahTextEditor(document.getElementById('ed-dw-current-lang')?.value || 'ta');
         }
 
         function openItemByRef(type, id) {
@@ -2598,12 +2873,15 @@
             let desc = '';
             let reqField = '';
             let ytEmbed = '';
+            let isShortVideo = false;
+            let uploadDateStr = '';
+            let durationStr = '';
             let imgSrc = '';
             let extraShareUrl = '';
 
             if (type === 'update') {
                 item = safeGet(KEYS.updates, []).find(u => String(u.id) === String(id));
-                if (item) { tag = `Update • ${item.category}`; title = item.title; desc = item.description; imgSrc = item.image_url || ''; }
+                if (item) { tag = `New Release • ${item.category}`; title = item.title; desc = item.description; imgSrc = item.image_url || ''; }
             } else if (type === 'work') {
                 item = safeGet(KEYS.works, []).find(w => String(w.id) === String(id));
                 if (item) { tag = `Completed Work • ${item.field}`; title = item.title; desc = item.description; reqField = item.field; imgSrc = item.image_url || ''; }
@@ -2623,6 +2901,9 @@
                     title = item.title;
                     desc = item.description;
                     ytEmbed = getYouTubeEmbedUrl(item.youtube_url);
+                    isShortVideo = isYouTubeShortUrl(item.youtube_url);
+                    uploadDateStr = formatDisplayDate(item.upload_date || (item.created_at ? item.created_at.slice(0, 10) : ''));
+                    durationStr = String(item.duration || '').trim();
                     imgSrc = item.image_url || (!ytEmbed ? DEFAULT_HERO_IMG : '');
                     extraShareUrl = item.youtube_url || '';
                 }
@@ -2644,17 +2925,39 @@
             document.getElementById('lb-title').textContent = title;
             document.getElementById('lb-desc').textContent = desc || '';
 
+            const badgesEl = document.getElementById('lb-meta-badges');
+            if (badgesEl) {
+                const badges = [];
+                if (uploadDateStr) {
+                    badges.push(`<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 text-[11px] font-bold"><i class="fa-regular fa-calendar mr-1"></i>Uploaded: ${escapeHtml(uploadDateStr)}</span>`);
+                }
+                if (durationStr) {
+                    badges.push(`<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 text-[11px] font-bold"><i class="fa-regular fa-clock mr-1"></i>Duration: ${escapeHtml(durationStr)}</span>`);
+                }
+                if (ytEmbed) {
+                    badges.push(`<span class="px-2.5 py-0.5 rounded-full ${isShortVideo ? 'bg-pink-600/80 text-white' : 'bg-red-600/80 text-white'} text-[11px] font-bold">${isShortVideo ? 'YouTube Short (9:16)' : 'YouTube Video (16:9)'}</span>`);
+                }
+                badgesEl.innerHTML = badges.join('');
+                badgesEl.style.display = badges.length ? 'flex' : 'none';
+            }
+
             const videoWrap = document.getElementById('lb-video-wrap');
+            const videoRatio = document.getElementById('lb-video-ratio');
             const videoFrame = document.getElementById('lb-video-frame');
+            const aspectBtn = document.getElementById('lb-aspect-toggle');
             const imgWrap = document.getElementById('lb-img-wrap');
             const lbImg = document.getElementById('lb-img');
 
             if (ytEmbed) {
                 videoFrame.src = ytEmbed;
-                videoWrap.style.display = 'block';
+                videoWrap.style.display = 'flex';
+                aspectBtn.style.display = 'inline-flex';
+                applyLightboxVideoMode(isShortVideo ? 'short' : 'wide');
             } else {
                 videoFrame.src = '';
                 videoWrap.style.display = 'none';
+                aspectBtn.style.display = 'none';
+                document.getElementById('lb-dialog').className = 'max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto transition-all duration-300';
             }
 
             if (imgSrc) {
@@ -2686,6 +2989,29 @@
             }
 
             document.getElementById('lightbox-modal').style.display = 'flex';
+        }
+
+        let currentLbVideoMode = 'wide';
+
+        function applyLightboxVideoMode(mode) {
+            currentLbVideoMode = mode;
+            const dialog = document.getElementById('lb-dialog');
+            const ratio = document.getElementById('lb-video-ratio');
+            const label = document.getElementById('lb-aspect-label');
+            if (!dialog || !ratio) return;
+            if (mode === 'short') {
+                dialog.className = 'max-w-md w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-pink-400 flex flex-col my-auto transition-all duration-300';
+                ratio.className = 'w-full aspect-[9/16] max-h-[72vh] mx-auto transition-all duration-300';
+                if (label) label.textContent = 'Wide 16:9';
+            } else {
+                dialog.className = 'max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto transition-all duration-300';
+                ratio.className = 'w-full aspect-video max-h-[72vh] transition-all duration-300';
+                if (label) label.textContent = 'Shorts 9:16';
+            }
+        }
+
+        function toggleLightboxAspect() {
+            applyLightboxVideoMode(currentLbVideoMode === 'short' ? 'wide' : 'short');
         }
 
         function closeLightbox() {
@@ -2767,12 +3093,13 @@
             });
 
             const labels = {
-                digital: '💻 Digital Service',
-                tuition: '📚 Sinhala Tuition Class',
-                dawah: '🕌 Irshadi Da\'wah',
-                about: '📞 About & Contact'
+                home: 'Home',
+                digital: 'Digital Service',
+                tuition: 'Sinhala Tuition Class',
+                dawah: 'Irshadi Da\'wah',
+                about: 'About & Contact'
             };
-            if (labels[target]) recordHistory(labels[target], target);
+            if (labels[target]) trackSiteVisit(labels[target]);
 
             syncAdminUI();
             try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
@@ -2815,9 +3142,80 @@
             document.querySelectorAll('.i18n-back-home').forEach(el => el.textContent = t.backHome);
         }
 
+        function getDawahLangData(lang) {
+            const code = DAWAH_CONTENT[lang] ? lang : 'ta';
+            const customAll = safeGet(KEYS.dawahCustomTexts, {});
+            return customAll[code] ? customAll[code] : DAWAH_CONTENT[code];
+        }
+
+        function loadDawahTextEditor(lang) {
+            const code = DAWAH_CONTENT[lang] ? lang : 'ta';
+            const data = getDawahLangData(code);
+            const hiddenLang = document.getElementById('ed-dw-current-lang');
+            if (!hiddenLang) return;
+            hiddenLang.value = code;
+
+            document.querySelectorAll('.ed-dw-lang-btn').forEach(btn => {
+                const active = btn.dataset.edDwLang === code;
+                btn.className = active
+                    ? 'ed-dw-lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 text-emerald-950 cursor-pointer'
+                    : 'ed-dw-lang-btn px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-100 cursor-pointer';
+            });
+
+            document.getElementById('ed-dw-reminder').value = data.reminder || '';
+            document.getElementById('ed-dw-art1-title').value = data.articles?.[0]?.title || '';
+            document.getElementById('ed-dw-art1-sum').value = data.articles?.[0]?.summary || '';
+            document.getElementById('ed-dw-art2-title').value = data.articles?.[1]?.title || '';
+            document.getElementById('ed-dw-art2-sum').value = data.articles?.[1]?.summary || '';
+            document.getElementById('ed-dw-bay1-title').value = data.bayans?.[0]?.title || '';
+            document.getElementById('ed-dw-bay1-meta').value = data.bayans?.[0]?.meta || '';
+            document.getElementById('ed-dw-bay2-title').value = data.bayans?.[1]?.title || '';
+            document.getElementById('ed-dw-bay2-meta').value = data.bayans?.[1]?.meta || '';
+            document.getElementById('ed-dw-qa1-q').value = data.qa?.[0]?.q || '';
+            document.getElementById('ed-dw-qa1-a').value = data.qa?.[0]?.a || '';
+            document.getElementById('ed-dw-qa2-q').value = data.qa?.[1]?.q || '';
+            document.getElementById('ed-dw-qa2-a').value = data.qa?.[1]?.a || '';
+        }
+
+        document.getElementById('dawah-texts-editor-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const code = document.getElementById('ed-dw-current-lang').value || 'ta';
+            const customAll = safeGet(KEYS.dawahCustomTexts, {});
+            customAll[code] = {
+                reminder: document.getElementById('ed-dw-reminder').value.trim(),
+                articles: [
+                    { title: document.getElementById('ed-dw-art1-title').value.trim(), summary: document.getElementById('ed-dw-art1-sum').value.trim() },
+                    { title: document.getElementById('ed-dw-art2-title').value.trim(), summary: document.getElementById('ed-dw-art2-sum').value.trim() }
+                ],
+                bayans: [
+                    { title: document.getElementById('ed-dw-bay1-title').value.trim(), meta: document.getElementById('ed-dw-bay1-meta').value.trim() },
+                    { title: document.getElementById('ed-dw-bay2-title').value.trim(), meta: document.getElementById('ed-dw-bay2-meta').value.trim() }
+                ],
+                qa: [
+                    { q: document.getElementById('ed-dw-qa1-q').value.trim(), a: document.getElementById('ed-dw-qa1-a').value.trim() },
+                    { q: document.getElementById('ed-dw-qa2-q').value.trim(), a: document.getElementById('ed-dw-qa2-a').value.trim() }
+                ]
+            };
+            await saveSettingToCloud(KEYS.dawahCustomTexts, customAll);
+            setDawahLang(currentDawahLang);
+            showToast('Irshadi Da\'wah Islamic texts saved!');
+        });
+
+        async function resetDawahTextsForLang() {
+            if (!isAdminLoggedIn) return;
+            const code = document.getElementById('ed-dw-current-lang').value || 'ta';
+            const customAll = safeGet(KEYS.dawahCustomTexts, {});
+            delete customAll[code];
+            await saveSettingToCloud(KEYS.dawahCustomTexts, customAll);
+            loadDawahTextEditor(code);
+            setDawahLang(currentDawahLang);
+            showToast('Reset to default Da\'wah texts!');
+        }
+
         function setDawahLang(lang) {
             currentDawahLang = DAWAH_CONTENT[lang] ? lang : 'ta';
-            const data = DAWAH_CONTENT[currentDawahLang];
+            const data = getDawahLangData(currentDawahLang);
 
             document.querySelectorAll('.dw-lang-btn').forEach(btn => {
                 const active = btn.dataset.dwLang === currentDawahLang;
@@ -2898,8 +3296,10 @@
             renderTuitionData();
             renderRecentBayans();
             renderUpdates();
-            renderHistory();
             renderSiteFiles();
+            loadDawahTextEditor('ta');
+            const dateInput = document.getElementById('dwb-upload-date');
+            if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
             renderSharePagesManager();
 
             if (hasAdminFlag()) {
