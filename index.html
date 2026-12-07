@@ -271,6 +271,48 @@
             </div>
         </section>
 
+        <!-- Irshadi Da'wah - Latest Videos (Separate Home Section) -->
+        <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 rounded-3xl p-6 sm:p-8 border-2 border-emerald-200 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                            <i class="fa-brands fa-youtube text-red-600 text-sm"></i> Irshadi Da'wah • New Videos
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-emerald-950 mt-0.5">Latest Da'wah Videos &amp; Shorts</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="home-dawah-videos-count" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">0 Videos</span>
+                        <button type="button" onclick="navigateTo('dawah')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition cursor-pointer">
+                            View All Da'wah <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="home-dawah-videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Customer Feedbacks (Home Page Showcase) -->
+        <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/40 rounded-3xl p-6 sm:p-8 border-2 border-blue-200 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">
+                            <i class="fa-solid fa-star text-amber-500"></i> Trusted Client Reviews
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">Customer Feedbacks</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="home-feedback-count" class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">0 Reviews</span>
+                        <button type="button" onclick="navigateTo('digital')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition cursor-pointer">
+                            Digital Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="home-feedback-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
         <!-- Recently Viewed History -->
         <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-200/80 shadow-md">
@@ -645,12 +687,12 @@
 
             <form id="admin-login-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Admin Email</label>
-                    <input id="admin-email" type="email" value="moulaviushanmohammadnowshar@gmail.com" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Username</label>
+                    <input id="admin-email" type="text" placeholder="@Noushad" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Password</label>
-                    <input id="admin-password" type="password" value="Irshadi4088" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <input id="admin-password" type="password" placeholder="Enter password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <p id="admin-login-err" style="display:none;" class="text-xs font-bold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm transition cursor-pointer">
@@ -791,30 +833,41 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm">
-                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-4">Upload Customer Feedback (With Image)</h2>
+                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-1">Add Customer Feedback (Text + Icon அல்லது Image)</h2>
+                    <p class="text-xs text-slate-500 mb-4">Image இல்லாமல் வெறும் Text-ஆக type செய்து போட்டாலும் அழகான Verified Customer Icon &amp; Quote Card-ஆக Home Page மற்றும் Digital Service பக்கத்தில் காட்சியளிக்கும்.</p>
                     <form id="adm-fb-form" class="space-y-4">
                         <input type="hidden" id="edit-dfb-id">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Name</label>
-                                <input id="dfb-name" type="text" required placeholder="Customer name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <input id="dfb-name" type="text" required placeholder="e.g. Mohamed Firdous / Sithara" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Service / Icon Style</label>
+                                <select id="dfb-icon-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                    <option value="verified">✅ Verified Client Badge</option>
+                                    <option value="design">🎨 Graphic &amp; Logo Client</option>
+                                    <option value="web">💻 Web &amp; IT Client</option>
+                                    <option value="typing">⌨️ Typing &amp; Document Client</option>
+                                    <option value="student">🎓 Sinhala Tuition Student / Parent</option>
+                                </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Rating</label>
                                 <select id="dfb-rating" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                    <option value="5">5 Stars</option>
-                                    <option value="4">4 Stars</option>
-                                    <option value="3">3 Stars</option>
+                                    <option value="5">★★★★★ (5 Stars)</option>
+                                    <option value="4">★★★★☆ (4 Stars)</option>
+                                    <option value="3">★★★☆☆ (3 Stars)</option>
                                 </select>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-400">(Optional when editing)</span></label>
-                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Feedback Text (கஸ்டமர் கருத்தை இங்கு Type செய்யவும்)</label>
+                            <textarea id="dfb-comment" rows="3" placeholder="e.g. மிக நேர்த்தியான வடிவமைப்பு, குறித்த நேரத்தில் மிகத் துல்லியமாக முடித்துக் கொடுத்தார்கள். மிக்க நன்றி!" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Note (Optional)</label>
-                            <input id="dfb-comment" type="text" placeholder="Short feedback note..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-400">(Optional — Text மட்டும் போதும் என்றால் இதை விடலாம்)</span></label>
+                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button id="dfb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Customer Feedback</button>
@@ -1241,8 +1294,8 @@
         const STORAGE_BUCKET = 'completed-works';
 
         const WHATSAPP_NUMBER = '94741764088';
-        const ADMIN_EMAIL = 'moulaviushanmohammadnowshar@gmail.com';
-        const ADMIN_PASS = ['Irshadi', '4088'].join('');
+        const ADMIN_USER = '@noushad';
+        const ADMIN_PASS = ['Noushad', '2614'].join('');
         const SITE_NAME = 'Irshadi Hub';
         const DEFAULT_BASE_URL = 'https://irshadihub.github.io/com/';
         const DEFAULT_HERO_IMG = 'My Pic.jpeg';
@@ -1273,7 +1326,7 @@
             dawahCustomTexts: 'ih_v6_dawah_custom_texts',
             visitors: 'ih_v6_visitors',
             history: 'ih_v6_history',
-            adminAuth: 'ih_v6_admin_auth'
+            adminAuth: 'ih_v7_admin_auth'
         };
 
         const UI_TEXT = {
@@ -2589,26 +2642,102 @@
             renderDigitalWorks();
         });
 
-        function renderDigitalFeedbacks() {
-            const list = safeGet(KEYS.feedbacks, []);
-            document.getElementById('digital-feedback-grid').innerHTML = list.length ? list.map(fb => `
-                <article class="bg-white rounded-2xl border border-blue-200/80 overflow-hidden shadow-sm hover:shadow-lg transition">
-                    <img src="${escapeAttr(fb.image_url)}" alt="${escapeAttr(fb.client_name)}" onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="w-full h-44 object-cover bg-slate-900 cursor-pointer">
-                    <div class="p-5">
-                        <span class="text-[11px] font-bold text-amber-500 block mb-1">${'★'.repeat(Number(fb.rating) || 5)}</span>
-                        <h3 class="font-extrabold text-base text-blue-950">${escapeHtml(fb.client_name)}</h3>
-                        ${fb.comment ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(fb.comment)}</p>` : ''}
+        function getFeedbackBadgeMeta(iconType) {
+            const map = {
+                design: { icon: 'fa-pen-nib', label: 'Graphic & Logo Client', bg: 'from-blue-600 to-indigo-700', pill: 'bg-blue-100 text-blue-800' },
+                web: { icon: 'fa-laptop-code', label: 'Web & IT Client', bg: 'from-cyan-600 to-blue-700', pill: 'bg-cyan-100 text-cyan-800' },
+                typing: { icon: 'fa-keyboard', label: 'Typing & Document Client', bg: 'from-indigo-600 to-purple-700', pill: 'bg-indigo-100 text-indigo-800' },
+                student: { icon: 'fa-graduation-cap', label: 'Sinhala Tuition Feedback', bg: 'from-orange-500 to-amber-600', pill: 'bg-orange-100 text-orange-800' },
+                verified: { icon: 'fa-circle-check', label: 'Verified Customer', bg: 'from-emerald-600 to-teal-700', pill: 'bg-emerald-100 text-emerald-800' }
+            };
+            return map[iconType] || map.verified;
+        }
+
+        function buildFeedbackCardHtml(fb) {
+            const badge = getFeedbackBadgeMeta(fb.icon_type || 'verified');
+            const starsCount = Math.min(5, Math.max(1, Number(fb.rating) || 5));
+            const starsHtml = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+            const hasImage = Boolean(fb.image_url && String(fb.image_url).trim());
+
+            return `
+                <article onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="bg-white rounded-2xl border-2 border-blue-100 hover:border-blue-400 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        ${hasImage ? `
+                            <div class="relative w-full h-44 bg-slate-900 overflow-hidden">
+                                <img src="${escapeAttr(fb.image_url)}" alt="${escapeAttr(fb.client_name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 text-amber-300 text-[10px] font-extrabold backdrop-blur-sm">
+                                    <i class="fa-solid ${badge.icon} mr-1"></i>${escapeHtml(badge.label)}
+                                </span>
+                            </div>
+                        ` : `
+                            <div class="p-5 pb-0 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${badge.bg} text-white flex items-center justify-center text-lg shadow-md shrink-0 group-hover:scale-105 transition">
+                                        <i class="fa-solid ${badge.icon}"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-extrabold text-base text-slate-900 truncate">${escapeHtml(fb.client_name)}</h3>
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${badge.pill} text-[10px] font-extrabold mt-0.5">
+                                            <i class="fa-solid fa-badge-check"></i>${escapeHtml(badge.label)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-quote-right"></i>
+                                </div>
+                            </div>
+                        `}
+                        <div class="p-5 ${hasImage ? '' : 'pt-4'}">
+                            ${hasImage ? `
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-extrabold text-base text-blue-950">${escapeHtml(fb.client_name)}</h3>
+                                    <span class="text-xs font-extrabold text-amber-500 tracking-wider">${starsHtml}</span>
+                                </div>
+                            ` : `
+                                <div class="flex items-center gap-1.5 text-amber-500 text-xs font-extrabold tracking-wider mb-2.5">
+                                    <span>${starsHtml}</span>
+                                    <span class="text-[10px] text-slate-400 font-bold">(${starsCount}.0)</span>
+                                </div>
+                            `}
+                            ${fb.comment ? `
+                                <div class="${hasImage ? '' : 'p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-100/80'}">
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body">${hasImage ? '' : '“'}${escapeHtml(fb.comment)}${hasImage ? '' : '”'}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div class="px-5 pb-4">
                         ${shareRowHtml('feedback', fb.id, fb.client_name)}
                     </div>
                 </article>
-            `).join('') : `<p class="text-xs text-slate-500 col-span-full">No customer feedback images added yet.</p>`;
+            `;
+        }
 
-            document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => `
+        function renderDigitalFeedbacks() {
+            const list = safeGet(KEYS.feedbacks, []);
+            const emptyHtml = `<p class="text-xs text-slate-500 col-span-full">No customer feedbacks added yet.</p>`;
+            const cardsHtml = list.length ? list.map(fb => buildFeedbackCardHtml(fb)).join('') : emptyHtml;
+
+            const digGrid = document.getElementById('digital-feedback-grid');
+            if (digGrid) digGrid.innerHTML = cardsHtml;
+
+            const homeGrid = document.getElementById('home-feedback-grid');
+            if (homeGrid) homeGrid.innerHTML = list.length ? list.slice(0, 6).map(fb => buildFeedbackCardHtml(fb)).join('') : emptyHtml;
+
+            const homeCount = document.getElementById('home-feedback-count');
+            if (homeCount) homeCount.textContent = `${list.length} Reviews`;
+
+            document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => {
+                const badge = getFeedbackBadgeMeta(fb.icon_type || 'verified');
+                return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <img src="${escapeAttr(fb.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        ${fb.image_url
+                            ? `<img src="${escapeAttr(fb.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">`
+                            : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br ${badge.bg} text-white flex items-center justify-center text-base shrink-0"><i class="fa-solid ${badge.icon}"></i></div>`
+                        }
                         <div class="min-w-0">
-                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)}</p>
+                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)} • ${'★'.repeat(Number(fb.rating) || 5)}</p>
                             <p class="text-[11px] text-slate-500 truncate">${escapeHtml(fb.comment || '')}</p>
                         </div>
                     </div>
@@ -2618,7 +2747,8 @@
                         <button type="button" onclick="deleteById('ih_digital_feedbacks', '${KEYS.feedbacks}', '${escapeAttr(fb.id)}', renderDigitalFeedbacks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
-            `).join('') : '';
+                `;
+            }).join('') : '';
             renderSharePagesManager();
         }
 
@@ -2627,6 +2757,8 @@
             if (!fb) return;
             document.getElementById('edit-dfb-id').value = fb.id;
             document.getElementById('dfb-name').value = fb.client_name || '';
+            const iconSel = document.getElementById('dfb-icon-type');
+            if (iconSel) iconSel.value = fb.icon_type || 'verified';
             document.getElementById('dfb-rating').value = String(fb.rating || 5);
             document.getElementById('dfb-comment').value = fb.comment || '';
             document.getElementById('dfb-form-heading').textContent = 'Edit Customer Feedback';
@@ -2638,7 +2770,7 @@
         function resetFeedbackForm() {
             document.getElementById('adm-fb-form').reset();
             document.getElementById('edit-dfb-id').value = '';
-            document.getElementById('dfb-form-heading').textContent = 'Upload Customer Feedback (With Image)';
+            document.getElementById('dfb-form-heading').textContent = 'Add Customer Feedback (Text + Icon அல்லது Image)';
             document.getElementById('dfb-submit-btn').textContent = 'Publish Customer Feedback';
             document.getElementById('dfb-cancel-btn').style.display = 'none';
         }
@@ -2648,15 +2780,17 @@
             if (!isAdminLoggedIn) return;
             const editId = document.getElementById('edit-dfb-id').value;
             const file = document.getElementById('dfb-image-file').files[0];
-            if (!editId && !file) {
-                showToast('Please select a feedback image!');
+            const commentText = document.getElementById('dfb-comment').value.trim();
+            if (!editId && !file && !commentText) {
+                showToast('Please enter feedback text or select an image!');
                 return;
             }
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'feedbacks') : '';
             const payload = {
                 client_name: document.getElementById('dfb-name').value.trim(),
+                icon_type: document.getElementById('dfb-icon-type')?.value || 'verified',
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
-                comment: document.getElementById('dfb-comment').value.trim()
+                comment: commentText
             };
             if (editId) {
                 if (imgUrl) payload.image_url = imgUrl;
@@ -2940,6 +3074,58 @@
                 </article>
                 `;
             }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos, shorts or posts added yet.</p>`;
+
+            // Render separate Irshadi Da'wah Videos section on Home Page
+            const homeDawahGrid = document.getElementById('home-dawah-videos-grid');
+            const homeDawahCount = document.getElementById('home-dawah-videos-count');
+            const dawahVideosOnly = allList.filter(b => Boolean(extractYouTubeId(b.youtube_url)));
+            if (homeDawahCount) {
+                homeDawahCount.textContent = `${dawahVideosOnly.length} Videos`;
+            }
+            if (homeDawahGrid) {
+                homeDawahGrid.innerHTML = dawahVideosOnly.length ? dawahVideosOnly.slice(0, 6).map(b => {
+                    const isShort = isYouTubeShortUrl(b.youtube_url);
+                    const thumb = b.image_url || getYouTubeThumbUrl(b.youtube_url);
+                    const displayDate = formatDisplayDate(b.upload_date || (b.created_at ? b.created_at.slice(0, 10) : ''));
+                    const durationTxt = String(b.duration || '').trim();
+                    const fullText = String(b.description || '');
+                    const previewText = fullText.length > 140 ? fullText.slice(0, 140).trim() + '...' : fullText;
+
+                    return `
+                    <article onclick="recordHistory('Da\'wah Video: ${escapeAttr(b.title)}', 'dawah'); openItemByRef('bayan', '${escapeAttr(b.id)}')" class="bg-white rounded-2xl border-2 border-emerald-100 hover:border-emerald-500 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="relative w-full aspect-[1200/628] bg-slate-900 overflow-hidden">
+                                <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                                    <span class="w-14 h-14 rounded-full ${isShort ? 'bg-pink-600' : 'bg-red-600'} text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                                        <i class="fa-solid fa-play ml-0.5"></i>
+                                    </span>
+                                </div>
+                                ${durationTxt ? `
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-black/85 text-white text-[11px] font-extrabold tracking-wide shadow">
+                                        <i class="fa-regular fa-clock mr-1 text-amber-300"></i>${escapeHtml(durationTxt)}
+                                    </span>
+                                ` : ''}
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg ${isShort ? 'bg-pink-600' : 'bg-emerald-700'} text-white text-[10px] font-extrabold uppercase shadow">
+                                    ${isShort ? 'YouTube Short' : 'Irshadi Da'wah'}
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold text-emerald-700 mb-1">
+                                    <span>${escapeHtml(b.meta)}</span>
+                                    ${displayDate ? `<span class="text-slate-500 font-semibold"><i class="fa-regular fa-calendar mr-1 text-emerald-600"></i>${escapeHtml(displayDate)}</span>` : ''}
+                                </div>
+                                <h3 class="font-extrabold text-base text-emerald-950 group-hover:text-emerald-700 transition">${escapeHtml(b.title)}</h3>
+                                ${previewText ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="px-5 pb-4">
+                            ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
+                        </div>
+                    </article>
+                    `;
+                }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Irshadi Da'wah videos uploaded yet.</p>`;
+            }
 
             document.getElementById('adm-bayans-list').innerHTML = allList.map(b => {
                 const ytId = extractYouTubeId(b.youtube_url);
@@ -3267,7 +3453,13 @@
                 if (item) { tag = `Completed Work • ${item.field}`; title = item.title; desc = item.description; reqField = item.field; imgSrc = item.image_url || ''; }
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
-                if (item) { tag = `Customer Feedback (${item.rating || 5} ★)`; title = item.client_name; desc = item.comment; imgSrc = item.image_url || ''; }
+                if (item) {
+                    const badge = getFeedbackBadgeMeta(item.icon_type || 'verified');
+                    tag = `Customer Feedback • ${badge.label} (${item.rating || 5} ★)`;
+                    title = item.client_name;
+                    desc = item.comment;
+                    imgSrc = item.image_url || '';
+                }
             } else if (type === 'class') {
                 item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
                 if (item) { tag = `Conducted Class • ${item.meta}`; title = item.title; desc = item.meta; imgSrc = item.image_url || ''; }
@@ -3433,12 +3625,12 @@
 
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = document.getElementById('admin-email').value.trim().toLowerCase();
+            const username = document.getElementById('admin-email').value.trim().toLowerCase();
             const pass = document.getElementById('admin-password').value;
             const errEl = document.getElementById('admin-login-err');
             errEl.style.display = 'none';
-            if (email !== ADMIN_EMAIL.toLowerCase() || pass !== ADMIN_PASS) {
-                errEl.textContent = 'Invalid admin email or password.';
+            if (username !== ADMIN_USER || pass !== ADMIN_PASS) {
+                errEl.textContent = 'Invalid username or password.';
                 errEl.style.display = 'block';
                 return;
             }
