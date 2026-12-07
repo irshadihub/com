@@ -87,7 +87,10 @@
                 <span dir="rtl" lang="ar" class="font-amiri text-base sm:text-lg text-amber-300 font-bold">
                     بسم الله الرحمن الرحيم
                 </span>
-                <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Syncing...</span>
+                <button type="button" onclick="syncAllFromCloud(false); showToast('Refreshing latest posts...');" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
+                    <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Syncing...</span>
+                    <i class="fa-solid fa-arrows-rotate text-[10px] text-amber-300 hover:rotate-180 transition duration-300"></i>
+                </button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -1392,7 +1395,11 @@
 
         function getYouTubeEmbedUrl(url) {
             const id = extractYouTubeId(url);
-            return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1` : '';
+            if (!id) return '';
+            const originParam = (window.location && window.location.origin && window.location.origin.startsWith('http'))
+                ? `&origin=${encodeURIComponent(window.location.origin)}`
+                : '';
+            return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${originParam}`;
         }
 
         function getYouTubeThumbUrl(url) {
@@ -1626,11 +1633,23 @@
             safeSet(keyId, payload);
             if (supabaseClient) {
                 try {
-                    await supabaseClient
+                    const { error } = await supabaseClient
                         .from('ih_site_settings')
                         .upsert([{ id: keyId, data: payload, updated_at: new Date().toISOString() }], { onConflict: 'id' });
-                } catch (_) {}
+                    if (error) {
+                        console.error('Supabase Setting Save Error:', error);
+                        setSyncPill('Sync Error', false);
+                        showToast('Cloud Sync Error: ' + error.message);
+                        return false;
+                    }
+                    setSyncPill('Live Multi-Device Sync', true);
+                } catch (err) {
+                    console.error('Supabase Setting Exception:', err);
+                    setSyncPill('Offline / Local', false);
+                    return false;
+                }
             }
+            return true;
         }
 
         async function insertRowToCloud(tableName, storageKey, rowObj) {
@@ -1640,9 +1659,21 @@
 
             if (supabaseClient) {
                 try {
-                    await supabaseClient.from(tableName).insert([rowObj]);
-                } catch (_) {}
+                    const { error } = await supabaseClient.from(tableName).insert([rowObj]);
+                    if (error) {
+                        console.error(`Supabase Insert Error (${tableName}):`, error);
+                        setSyncPill('Sync Error', false);
+                        showToast(`Cloud Sync Error (${tableName}): ${error.message}`);
+                        return false;
+                    }
+                    setSyncPill('Live Multi-Device Sync', true);
+                } catch (err) {
+                    console.error(`Supabase Insert Exception (${tableName}):`, err);
+                    setSyncPill('Offline / Local', false);
+                    return false;
+                }
             }
+            return true;
         }
 
         async function updateRowInCloud(tableName, storageKey, id, updatedFields) {
@@ -1655,8 +1686,18 @@
 
             if (supabaseClient) {
                 try {
-                    await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
-                } catch (_) {}
+                    const { error } = await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
+                    if (error) {
+                        console.error(`Supabase Update Error (${tableName}):`, error);
+                        setSyncPill('Sync Error', false);
+                        showToast(`Cloud Update Error (${tableName}): ${error.message}`);
+                    } else {
+                        setSyncPill('Live Multi-Device Sync', true);
+                    }
+                } catch (err) {
+                    console.error(`Supabase Update Exception (${tableName}):`, err);
+                    setSyncPill('Offline / Local', false);
+                }
             }
             return merged;
         }
@@ -1667,8 +1708,14 @@
 
             if (supabaseClient) {
                 try {
-                    await supabaseClient.from(tableName).delete().eq('id', id);
-                } catch (_) {}
+                    const { error } = await supabaseClient.from(tableName).delete().eq('id', id);
+                    if (error) {
+                        console.error(`Supabase Delete Error (${tableName}):`, error);
+                        showToast(`Cloud Delete Error: ${error.message}`);
+                    }
+                } catch (err) {
+                    console.error(`Supabase Delete Exception (${tableName}):`, err);
+                }
             }
         }
 
@@ -1685,32 +1732,47 @@
             return Array.from(map.values());
         }
 
-        async function syncAllFromCloud() {
+        async function fetchTableSafe(tableName) {
+            try {
+                let res = await supabaseClient.from(tableName).select('*').order('created_at', { ascending: false });
+                if (res.error) {
+                    // Fallback if created_at column does not exist yet
+                    res = await supabaseClient.from(tableName).select('*');
+                }
+                return res;
+            } catch (err) {
+                return { data: null, error: err };
+            }
+        }
+
+        async function syncAllFromCloud(silent = false) {
             if (!supabaseClient) {
-                setSyncPill('Local Saved', true);
+                setSyncPill('Local Saved', false);
                 return;
             }
+            if (!silent) setSyncPill('Syncing...', false);
             try {
                 const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await Promise.all([
                     supabaseClient.from('ih_site_settings').select('*'),
-                    supabaseClient.from('ih_updates').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_digital_works').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_digital_feedbacks').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_tuition_classes').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_tuition_institutes').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_dawah_bayans').select('*').order('created_at', { ascending: false }),
-                    supabaseClient.from('ih_site_files').select('*').order('created_at', { ascending: false })
+                    fetchTableSafe('ih_updates'),
+                    fetchTableSafe('ih_digital_works'),
+                    fetchTableSafe('ih_digital_feedbacks'),
+                    fetchTableSafe('ih_tuition_classes'),
+                    fetchTableSafe('ih_tuition_institutes'),
+                    fetchTableSafe('ih_dawah_bayans'),
+                    fetchTableSafe('ih_site_files')
                 ]);
 
-                const anyError = [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes].some(r => r?.error);
-                if (anyError) {
-                    setSyncPill('Local Saved', true);
+                const results = [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes];
+                const successCount = results.filter(r => !r?.error).length;
+                if (successCount === 0) {
+                    setSyncPill('Local Only (Offline)', false);
                     return;
                 }
 
-                setSyncPill('Live Multi-Device Sync', true);
+                setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Partial Cloud Sync', true);
 
-                if (Array.isArray(settingsRes.data)) {
+                if (!settingsRes.error && Array.isArray(settingsRes.data)) {
                     settingsRes.data.forEach(row => {
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
@@ -1721,13 +1783,13 @@
                     });
                 }
 
-                if (Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
-                if (Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
-                if (Array.isArray(fbRes.data)) safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
-                if (Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
-                if (Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
-                if (Array.isArray(bayRes.data)) safeSet(KEYS.bayans, mergeById(bayRes.data, safeGet(KEYS.bayans, [])));
-                if (Array.isArray(filesRes.data)) safeSet(KEYS.files, mergeById(filesRes.data, safeGet(KEYS.files, [])));
+                if (!updRes.error && Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
+                if (!worksRes.error && Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
+                if (!fbRes.error && Array.isArray(fbRes.data)) safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
+                if (!clsRes.error && Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
+                if (!instRes.error && Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
+                if (!bayRes.error && Array.isArray(bayRes.data)) safeSet(KEYS.bayans, mergeById(bayRes.data, safeGet(KEYS.bayans, [])));
+                if (!filesRes.error && Array.isArray(filesRes.data)) safeSet(KEYS.files, mergeById(filesRes.data, safeGet(KEYS.files, [])));
 
                 loadHeroConfig();
                 loadPageCustom();
@@ -2769,12 +2831,12 @@
                 await updateRowInCloud('ih_dawah_bayans', KEYS.bayans, editId, payload);
                 showToast('Da\'wah post / video updated!');
             } else {
-                await insertRowToCloud('ih_dawah_bayans', KEYS.bayans, {
+                const ok = await insertRowToCloud('ih_dawah_bayans', KEYS.bayans, {
                     id: 'dwb_' + Date.now(),
                     ...payload,
                     image_url: imgUrl
                 });
-                showToast('Da\'wah post / video published & saved!');
+                if (ok) showToast('Da\'wah post / video published to all devices!');
             }
             resetBayanForm();
             renderRecentBayans();
@@ -3372,6 +3434,18 @@
 
             initSupabaseClient();
             await syncAllFromCloud();
+
+            // Auto-refresh when switching back to tab/app or every 25 seconds for instant cross-device visibility
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    syncAllFromCloud(true);
+                }
+            });
+            setInterval(() => {
+                if (document.visibilityState === 'visible' && !isAdminLoggedIn) {
+                    syncAllFromCloud(true);
+                }
+            }, 25000);
         })();
     </script>
     <script>
