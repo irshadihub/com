@@ -90,8 +90,8 @@
                 <span dir="rtl" lang="ar" class="font-amiri text-base sm:text-lg text-amber-300 font-bold">
                     بسم الله الرحمن الرحيم
                 </span>
-                <button type="button" onclick="manualForceSync()" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
-                    <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Ready</span>
+                <button type="button" onclick="syncAllFromCloud(false); showToast('Refreshing latest posts...');" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
+                    <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Syncing...</span>
                     <i class="fa-solid fa-arrows-rotate text-[10px] text-amber-300 hover:rotate-180 transition duration-300"></i>
                 </button>
             </div>
@@ -268,48 +268,6 @@
                     <span id="updates-count-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-amber-900 text-xs font-extrabold">0 Releases</span>
                 </div>
                 <div id="public-updates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- Irshadi Da'wah - Latest Videos (Separate Home Section) -->
-        <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 rounded-3xl p-6 sm:p-8 border-2 border-emerald-200 shadow-md">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-                            <i class="fa-brands fa-youtube text-red-600 text-sm"></i> Irshadi Da'wah • New Videos
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-emerald-950 mt-0.5">Latest Da'wah Videos &amp; Shorts</h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="home-dawah-videos-count" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">0 Videos</span>
-                        <button type="button" onclick="navigateTo('dawah')" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition cursor-pointer">
-                            View All Da'wah <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-                <div id="home-dawah-videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- Customer Feedbacks (Home Page Showcase) -->
-        <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="bg-gradient-to-br from-white via-blue-50/40 to-indigo-50/40 rounded-3xl p-6 sm:p-8 border-2 border-blue-200 shadow-md">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">
-                            <i class="fa-solid fa-star text-amber-500"></i> Trusted Client Reviews
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">Customer Feedbacks</h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="home-feedback-count" class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">0 Reviews</span>
-                        <button type="button" onclick="navigateTo('digital')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition cursor-pointer">
-                            Digital Service <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-                <div id="home-feedback-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -687,12 +645,12 @@
 
             <form id="admin-login-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Username</label>
-                    <input id="admin-email" type="text" placeholder="@Noushad" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Admin Email</label>
+                    <input id="admin-email" type="email" value="moulaviushanmohammadnowshar@gmail.com" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Password</label>
-                    <input id="admin-password" type="password" placeholder="Enter password" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <input id="admin-password" type="password" value="Irshadi4088" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <p id="admin-login-err" style="display:none;" class="text-xs font-bold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm transition cursor-pointer">
@@ -707,10 +665,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Admin Unlocked</span>
                     <h1 class="text-2xl font-black text-slate-900 mt-1">Irshadi Hub Customizer</h1>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="syncAllFromCloud(false); showToast('Syncing all data with cloud...');" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync Now
-                    </button>
+                <div class="flex items-center gap-2">
                     <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">View Site</button>
                     <button type="button" onclick="logoutAdminSession()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Logout</button>
                 </div>
@@ -836,41 +791,30 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm">
-                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-1">Add Customer Feedback (Text + Icon அல்லது Image)</h2>
-                    <p class="text-xs text-slate-500 mb-4">Image இல்லாமல் வெறும் Text-ஆக type செய்து போட்டாலும் அழகான Verified Customer Icon &amp; Quote Card-ஆக Home Page மற்றும் Digital Service பக்கத்தில் காட்சியளிக்கும்.</p>
+                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-4">Upload Customer Feedback (With Image)</h2>
                     <form id="adm-fb-form" class="space-y-4">
                         <input type="hidden" id="edit-dfb-id">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Name</label>
-                                <input id="dfb-name" type="text" required placeholder="e.g. Mohamed Firdous / Sithara" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Service / Icon Style</label>
-                                <select id="dfb-icon-type" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                    <option value="verified">✅ Verified Client Badge</option>
-                                    <option value="design">🎨 Graphic &amp; Logo Client</option>
-                                    <option value="web">💻 Web &amp; IT Client</option>
-                                    <option value="typing">⌨️ Typing &amp; Document Client</option>
-                                    <option value="student">🎓 Sinhala Tuition Student / Parent</option>
-                                </select>
+                                <input id="dfb-name" type="text" required placeholder="Customer name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Rating</label>
                                 <select id="dfb-rating" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                    <option value="5">★★★★★ (5 Stars)</option>
-                                    <option value="4">★★★★☆ (4 Stars)</option>
-                                    <option value="3">★★★☆☆ (3 Stars)</option>
+                                    <option value="5">5 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="3">3 Stars</option>
                                 </select>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Feedback Text (கஸ்டமர் கருத்தை இங்கு Type செய்யவும்)</label>
-                            <textarea id="dfb-comment" rows="3" placeholder="e.g. மிக நேர்த்தியான வடிவமைப்பு, குறித்த நேரத்தில் மிகத் துல்லியமாக முடித்துக் கொடுத்தார்கள். மிக்க நன்றி!" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-400">(Optional when editing)</span></label>
+                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-400">(Optional — Text மட்டும் போதும் என்றால் இதை விடலாம்)</span></label>
-                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Note (Optional)</label>
+                            <input id="dfb-comment" type="text" placeholder="Short feedback note..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button id="dfb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Customer Feedback</button>
@@ -1297,8 +1241,8 @@
         const STORAGE_BUCKET = 'completed-works';
 
         const WHATSAPP_NUMBER = '94741764088';
-        const ADMIN_USER = '@noushad';
-        const ADMIN_PASS = ['Noushad', '2614'].join('');
+        const ADMIN_EMAIL = 'moulaviushanmohammadnowshar@gmail.com';
+        const ADMIN_PASS = ['Irshadi', '4088'].join('');
         const SITE_NAME = 'Irshadi Hub';
         const DEFAULT_BASE_URL = 'https://irshadihub.github.io/com/';
         const DEFAULT_HERO_IMG = 'My Pic.jpeg';
@@ -1329,7 +1273,7 @@
             dawahCustomTexts: 'ih_v6_dawah_custom_texts',
             visitors: 'ih_v6_visitors',
             history: 'ih_v6_history',
-            adminAuth: 'ih_v7_admin_auth'
+            adminAuth: 'ih_v6_admin_auth'
         };
 
         const UI_TEXT = {
@@ -1674,17 +1618,14 @@
                 };
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
-                if (item) {
-                    const parsedFb = parseFeedbackIconAndComment(item);
-                    return {
-                        type, id,
-                        section: 'Digital Service • Customer Feedback',
-                        title: `${item.client_name} (${item.rating || 5} ★)`,
-                        description: parsedFb.cleanComment || 'Verified Customer Feedback at Irshadi Hub',
-                        imageUrl: resolveAbsoluteImageUrl(item.image_url),
-                        youtubeUrl: ''
-                    };
-                }
+                if (item) return {
+                    type, id,
+                    section: 'Digital Service • Customer Feedback',
+                    title: `${item.client_name} (${item.rating || 5} ★)`,
+                    description: item.comment || 'Verified Customer Feedback at Irshadi Hub',
+                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                    youtubeUrl: ''
+                };
             } else if (type === 'class') {
                 item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
                 if (item) return {
@@ -1816,102 +1757,14 @@
                 : 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-extrabold';
         }
 
-        function buildSupabaseHeaders(extra = {}) {
-            const headers = {
-                'apikey': SUPABASE_PUBLISHABLE_KEY,
-                'Content-Type': 'application/json',
-                ...extra
-            };
-            // Only send Bearer token if key is a classic 3-part JWT (eyJ...); sb_publishable_ keys authenticate via apikey header
-            if (SUPABASE_PUBLISHABLE_KEY && SUPABASE_PUBLISHABLE_KEY.split('.').length === 3) {
-                headers['Authorization'] = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
-            }
-            return headers;
-        }
-
-        async function supabaseSafeFetch(input, init = {}) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 7000);
-            try {
-                const incomingHeaders = new Headers(init.headers || {});
-                incomingHeaders.set('apikey', SUPABASE_PUBLISHABLE_KEY);
-                const authVal = incomingHeaders.get('Authorization') || '';
-                if (authVal.includes('sb_publishable_')) {
-                    incomingHeaders.delete('Authorization');
-                }
-                return await fetch(input, {
-                    ...init,
-                    headers: incomingHeaders,
-                    signal: controller.signal
-                });
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
-        async function sbDirectSelect(tableName, orderByCreated = true) {
-            const orderPart = orderByCreated ? '&order=created_at.desc' : '';
-            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?select=*${orderPart}`;
-            const res = await supabaseSafeFetch(url, {
-                method: 'GET',
-                headers: buildSupabaseHeaders()
-            });
-            if (!res.ok) {
-                const errText = await res.text().catch(() => '');
-                return { data: null, error: { status: res.status, message: errText || `HTTP ${res.status}` } };
-            }
-            const data = await res.json();
-            return { data, error: null };
-        }
-
-        async function sbDirectUpsert(tableName, rowPayload) {
-            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?on_conflict=id`;
-            const res = await supabaseSafeFetch(url, {
-                method: 'POST',
-                headers: buildSupabaseHeaders({
-                    'Prefer': 'resolution=merge-duplicates,return=minimal'
-                }),
-                body: JSON.stringify([rowPayload])
-            });
-            if (!res.ok) {
-                const errText = await res.text().catch(() => '');
-                return { error: { status: res.status, message: errText || `HTTP ${res.status}` } };
-            }
-            return { error: null };
-        }
-
-        async function sbDirectDelete(tableName, id) {
-            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?id=eq.${encodeURIComponent(id)}`;
-            const res = await supabaseSafeFetch(url, {
-                method: 'DELETE',
-                headers: buildSupabaseHeaders()
-            });
-            if (!res.ok) {
-                const errText = await res.text().catch(() => '');
-                return { error: { status: res.status, message: errText || `HTTP ${res.status}` } };
-            }
-            return { error: null };
-        }
-
         function initSupabaseClient() {
             try {
                 if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
-                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-                        auth: { persistSession: false, autoRefreshToken: false },
-                        global: { fetch: supabaseSafeFetch }
-                    });
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
                 }
-            } catch (err) {
-                console.warn('Supabase init warning:', err);
+            } catch (_) {
                 supabaseClient = null;
             }
-        }
-
-        async function manualForceSync() {
-            isSyncingNow = false;
-            setSyncPill('Syncing...', false);
-            await syncAllFromCloud(false);
-            showToast(lastCloudSyncNote || 'Latest posts refreshed!');
         }
 
         async function uploadImageToCloudOrDataUrl(file, folder = 'hub', maxWidth = 850, quality = 0.72) {
@@ -1936,75 +1789,41 @@
 
         async function saveSettingToCloud(keyId, payload) {
             safeSet(keyId, payload);
-            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+            if (supabaseClient) {
                 try {
-                    const { error } = await sbDirectUpsert('ih_site_settings', {
-                        id: keyId,
-                        data: payload,
-                        updated_at: new Date().toISOString()
-                    });
+                    const { error } = await supabaseClient
+                        .from('ih_site_settings')
+                        .upsert([{ id: keyId, data: payload, updated_at: new Date().toISOString() }], { onConflict: 'id' });
                     if (error) {
                         console.error('Supabase Setting Save Error:', error);
-                        setSyncPill('Local Saved', true);
+                        setSyncPill('Sync Error', false);
+                        showToast('Cloud Sync Error: ' + error.message);
                         return false;
                     }
-                    setSyncPill('Live Synced', true);
+                    setSyncPill('Live Multi-Device Sync', true);
                 } catch (err) {
                     console.error('Supabase Setting Exception:', err);
-                    setSyncPill('Local Saved', true);
+                    setSyncPill('Offline / Local', false);
                     return false;
                 }
             }
             return true;
         }
 
-        function extractMissingColumnName(errorMsg) {
-            const msg = String(errorMsg || '');
-            const m1 = msg.match(/Could not find the '([^']+)' column/i);
-            if (m1 && m1[1]) return m1[1];
-            const m2 = msg.match(/column "([^"]+)" of relation/i);
-            if (m2 && m2[1]) return m2[1];
-            return '';
-        }
-
-        async function resilientSupabaseWrite(tableName, rowPayload, isUpsert = false) {
-            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return { ok: false, error: null };
-            let candidate = { ...rowPayload };
-            const strippedCols = [];
-
-            for (let attempt = 0; attempt < 6; attempt++) {
-                const { error } = await sbDirectUpsert(tableName, candidate);
-                if (!error) {
-                    return { ok: true, strippedCols };
-                }
-                const missingCol = extractMissingColumnName(error.message);
-                if (missingCol && Object.prototype.hasOwnProperty.call(candidate, missingCol)) {
-                    strippedCols.push(missingCol);
-                    delete candidate[missingCol];
-                    continue;
-                }
-                return { ok: false, error };
-            }
-            return { ok: false, error: { message: 'Schema mismatch retry limit reached' } };
-        }
-
         async function insertRowToCloud(tableName, storageKey, rowObj) {
-            const withTimestamp = { created_at: new Date().toISOString(), ...rowObj };
             const current = safeGet(storageKey, []);
-            current.unshift(withTimestamp);
+            current.unshift(rowObj);
             safeSet(storageKey, current);
-            markIdPendingSync(withTimestamp.id);
 
-            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+            if (supabaseClient) {
                 try {
-                    const res = await resilientSupabaseWrite(tableName, withTimestamp, true);
-                    if (!res.ok) {
-                        console.error(`Supabase Insert Error (${tableName}):`, res.error);
+                    const { error } = await supabaseClient.from(tableName).insert([rowObj]);
+                    if (error) {
+                        console.error(`Supabase Insert Error (${tableName}):`, error);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Sync Error (${tableName}): ${res.error?.message || 'Failed'}`);
+                        showToast(`Cloud Sync Error (${tableName}): ${error.message}`);
                         return false;
                     }
-                    unmarkIdPendingSync(withTimestamp.id);
                     setSyncPill('Live Multi-Device Sync', true);
                 } catch (err) {
                     console.error(`Supabase Insert Exception (${tableName}):`, err);
@@ -2022,17 +1841,15 @@
             const merged = { ...current[idx], ...updatedFields };
             current[idx] = merged;
             safeSet(storageKey, current);
-            markIdPendingSync(id);
 
-            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+            if (supabaseClient) {
                 try {
-                    const res = await resilientSupabaseWrite(tableName, merged, true);
-                    if (!res.ok) {
-                        console.error(`Supabase Update Error (${tableName}):`, res.error);
+                    const { error } = await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
+                    if (error) {
+                        console.error(`Supabase Update Error (${tableName}):`, error);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Update Error (${tableName}): ${res.error?.message || 'Failed'}`);
+                        showToast(`Cloud Update Error (${tableName}): ${error.message}`);
                     } else {
-                        unmarkIdPendingSync(id);
                         setSyncPill('Live Multi-Device Sync', true);
                     }
                 } catch (err) {
@@ -2044,18 +1861,15 @@
         }
 
         async function deleteRowFromCloud(tableName, storageKey, id) {
-            markIdDeleted(id);
             const updated = safeGet(storageKey, []).filter(item => String(item.id) !== String(id));
             safeSet(storageKey, updated);
 
-            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+            if (supabaseClient) {
                 try {
-                    const { error } = await sbDirectDelete(tableName, id);
+                    const { error } = await supabaseClient.from(tableName).delete().eq('id', id);
                     if (error) {
                         console.error(`Supabase Delete Error (${tableName}):`, error);
-                        setSyncPill('Local Saved', true);
-                    } else {
-                        setSyncPill('Live Synced', true);
+                        showToast(`Cloud Delete Error: ${error.message}`);
                     }
                 } catch (err) {
                     console.error(`Supabase Delete Exception (${tableName}):`, err);
@@ -2063,88 +1877,25 @@
             }
         }
 
-        const PENDING_SYNC_KEY = 'ih_v6_pending_sync_ids';
-        const DELETED_IDS_KEY = 'ih_v6_deleted_ids';
-
-        function getPendingSyncSet() {
-            return new Set(safeGet(PENDING_SYNC_KEY, []).map(String));
-        }
-
-        function markIdPendingSync(id) {
-            if (!id) return;
-            const set = getPendingSyncSet();
-            set.add(String(id));
-            safeSet(PENDING_SYNC_KEY, Array.from(set));
-        }
-
-        function unmarkIdPendingSync(id) {
-            if (!id) return;
-            const set = getPendingSyncSet();
-            set.delete(String(id));
-            safeSet(PENDING_SYNC_KEY, Array.from(set));
-        }
-
-        function getDeletedIdsSet() {
-            return new Set(safeGet(DELETED_IDS_KEY, []).map(String));
-        }
-
-        function markIdDeleted(id) {
-            if (!id) return;
-            const set = getDeletedIdsSet();
-            set.add(String(id));
-            safeSet(DELETED_IDS_KEY, Array.from(set).slice(-300));
-            unmarkIdPendingSync(id);
-        }
-
-        async function pushUnsyncedLocalRows(tableName, cloudRows, localRows) {
-            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !Array.isArray(cloudRows) || !Array.isArray(localRows)) return;
-            const cloudIds = new Set(cloudRows.map(r => String(r?.id || '')));
-            const pendingSet = getPendingSyncSet();
-            const deletedSet = getDeletedIdsSet();
-            // Only push local rows that were genuinely created/edited offline (marked pending) and not deleted
-            const missingInCloud = localRows.filter(item =>
-                item && item.id &&
-                !cloudIds.has(String(item.id)) &&
-                pendingSet.has(String(item.id)) &&
-                !deletedSet.has(String(item.id))
-            );
-            for (const row of missingInCloud) {
-                try {
-                    const res = await resilientSupabaseWrite(tableName, row, true);
-                    if (res.ok) unmarkIdPendingSync(row.id);
-                } catch (_) {}
-            }
-        }
-
         function mergeById(cloudRows, localRows) {
             const map = new Map();
-            const pendingSet = getPendingSyncSet();
-            const deletedSet = getDeletedIdsSet();
-
             (Array.isArray(cloudRows) ? cloudRows : []).forEach(item => {
-                if (item && item.id != null && !deletedSet.has(String(item.id))) {
-                    map.set(String(item.id), item);
-                }
+                if (item && item.id != null) map.set(String(item.id), item);
             });
-            // Keep local-only rows ONLY if they are still pending upload (not yet synced to cloud)
             (Array.isArray(localRows) ? localRows : []).forEach(item => {
-                if (item && item.id != null && !map.has(String(item.id)) && pendingSet.has(String(item.id)) && !deletedSet.has(String(item.id))) {
+                if (item && item.id != null && !map.has(String(item.id))) {
                     map.set(String(item.id), item);
                 }
             });
-            return Array.from(map.values()).sort((a, b) => {
-                const ta = a.created_at ? Date.parse(a.created_at) : 0;
-                const tb = b.created_at ? Date.parse(b.created_at) : 0;
-                return (tb || 0) - (ta || 0);
-            });
+            return Array.from(map.values());
         }
 
         async function fetchTableSafe(tableName) {
             try {
-                let res = await sbDirectSelect(tableName, true);
+                let res = await supabaseClient.from(tableName).select('*').order('created_at', { ascending: false });
                 if (res.error) {
                     // Fallback if created_at column does not exist yet
-                    res = await sbDirectSelect(tableName, false);
+                    res = await supabaseClient.from(tableName).select('*');
                 }
                 return res;
             } catch (err) {
@@ -2168,96 +1919,37 @@
             );
         }
 
-        let isSyncingNow = false;
-        let realtimeSubscribed = false;
-
-        function setupRealtimeCloudSync() {
-            if (!supabaseClient || realtimeSubscribed) return;
-            try {
-                realtimeSubscribed = true;
-                const tables = [
-                    'ih_site_settings',
-                    'ih_updates',
-                    'ih_digital_works',
-                    'ih_digital_feedbacks',
-                    'ih_tuition_classes',
-                    'ih_tuition_institutes',
-                    'ih_dawah_bayans',
-                    'ih_site_files'
-                ];
-                if (typeof supabaseClient.channel !== 'function') {
-                    realtimeSubscribed = false;
-                    return;
-                }
-                const channel = supabaseClient.channel('irshadi-hub-live-sync');
-                tables.forEach(tbl => {
-                    channel.on('postgres_changes', { event: '*', schema: 'public', table: tbl }, () => {
-                        clearTimeout(window._rtSyncDebounce);
-                        window._rtSyncDebounce = setTimeout(() => {
-                            if (!isLightboxOpen()) syncAllFromCloud(true);
-                        }, 600);
-                    });
-                });
-                channel.subscribe((status) => {
-                    if (status === 'SUBSCRIBED') {
-                        setSyncPill('Live Multi-Device Sync', true);
-                    }
-                });
-            } catch (_) {
-                realtimeSubscribed = false;
-            }
-        }
-
-        function promiseWithTimeout(promise, ms = 8000) {
-            return Promise.race([
-                promise,
-                new Promise((_, reject) => setTimeout(() => reject(new Error('Sync timeout')), ms))
-            ]);
-        }
-
-        let lastCloudSyncNote = '';
-
         async function syncAllFromCloud(silent = false) {
-            if (isSyncingNow) return;
             if (silent && isLightboxOpen()) {
                 return;
             }
-            isSyncingNow = true;
-            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
-                setSyncPill('Local Ready', true);
-                isSyncingNow = false;
+            if (!supabaseClient) {
+                setSyncPill('Local Saved', false);
                 return;
             }
             if (!silent) setSyncPill('Syncing...', false);
             try {
-                const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await promiseWithTimeout(
-                    Promise.all([
-                        sbDirectSelect('ih_site_settings', false),
-                        fetchTableSafe('ih_updates'),
-                        fetchTableSafe('ih_digital_works'),
-                        fetchTableSafe('ih_digital_feedbacks'),
-                        fetchTableSafe('ih_tuition_classes'),
-                        fetchTableSafe('ih_tuition_institutes'),
-                        fetchTableSafe('ih_dawah_bayans'),
-                        fetchTableSafe('ih_site_files')
-                    ]),
-                    8000
-                );
+                const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await Promise.all([
+                    supabaseClient.from('ih_site_settings').select('*'),
+                    fetchTableSafe('ih_updates'),
+                    fetchTableSafe('ih_digital_works'),
+                    fetchTableSafe('ih_digital_feedbacks'),
+                    fetchTableSafe('ih_tuition_classes'),
+                    fetchTableSafe('ih_tuition_institutes'),
+                    fetchTableSafe('ih_dawah_bayans'),
+                    fetchTableSafe('ih_site_files')
+                ]);
 
                 const results = [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes];
                 const successCount = results.filter(r => !r?.error).length;
-                const firstErr = results.find(r => r?.error)?.error;
                 if (successCount === 0) {
-                    lastCloudSyncNote = firstErr ? `Cloud status: ${firstErr.status || ''} ${firstErr.message || ''}` : 'Offline mode';
-                    setSyncPill('Local Ready', true);
+                    setSyncPill('Local Only (Offline)', false);
                     return;
                 }
 
-                lastCloudSyncNote = `Synced ${successCount}/${results.length} cloud tables`;
-                setSyncPill(successCount === results.length ? 'Live Synced' : 'Synced • Ready', true);
+                setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Partial Cloud Sync', true);
 
                 if (!settingsRes.error && Array.isArray(settingsRes.data)) {
-                    const cloudSettingIds = new Set(settingsRes.data.map(r => r.id));
                     settingsRes.data.forEach(row => {
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
@@ -2266,56 +1958,15 @@
                             try { localStorage.setItem(KEYS.heroImg, row.data.image_url); } catch (_) {}
                         }
                     });
-                    // Push local settings up if cloud doesn't have them yet
-                    for (const sKey of [KEYS.heroProfile, KEYS.pageCustom, KEYS.dawahCustomTexts]) {
-                        const localVal = safeGet(sKey, null);
-                        if (localVal && !cloudSettingIds.has(sKey)) {
-                            await saveSettingToCloud(sKey, localVal);
-                        }
-                    }
-                    try {
-                        const localHeroImg = localStorage.getItem(KEYS.heroImg) || '';
-                        if (localHeroImg && !cloudSettingIds.has(KEYS.heroImg)) {
-                            await saveSettingToCloud(KEYS.heroImg, { image_url: localHeroImg });
-                        }
-                    } catch (_) {}
                 }
 
-                if (!updRes.error && Array.isArray(updRes.data)) {
-                    const localUpd = safeGet(KEYS.updates, []);
-                    await pushUnsyncedLocalRows('ih_updates', updRes.data, localUpd);
-                    safeSet(KEYS.updates, mergeById(updRes.data, localUpd));
-                }
-                if (!worksRes.error && Array.isArray(worksRes.data)) {
-                    const localWorks = safeGet(KEYS.works, []);
-                    await pushUnsyncedLocalRows('ih_digital_works', worksRes.data, localWorks);
-                    safeSet(KEYS.works, mergeById(worksRes.data, localWorks));
-                }
-                if (!fbRes.error && Array.isArray(fbRes.data)) {
-                    const localFb = safeGet(KEYS.feedbacks, []);
-                    await pushUnsyncedLocalRows('ih_digital_feedbacks', fbRes.data, localFb);
-                    safeSet(KEYS.feedbacks, mergeById(fbRes.data, localFb));
-                }
-                if (!clsRes.error && Array.isArray(clsRes.data)) {
-                    const localCls = safeGet(KEYS.classes, []);
-                    await pushUnsyncedLocalRows('ih_tuition_classes', clsRes.data, localCls);
-                    safeSet(KEYS.classes, mergeById(clsRes.data, localCls));
-                }
-                if (!instRes.error && Array.isArray(instRes.data)) {
-                    const localInst = safeGet(KEYS.institutes, []);
-                    await pushUnsyncedLocalRows('ih_tuition_institutes', instRes.data, localInst);
-                    safeSet(KEYS.institutes, mergeById(instRes.data, localInst));
-                }
-                if (!bayRes.error && Array.isArray(bayRes.data)) {
-                    const localBay = safeGet(KEYS.bayans, []);
-                    await pushUnsyncedLocalRows('ih_dawah_bayans', bayRes.data, localBay);
-                    safeSet(KEYS.bayans, mergeById(bayRes.data, localBay));
-                }
-                if (!filesRes.error && Array.isArray(filesRes.data)) {
-                    const localFiles = safeGet(KEYS.files, []);
-                    await pushUnsyncedLocalRows('ih_site_files', filesRes.data, localFiles);
-                    safeSet(KEYS.files, mergeById(filesRes.data, localFiles));
-                }
+                if (!updRes.error && Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
+                if (!worksRes.error && Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
+                if (!fbRes.error && Array.isArray(fbRes.data)) safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
+                if (!clsRes.error && Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
+                if (!instRes.error && Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
+                if (!bayRes.error && Array.isArray(bayRes.data)) safeSet(KEYS.bayans, mergeById(bayRes.data, safeGet(KEYS.bayans, [])));
+                if (!filesRes.error && Array.isArray(filesRes.data)) safeSet(KEYS.files, mergeById(filesRes.data, safeGet(KEYS.files, [])));
 
                 loadHeroConfig();
                 loadPageCustom();
@@ -2327,17 +1978,11 @@
                 setDawahLang(currentDawahLang);
                 renderSiteFiles();
                 renderSharePagesManager();
-                if (!window._initialSharedItemHandled && !isLightboxOpen()) {
-                    window._initialSharedItemHandled = true;
+                if (!isLightboxOpen()) {
                     checkSharedItemUrl();
-                }
-                if (isAdminLoggedIn) {
-                    await refreshVisitorLogs();
                 }
             } catch (_) {
                 setSyncPill('Local Saved', true);
-            } finally {
-                isSyncingNow = false;
             }
         }
 
@@ -2601,11 +2246,6 @@
 
         async function trackSiteVisit(pageLabel = 'Home') {
             if (isAdminLoggedIn) return;
-            const sessionKey = 'ih_vis_logged_' + pageLabel;
-            try {
-                if (sessionStorage.getItem(sessionKey) === '1') return;
-                sessionStorage.setItem(sessionKey, '1');
-            } catch (_) {}
             const profile = getVisitorProfile();
             const now = new Date();
             const dateStr = now.toISOString().slice(0, 10);
@@ -2629,19 +2269,22 @@
 
             if (supabaseClient) {
                 try {
-                    await resilientSupabaseWrite('ih_visitors', entry, false);
+                    await supabaseClient.from('ih_visitors').insert([entry]);
                 } catch (_) {}
             }
             if (isAdminLoggedIn) renderVisitorLogs();
         }
 
         async function refreshVisitorLogs() {
-            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+            if (supabaseClient) {
                 try {
-                    let res = await sbDirectSelect('ih_visitors', true);
-                    if (res.error) res = await sbDirectSelect('ih_visitors', false);
-                    if (!res.error && Array.isArray(res.data)) {
-                        safeSet(KEYS.visitors, mergeById(res.data.slice(0, 200), safeGet(KEYS.visitors, [])));
+                    const { data, error } = await supabaseClient
+                        .from('ih_visitors')
+                        .select('*')
+                        .order('created_at', { ascending: false })
+                        .limit(200);
+                    if (!error && Array.isArray(data)) {
+                        safeSet(KEYS.visitors, mergeById(data, safeGet(KEYS.visitors, [])));
                     }
                 } catch (_) {}
             }
@@ -2946,118 +2589,27 @@
             renderDigitalWorks();
         });
 
-        function parseFeedbackIconAndComment(fb) {
-            const rawComment = String(fb?.comment || '');
-            let iconType = String(fb?.icon_type || '').trim();
-            let cleanComment = rawComment;
-            const tagMatch = rawComment.match(/^\[icon:([a-z]+)\]\s*/i);
-            if (tagMatch) {
-                if (!iconType) iconType = tagMatch[1].toLowerCase();
-                cleanComment = rawComment.slice(tagMatch[0].length);
-            }
-            return { iconType: iconType || 'verified', cleanComment };
-        }
-
-        function getFeedbackBadgeMeta(iconType) {
-            const map = {
-                design: { icon: 'fa-pen-nib', label: 'Graphic & Logo Client', bg: 'from-blue-600 to-indigo-700', pill: 'bg-blue-100 text-blue-800' },
-                web: { icon: 'fa-laptop-code', label: 'Web & IT Client', bg: 'from-cyan-600 to-blue-700', pill: 'bg-cyan-100 text-cyan-800' },
-                typing: { icon: 'fa-keyboard', label: 'Typing & Document Client', bg: 'from-indigo-600 to-purple-700', pill: 'bg-indigo-100 text-indigo-800' },
-                student: { icon: 'fa-graduation-cap', label: 'Sinhala Tuition Feedback', bg: 'from-orange-500 to-amber-600', pill: 'bg-orange-100 text-orange-800' },
-                verified: { icon: 'fa-circle-check', label: 'Verified Customer', bg: 'from-emerald-600 to-teal-700', pill: 'bg-emerald-100 text-emerald-800' }
-            };
-            return map[iconType] || map.verified;
-        }
-
-        function buildFeedbackCardHtml(fb) {
-            const parsedFb = parseFeedbackIconAndComment(fb);
-            const badge = getFeedbackBadgeMeta(parsedFb.iconType);
-            const displayComment = parsedFb.cleanComment;
-            const starsCount = Math.min(5, Math.max(1, Number(fb.rating) || 5));
-            const starsHtml = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
-            const hasImage = Boolean(fb.image_url && String(fb.image_url).trim());
-
-            return `
-                <article onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="bg-white rounded-2xl border-2 border-blue-100 hover:border-blue-400 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group">
-                    <div>
-                        ${hasImage ? `
-                            <div class="relative w-full h-44 bg-slate-900 overflow-hidden">
-                                <img src="${escapeAttr(fb.image_url)}" alt="${escapeAttr(fb.client_name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 text-amber-300 text-[10px] font-extrabold backdrop-blur-sm">
-                                    <i class="fa-solid ${badge.icon} mr-1"></i>${escapeHtml(badge.label)}
-                                </span>
-                            </div>
-                        ` : `
-                            <div class="p-5 pb-0 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${badge.bg} text-white flex items-center justify-center text-lg shadow-md shrink-0 group-hover:scale-105 transition">
-                                        <i class="fa-solid ${badge.icon}"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <h3 class="font-extrabold text-base text-slate-900 truncate">${escapeHtml(fb.client_name)}</h3>
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${badge.pill} text-[10px] font-extrabold mt-0.5">
-                                            <i class="fa-solid fa-badge-check"></i>${escapeHtml(badge.label)}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0">
-                                    <i class="fa-solid fa-quote-right"></i>
-                                </div>
-                            </div>
-                        `}
-                        <div class="p-5 ${hasImage ? '' : 'pt-4'}">
-                            ${hasImage ? `
-                                <div class="flex items-center justify-between gap-2 mb-1.5">
-                                    <h3 class="font-extrabold text-base text-blue-950">${escapeHtml(fb.client_name)}</h3>
-                                    <span class="text-xs font-extrabold text-amber-500 tracking-wider">${starsHtml}</span>
-                                </div>
-                            ` : `
-                                <div class="flex items-center gap-1.5 text-amber-500 text-xs font-extrabold tracking-wider mb-2.5">
-                                    <span>${starsHtml}</span>
-                                    <span class="text-[10px] text-slate-400 font-bold">(${starsCount}.0)</span>
-                                </div>
-                            `}
-                            ${displayComment ? `
-                                <div class="${hasImage ? '' : 'p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-100/80'}">
-                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body">${hasImage ? '' : '“'}${escapeHtml(displayComment)}${hasImage ? '' : '”'}</p>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                    <div class="px-5 pb-4">
+        function renderDigitalFeedbacks() {
+            const list = safeGet(KEYS.feedbacks, []);
+            document.getElementById('digital-feedback-grid').innerHTML = list.length ? list.map(fb => `
+                <article class="bg-white rounded-2xl border border-blue-200/80 overflow-hidden shadow-sm hover:shadow-lg transition">
+                    <img src="${escapeAttr(fb.image_url)}" alt="${escapeAttr(fb.client_name)}" onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="w-full h-44 object-cover bg-slate-900 cursor-pointer">
+                    <div class="p-5">
+                        <span class="text-[11px] font-bold text-amber-500 block mb-1">${'★'.repeat(Number(fb.rating) || 5)}</span>
+                        <h3 class="font-extrabold text-base text-blue-950">${escapeHtml(fb.client_name)}</h3>
+                        ${fb.comment ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(fb.comment)}</p>` : ''}
                         ${shareRowHtml('feedback', fb.id, fb.client_name)}
                     </div>
                 </article>
-            `;
-        }
+            `).join('') : `<p class="text-xs text-slate-500 col-span-full">No customer feedback images added yet.</p>`;
 
-        function renderDigitalFeedbacks() {
-            const list = safeGet(KEYS.feedbacks, []);
-            const emptyHtml = `<p class="text-xs text-slate-500 col-span-full">No customer feedbacks added yet.</p>`;
-            const cardsHtml = list.length ? list.map(fb => buildFeedbackCardHtml(fb)).join('') : emptyHtml;
-
-            const digGrid = document.getElementById('digital-feedback-grid');
-            if (digGrid) digGrid.innerHTML = cardsHtml;
-
-            const homeGrid = document.getElementById('home-feedback-grid');
-            if (homeGrid) homeGrid.innerHTML = list.length ? list.slice(0, 6).map(fb => buildFeedbackCardHtml(fb)).join('') : emptyHtml;
-
-            const homeCount = document.getElementById('home-feedback-count');
-            if (homeCount) homeCount.textContent = `${list.length} Reviews`;
-
-            document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => {
-                const parsedFb = parseFeedbackIconAndComment(fb);
-                const badge = getFeedbackBadgeMeta(parsedFb.iconType);
-                return `
+            document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        ${fb.image_url
-                            ? `<img src="${escapeAttr(fb.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">`
-                            : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br ${badge.bg} text-white flex items-center justify-center text-base shrink-0"><i class="fa-solid ${badge.icon}"></i></div>`
-                        }
+                        <img src="${escapeAttr(fb.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">
                         <div class="min-w-0">
-                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)} • ${'★'.repeat(Number(fb.rating) || 5)}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(parsedFb.cleanComment)}</p>
+                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(fb.comment || '')}</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -3066,21 +2618,17 @@
                         <button type="button" onclick="deleteById('ih_digital_feedbacks', '${KEYS.feedbacks}', '${escapeAttr(fb.id)}', renderDigitalFeedbacks)" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
                     </div>
                 </div>
-                `;
-            }).join('') : '';
+            `).join('') : '';
             renderSharePagesManager();
         }
 
         function editFeedbackItem(id) {
             const fb = safeGet(KEYS.feedbacks, []).find(i => String(i.id) === String(id));
             if (!fb) return;
-            const parsedFb = parseFeedbackIconAndComment(fb);
             document.getElementById('edit-dfb-id').value = fb.id;
             document.getElementById('dfb-name').value = fb.client_name || '';
-            const iconSel = document.getElementById('dfb-icon-type');
-            if (iconSel) iconSel.value = parsedFb.iconType;
             document.getElementById('dfb-rating').value = String(fb.rating || 5);
-            document.getElementById('dfb-comment').value = parsedFb.cleanComment;
+            document.getElementById('dfb-comment').value = fb.comment || '';
             document.getElementById('dfb-form-heading').textContent = 'Edit Customer Feedback';
             document.getElementById('dfb-submit-btn').textContent = 'Save Feedback Changes';
             document.getElementById('dfb-cancel-btn').style.display = 'inline-block';
@@ -3090,7 +2638,7 @@
         function resetFeedbackForm() {
             document.getElementById('adm-fb-form').reset();
             document.getElementById('edit-dfb-id').value = '';
-            document.getElementById('dfb-form-heading').textContent = 'Add Customer Feedback (Text + Icon அல்லது Image)';
+            document.getElementById('dfb-form-heading').textContent = 'Upload Customer Feedback (With Image)';
             document.getElementById('dfb-submit-btn').textContent = 'Publish Customer Feedback';
             document.getElementById('dfb-cancel-btn').style.display = 'none';
         }
@@ -3100,21 +2648,15 @@
             if (!isAdminLoggedIn) return;
             const editId = document.getElementById('edit-dfb-id').value;
             const file = document.getElementById('dfb-image-file').files[0];
-            const commentText = document.getElementById('dfb-comment').value.trim();
-            if (!editId && !file && !commentText) {
-                showToast('Please enter feedback text or select an image!');
+            if (!editId && !file) {
+                showToast('Please select a feedback image!');
                 return;
             }
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'feedbacks') : '';
-            const chosenIcon = document.getElementById('dfb-icon-type')?.value || 'verified';
-            const encodedComment = chosenIcon !== 'verified' && commentText
-                ? `[icon:${chosenIcon}] ${commentText}`
-                : commentText;
             const payload = {
                 client_name: document.getElementById('dfb-name').value.trim(),
-                icon_type: chosenIcon,
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
-                comment: encodedComment
+                comment: document.getElementById('dfb-comment').value.trim()
             };
             if (editId) {
                 if (imgUrl) payload.image_url = imgUrl;
@@ -3204,20 +2746,6 @@
                     </div>
                 </div>
             `).join('');
-
-            const regModeSel = document.getElementById('reg-mode');
-            if (regModeSel) {
-                const prevVal = regModeSel.value;
-                const instOptions = insts.map(i => `<option value="Institute: ${escapeAttr(i.name)} (${escapeAttr(i.location)})">Institute: ${escapeHtml(i.name)} (${escapeHtml(i.location)})</option>`).join('');
-                regModeSel.innerHTML = `
-                    <option value="Online Class">Online Class</option>
-                    <option value="Physical / Institute Class">Physical / Institute Class</option>
-                    ${instOptions}
-                `;
-                if (prevVal && Array.from(regModeSel.options).some(o => o.value === prevVal)) {
-                    regModeSel.value = prevVal;
-                }
-            }
             renderSharePagesManager();
         }
 
@@ -3412,58 +2940,6 @@
                 </article>
                 `;
             }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos, shorts or posts added yet.</p>`;
-
-            // Render separate Irshadi Da'wah Videos section on Home Page
-            const homeDawahGrid = document.getElementById('home-dawah-videos-grid');
-            const homeDawahCount = document.getElementById('home-dawah-videos-count');
-            const dawahVideosOnly = allList.filter(b => Boolean(extractYouTubeId(b.youtube_url)));
-            if (homeDawahCount) {
-                homeDawahCount.textContent = `${dawahVideosOnly.length} Videos`;
-            }
-            if (homeDawahGrid) {
-                homeDawahGrid.innerHTML = dawahVideosOnly.length ? dawahVideosOnly.slice(0, 6).map(b => {
-                    const isShort = isYouTubeShortUrl(b.youtube_url);
-                    const thumb = b.image_url || getYouTubeThumbUrl(b.youtube_url);
-                    const displayDate = formatDisplayDate(b.upload_date || (b.created_at ? b.created_at.slice(0, 10) : ''));
-                    const durationTxt = String(b.duration || '').trim();
-                    const fullText = String(b.description || '');
-                    const previewText = fullText.length > 140 ? fullText.slice(0, 140).trim() + '...' : fullText;
-
-                    return `
-                    <article onclick="recordHistory('Da\'wah Video: ${escapeAttr(b.title)}', 'dawah'); openItemByRef('bayan', '${escapeAttr(b.id)}')" class="bg-white rounded-2xl border-2 border-emerald-100 hover:border-emerald-500 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between cursor-pointer group">
-                        <div>
-                            <div class="relative w-full aspect-[1200/628] bg-slate-900 overflow-hidden">
-                                <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
-                                    <span class="w-14 h-14 rounded-full ${isShort ? 'bg-pink-600' : 'bg-red-600'} text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
-                                        <i class="fa-solid fa-play ml-0.5"></i>
-                                    </span>
-                                </div>
-                                ${durationTxt ? `
-                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-black/85 text-white text-[11px] font-extrabold tracking-wide shadow">
-                                        <i class="fa-regular fa-clock mr-1 text-amber-300"></i>${escapeHtml(durationTxt)}
-                                    </span>
-                                ` : ''}
-                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg ${isShort ? 'bg-pink-600' : 'bg-emerald-700'} text-white text-[10px] font-extrabold uppercase shadow">
-                                    ${isShort ? 'YouTube Short' : 'Irshadi Da'wah'}
-                                </span>
-                            </div>
-                            <div class="p-5">
-                                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold text-emerald-700 mb-1">
-                                    <span>${escapeHtml(b.meta)}</span>
-                                    ${displayDate ? `<span class="text-slate-500 font-semibold"><i class="fa-regular fa-calendar mr-1 text-emerald-600"></i>${escapeHtml(displayDate)}</span>` : ''}
-                                </div>
-                                <h3 class="font-extrabold text-base text-emerald-950 group-hover:text-emerald-700 transition">${escapeHtml(b.title)}</h3>
-                                ${previewText ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>` : ''}
-                            </div>
-                        </div>
-                        <div class="px-5 pb-4">
-                            ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
-                        </div>
-                    </article>
-                    `;
-                }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Irshadi Da'wah videos uploaded yet.</p>`;
-            }
 
             document.getElementById('adm-bayans-list').innerHTML = allList.map(b => {
                 const ytId = extractYouTubeId(b.youtube_url);
@@ -3698,7 +3174,12 @@
             if (editId) {
                 const idx = files.findIndex(f => String(f.id) === String(editId));
                 if (idx !== -1) {
-                    await updateRowInCloud('ih_site_files', KEYS.files, editId, { name, mime, content });
+                    const updatedObj = { ...files[idx], name, mime, content };
+                    files[idx] = updatedObj;
+                    safeSet(KEYS.files, files);
+                    if (supabaseClient) {
+                        try { await supabaseClient.from('ih_site_files').upsert([updatedObj], { onConflict: 'id' }); } catch (_) {}
+                    }
                 }
                 showToast('File updated!');
             } else {
@@ -3786,14 +3267,7 @@
                 if (item) { tag = `Completed Work • ${item.field}`; title = item.title; desc = item.description; reqField = item.field; imgSrc = item.image_url || ''; }
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
-                if (item) {
-                    const parsedFb = parseFeedbackIconAndComment(item);
-                    const badge = getFeedbackBadgeMeta(parsedFb.iconType);
-                    tag = `Customer Feedback • ${badge.label} (${item.rating || 5} ★)`;
-                    title = item.client_name;
-                    desc = parsedFb.cleanComment;
-                    imgSrc = item.image_url || '';
-                }
+                if (item) { tag = `Customer Feedback (${item.rating || 5} ★)`; title = item.client_name; desc = item.comment; imgSrc = item.image_url || ''; }
             } else if (type === 'class') {
                 item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
                 if (item) { tag = `Conducted Class • ${item.meta}`; title = item.title; desc = item.meta; imgSrc = item.image_url || ''; }
@@ -3925,13 +3399,6 @@
             const videoFrame = document.getElementById('lb-video-frame');
             if (videoFrame) videoFrame.src = '';
             document.getElementById('lightbox-modal').style.display = 'none';
-            try {
-                const url = new URL(window.location.href);
-                if (url.searchParams.has('item')) {
-                    url.searchParams.delete('item');
-                    window.history.replaceState({}, '', url.toString());
-                }
-            } catch (_) {}
             updatePageMetaTags(
                 'Irshadi Hub | Mr. M.U.M. Noushad Irshadi',
                 'Digital Service • Sinhala Tuition Class • Irshadi Da\'wah',
@@ -3941,7 +3408,6 @@
         }
 
         function checkSharedItemUrl() {
-            window._initialSharedItemHandled = true;
             const params = new URLSearchParams(window.location.search);
             const raw = params.get('item');
             if (!raw || !raw.includes(':')) return;
@@ -3967,12 +3433,12 @@
 
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const username = document.getElementById('admin-email').value.trim().toLowerCase();
+            const email = document.getElementById('admin-email').value.trim().toLowerCase();
             const pass = document.getElementById('admin-password').value;
             const errEl = document.getElementById('admin-login-err');
             errEl.style.display = 'none';
-            if (username !== ADMIN_USER || pass !== ADMIN_PASS) {
-                errEl.textContent = 'Invalid username or password.';
+            if (email !== ADMIN_EMAIL.toLowerCase() || pass !== ADMIN_PASS) {
+                errEl.textContent = 'Invalid admin email or password.';
                 errEl.style.display = 'block';
                 return;
             }
@@ -4034,7 +3500,6 @@
 
         function setSiteLanguage(lang) {
             currentLang = UI_TEXT[lang] ? lang : 'en';
-            try { localStorage.setItem('ih_v6_lang', currentLang); } catch (_) {}
             const t = UI_TEXT[currentLang];
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -4138,7 +3603,6 @@
 
         function setDawahLang(lang) {
             currentDawahLang = DAWAH_CONTENT[lang] ? lang : 'ta';
-            try { localStorage.setItem('ih_v6_dw_lang', currentDawahLang); } catch (_) {}
             const data = getDawahLangData(currentDawahLang);
 
             document.querySelectorAll('.dw-lang-btn').forEach(btn => {
@@ -4199,10 +3663,6 @@
         }
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closePwaInstallModal();
-            }
             if (e.ctrlKey && e.shiftKey && String(e.key || '').toLowerCase() === 'a') {
                 e.preventDefault();
                 adminRequested = true;
@@ -4213,14 +3673,8 @@
         (async () => {
             try { if (localStorage.getItem(KEYS.adminAuth) === '1') isAdminLoggedIn = true; } catch (_) {}
 
-            let savedSiteLang = 'en';
-            let savedDwLang = 'ta';
-            try {
-                savedSiteLang = localStorage.getItem('ih_v6_lang') || 'en';
-                savedDwLang = localStorage.getItem('ih_v6_dw_lang') || 'ta';
-            } catch (_) {}
-            setSiteLanguage(savedSiteLang);
-            setDawahLang(savedDwLang);
+            setSiteLanguage('en');
+            setDawahLang('ta');
             loadHeroConfig();
             loadPageCustom();
             populateServiceFieldSelects();
@@ -4245,22 +3699,7 @@
             }
 
             initSupabaseClient();
-            setupRealtimeCloudSync();
             await syncAllFromCloud();
-
-            window.addEventListener('storage', (ev) => {
-                if (!ev.key || !ev.key.startsWith('ih_v6_')) return;
-                loadHeroConfig();
-                loadPageCustom();
-                renderUpdates();
-                renderDigitalWorks();
-                renderDigitalFeedbacks();
-                renderTuitionData();
-                renderRecentBayans();
-                setDawahLang(currentDawahLang);
-                renderSiteFiles();
-                renderHistory();
-            });
 
             // Auto-refresh when switching back to tab/app or every 25 seconds (paused while video/modal is open)
             document.addEventListener('visibilitychange', () => {
@@ -4345,32 +3784,10 @@
 
       window.addEventListener('DOMContentLoaded', updateInstallButtonsState);
 
-      (async function clearStaleSwCachesOnce() {
-        const BUILD_TAG = 'ih_build_2026_12_08_v4';
-        try {
-          if (localStorage.getItem('ih_active_build') !== BUILD_TAG) {
-            localStorage.setItem('ih_active_build', BUILD_TAG);
-            if ('caches' in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.map((k) => caches.delete(k)));
-            }
-            if ('serviceWorker' in navigator) {
-              const regs = await navigator.serviceWorker.getRegistrations();
-              for (const r of regs) {
-                await r.update().catch(() => {});
-              }
-            }
-          }
-        } catch (_) {}
-      })();
-
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js?v=4')
-            .then((reg) => {
-              reg.update().catch(() => {});
-              console.log('Service Worker registered:', reg.scope);
-            })
+          navigator.serviceWorker.register('sw.js')
+            .then((reg) => console.log('Service Worker registered:', reg.scope))
             .catch((err) => console.log('Service Worker failed:', err));
         });
       }
