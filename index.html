@@ -1907,16 +1907,18 @@
             const current = safeGet(storageKey, []);
             current.unshift(withTimestamp);
             safeSet(storageKey, current);
+            markIdPendingSync(withTimestamp.id);
 
             if (supabaseClient) {
                 try {
-                    const res = await resilientSupabaseWrite(tableName, withTimestamp, false);
+                    const res = await resilientSupabaseWrite(tableName, withTimestamp, true);
                     if (!res.ok) {
                         console.error(`Supabase Insert Error (${tableName}):`, res.error);
                         setSyncPill('Sync Error', false);
                         showToast(`Cloud Sync Error (${tableName}): ${res.error?.message || 'Failed'}`);
                         return false;
                     }
+                    unmarkIdPendingSync(withTimestamp.id);
                     setSyncPill('Live Multi-Device Sync', true);
                 } catch (err) {
                     console.error(`Supabase Insert Exception (${tableName}):`, err);
@@ -1934,6 +1936,7 @@
             const merged = { ...current[idx], ...updatedFields };
             current[idx] = merged;
             safeSet(storageKey, current);
+            markIdPendingSync(id);
 
             if (supabaseClient) {
                 try {
@@ -1943,6 +1946,7 @@
                         setSyncPill('Sync Error', false);
                         showToast(`Cloud Update Error (${tableName}): ${res.error?.message || 'Failed'}`);
                     } else {
+                        unmarkIdPendingSync(id);
                         setSyncPill('Live Multi-Device Sync', true);
                     }
                 } catch (err) {
@@ -1954,6 +1958,7 @@
         }
 
         async function deleteRowFromCloud(tableName, storageKey, id) {
+            markIdDeleted(id);
             const updated = safeGet(storageKey, []).filter(item => String(item.id) !== String(id));
             safeSet(storageKey, updated);
 
@@ -1962,7 +1967,10 @@
                     const { error } = await supabaseClient.from(tableName).delete().eq('id', id);
                     if (error) {
                         console.error(`Supabase Delete Error (${tableName}):`, error);
+                        setSyncPill('Delete Sync Error', false);
                         showToast(`Cloud Delete Error: ${error.message}`);
+                    } else {
+                        setSyncPill('Live Multi-Device Sync', true);
                     }
                 } catch (err) {
                     console.error(`Supabase Delete Exception (${tableName}):`, err);
@@ -1970,24 +1978,72 @@
             }
         }
 
+        const PENDING_SYNC_KEY = 'ih_v6_pending_sync_ids';
+        const DELETED_IDS_KEY = 'ih_v6_deleted_ids';
+
+        function getPendingSyncSet() {
+            return new Set(safeGet(PENDING_SYNC_KEY, []).map(String));
+        }
+
+        function markIdPendingSync(id) {
+            if (!id) return;
+            const set = getPendingSyncSet();
+            set.add(String(id));
+            safeSet(PENDING_SYNC_KEY, Array.from(set));
+        }
+
+        function unmarkIdPendingSync(id) {
+            if (!id) return;
+            const set = getPendingSyncSet();
+            set.delete(String(id));
+            safeSet(PENDING_SYNC_KEY, Array.from(set));
+        }
+
+        function getDeletedIdsSet() {
+            return new Set(safeGet(DELETED_IDS_KEY, []).map(String));
+        }
+
+        function markIdDeleted(id) {
+            if (!id) return;
+            const set = getDeletedIdsSet();
+            set.add(String(id));
+            safeSet(DELETED_IDS_KEY, Array.from(set).slice(-300));
+            unmarkIdPendingSync(id);
+        }
+
         async function pushUnsyncedLocalRows(tableName, cloudRows, localRows) {
             if (!supabaseClient || !Array.isArray(cloudRows) || !Array.isArray(localRows)) return;
             const cloudIds = new Set(cloudRows.map(r => String(r?.id || '')));
-            const missingInCloud = localRows.filter(item => item && item.id && !cloudIds.has(String(item.id)));
+            const pendingSet = getPendingSyncSet();
+            const deletedSet = getDeletedIdsSet();
+            // Only push local rows that were genuinely created/edited offline (marked pending) and not deleted
+            const missingInCloud = localRows.filter(item =>
+                item && item.id &&
+                !cloudIds.has(String(item.id)) &&
+                pendingSet.has(String(item.id)) &&
+                !deletedSet.has(String(item.id))
+            );
             for (const row of missingInCloud) {
                 try {
-                    await resilientSupabaseWrite(tableName, row, true);
+                    const res = await resilientSupabaseWrite(tableName, row, true);
+                    if (res.ok) unmarkIdPendingSync(row.id);
                 } catch (_) {}
             }
         }
 
         function mergeById(cloudRows, localRows) {
             const map = new Map();
+            const pendingSet = getPendingSyncSet();
+            const deletedSet = getDeletedIdsSet();
+
             (Array.isArray(cloudRows) ? cloudRows : []).forEach(item => {
-                if (item && item.id != null) map.set(String(item.id), item);
+                if (item && item.id != null && !deletedSet.has(String(item.id))) {
+                    map.set(String(item.id), item);
+                }
             });
+            // Keep local-only rows ONLY if they are still pending upload (not yet synced to cloud)
             (Array.isArray(localRows) ? localRows : []).forEach(item => {
-                if (item && item.id != null && !map.has(String(item.id))) {
+                if (item && item.id != null && !map.has(String(item.id)) && pendingSet.has(String(item.id)) && !deletedSet.has(String(item.id))) {
                     map.set(String(item.id), item);
                 }
             });
@@ -2027,10 +2083,48 @@
             );
         }
 
+        let isSyncingNow = false;
+        let realtimeSubscribed = false;
+
+        function setupRealtimeCloudSync() {
+            if (!supabaseClient || realtimeSubscribed) return;
+            try {
+                realtimeSubscribed = true;
+                const tables = [
+                    'ih_site_settings',
+                    'ih_updates',
+                    'ih_digital_works',
+                    'ih_digital_feedbacks',
+                    'ih_tuition_classes',
+                    'ih_tuition_institutes',
+                    'ih_dawah_bayans',
+                    'ih_site_files'
+                ];
+                const channel = supabaseClient.channel('irshadi-hub-live-sync');
+                tables.forEach(tbl => {
+                    channel.on('postgres_changes', { event: '*', schema: 'public', table: tbl }, () => {
+                        clearTimeout(window._rtSyncDebounce);
+                        window._rtSyncDebounce = setTimeout(() => {
+                            if (!isLightboxOpen()) syncAllFromCloud(true);
+                        }, 600);
+                    });
+                });
+                channel.subscribe((status) => {
+                    if (status === 'SUBSCRIBED') {
+                        setSyncPill('Live Multi-Device Sync', true);
+                    }
+                });
+            } catch (_) {
+                realtimeSubscribed = false;
+            }
+        }
+
         async function syncAllFromCloud(silent = false) {
+            if (isSyncingNow) return;
             if (silent && isLightboxOpen()) {
                 return;
             }
+            isSyncingNow = true;
             if (!supabaseClient) {
                 setSyncPill('Local Saved', false);
                 return;
@@ -2058,6 +2152,7 @@
                 setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Partial Cloud Sync', true);
 
                 if (!settingsRes.error && Array.isArray(settingsRes.data)) {
+                    const cloudSettingIds = new Set(settingsRes.data.map(r => r.id));
                     settingsRes.data.forEach(row => {
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
@@ -2066,6 +2161,19 @@
                             try { localStorage.setItem(KEYS.heroImg, row.data.image_url); } catch (_) {}
                         }
                     });
+                    // Push local settings up if cloud doesn't have them yet
+                    for (const sKey of [KEYS.heroProfile, KEYS.pageCustom, KEYS.dawahCustomTexts]) {
+                        const localVal = safeGet(sKey, null);
+                        if (localVal && !cloudSettingIds.has(sKey)) {
+                            await saveSettingToCloud(sKey, localVal);
+                        }
+                    }
+                    try {
+                        const localHeroImg = localStorage.getItem(KEYS.heroImg) || '';
+                        if (localHeroImg && !cloudSettingIds.has(KEYS.heroImg)) {
+                            await saveSettingToCloud(KEYS.heroImg, { image_url: localHeroImg });
+                        }
+                    } catch (_) {}
                 }
 
                 if (!updRes.error && Array.isArray(updRes.data)) {
@@ -2114,11 +2222,17 @@
                 setDawahLang(currentDawahLang);
                 renderSiteFiles();
                 renderSharePagesManager();
-                if (!isLightboxOpen()) {
+                if (!window._initialSharedItemHandled && !isLightboxOpen()) {
+                    window._initialSharedItemHandled = true;
                     checkSharedItemUrl();
+                }
+                if (isAdminLoggedIn) {
+                    await refreshVisitorLogs();
                 }
             } catch (_) {
                 setSyncPill('Local Saved', true);
+            } finally {
+                isSyncingNow = false;
             }
         }
 
@@ -2382,6 +2496,11 @@
 
         async function trackSiteVisit(pageLabel = 'Home') {
             if (isAdminLoggedIn) return;
+            const sessionKey = 'ih_vis_logged_' + pageLabel;
+            try {
+                if (sessionStorage.getItem(sessionKey) === '1') return;
+                sessionStorage.setItem(sessionKey, '1');
+            } catch (_) {}
             const profile = getVisitorProfile();
             const now = new Date();
             const dateStr = now.toISOString().slice(0, 10);
@@ -2983,6 +3102,20 @@
                     </div>
                 </div>
             `).join('');
+
+            const regModeSel = document.getElementById('reg-mode');
+            if (regModeSel) {
+                const prevVal = regModeSel.value;
+                const instOptions = insts.map(i => `<option value="Institute: ${escapeAttr(i.name)} (${escapeAttr(i.location)})">Institute: ${escapeHtml(i.name)} (${escapeHtml(i.location)})</option>`).join('');
+                regModeSel.innerHTML = `
+                    <option value="Online Class">Online Class</option>
+                    <option value="Physical / Institute Class">Physical / Institute Class</option>
+                    ${instOptions}
+                `;
+                if (prevVal && Array.from(regModeSel.options).some(o => o.value === prevVal)) {
+                    regModeSel.value = prevVal;
+                }
+            }
             renderSharePagesManager();
         }
 
@@ -3463,12 +3596,7 @@
             if (editId) {
                 const idx = files.findIndex(f => String(f.id) === String(editId));
                 if (idx !== -1) {
-                    const updatedObj = { ...files[idx], name, mime, content };
-                    files[idx] = updatedObj;
-                    safeSet(KEYS.files, files);
-                    if (supabaseClient) {
-                        try { await resilientSupabaseWrite('ih_site_files', updatedObj, true); } catch (_) {}
-                    }
+                    await updateRowInCloud('ih_site_files', KEYS.files, editId, { name, mime, content });
                 }
                 showToast('File updated!');
             } else {
@@ -3695,6 +3823,13 @@
             const videoFrame = document.getElementById('lb-video-frame');
             if (videoFrame) videoFrame.src = '';
             document.getElementById('lightbox-modal').style.display = 'none';
+            try {
+                const url = new URL(window.location.href);
+                if (url.searchParams.has('item')) {
+                    url.searchParams.delete('item');
+                    window.history.replaceState({}, '', url.toString());
+                }
+            } catch (_) {}
             updatePageMetaTags(
                 'Irshadi Hub | Mr. M.U.M. Noushad Irshadi',
                 'Digital Service • Sinhala Tuition Class • Irshadi Da\'wah',
@@ -3704,6 +3839,7 @@
         }
 
         function checkSharedItemUrl() {
+            window._initialSharedItemHandled = true;
             const params = new URLSearchParams(window.location.search);
             const raw = params.get('item');
             if (!raw || !raw.includes(':')) return;
@@ -3796,6 +3932,7 @@
 
         function setSiteLanguage(lang) {
             currentLang = UI_TEXT[lang] ? lang : 'en';
+            try { localStorage.setItem('ih_v6_lang', currentLang); } catch (_) {}
             const t = UI_TEXT[currentLang];
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -3899,6 +4036,7 @@
 
         function setDawahLang(lang) {
             currentDawahLang = DAWAH_CONTENT[lang] ? lang : 'ta';
+            try { localStorage.setItem('ih_v6_dw_lang', currentDawahLang); } catch (_) {}
             const data = getDawahLangData(currentDawahLang);
 
             document.querySelectorAll('.dw-lang-btn').forEach(btn => {
@@ -3959,6 +4097,10 @@
         }
 
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closePwaInstallModal();
+            }
             if (e.ctrlKey && e.shiftKey && String(e.key || '').toLowerCase() === 'a') {
                 e.preventDefault();
                 adminRequested = true;
@@ -3969,8 +4111,14 @@
         (async () => {
             try { if (localStorage.getItem(KEYS.adminAuth) === '1') isAdminLoggedIn = true; } catch (_) {}
 
-            setSiteLanguage('en');
-            setDawahLang('ta');
+            let savedSiteLang = 'en';
+            let savedDwLang = 'ta';
+            try {
+                savedSiteLang = localStorage.getItem('ih_v6_lang') || 'en';
+                savedDwLang = localStorage.getItem('ih_v6_dw_lang') || 'ta';
+            } catch (_) {}
+            setSiteLanguage(savedSiteLang);
+            setDawahLang(savedDwLang);
             loadHeroConfig();
             loadPageCustom();
             populateServiceFieldSelects();
@@ -3995,7 +4143,22 @@
             }
 
             initSupabaseClient();
+            setupRealtimeCloudSync();
             await syncAllFromCloud();
+
+            window.addEventListener('storage', (ev) => {
+                if (!ev.key || !ev.key.startsWith('ih_v6_')) return;
+                loadHeroConfig();
+                loadPageCustom();
+                renderUpdates();
+                renderDigitalWorks();
+                renderDigitalFeedbacks();
+                renderTuitionData();
+                renderRecentBayans();
+                setDawahLang(currentDawahLang);
+                renderSiteFiles();
+                renderHistory();
+            });
 
             // Auto-refresh when switching back to tab/app or every 25 seconds (paused while video/modal is open)
             document.addEventListener('visibilitychange', () => {
