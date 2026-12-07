@@ -91,7 +91,7 @@
                     بسم الله الرحمن الرحيم
                 </span>
                 <button type="button" onclick="manualForceSync()" title="Refresh latest posts from cloud" class="inline-flex items-center gap-1 cursor-pointer">
-                    <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Syncing...</span>
+                    <span id="sync-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-extrabold">Ready</span>
                     <i class="fa-solid fa-arrows-rotate text-[10px] text-amber-300 hover:rotate-180 transition duration-300"></i>
                 </button>
             </div>
@@ -1816,11 +1816,89 @@
                 : 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-extrabold';
         }
 
+        function buildSupabaseHeaders(extra = {}) {
+            const headers = {
+                'apikey': SUPABASE_PUBLISHABLE_KEY,
+                'Content-Type': 'application/json',
+                ...extra
+            };
+            // Only send Bearer token if key is a classic 3-part JWT (eyJ...); sb_publishable_ keys authenticate via apikey header
+            if (SUPABASE_PUBLISHABLE_KEY && SUPABASE_PUBLISHABLE_KEY.split('.').length === 3) {
+                headers['Authorization'] = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
+            }
+            return headers;
+        }
+
+        async function supabaseSafeFetch(input, init = {}) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 7000);
+            try {
+                const incomingHeaders = new Headers(init.headers || {});
+                incomingHeaders.set('apikey', SUPABASE_PUBLISHABLE_KEY);
+                const authVal = incomingHeaders.get('Authorization') || '';
+                if (authVal.includes('sb_publishable_')) {
+                    incomingHeaders.delete('Authorization');
+                }
+                return await fetch(input, {
+                    ...init,
+                    headers: incomingHeaders,
+                    signal: controller.signal
+                });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function sbDirectSelect(tableName, orderByCreated = true) {
+            const orderPart = orderByCreated ? '&order=created_at.desc' : '';
+            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?select=*${orderPart}`;
+            const res = await supabaseSafeFetch(url, {
+                method: 'GET',
+                headers: buildSupabaseHeaders()
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                return { data: null, error: { status: res.status, message: errText || `HTTP ${res.status}` } };
+            }
+            const data = await res.json();
+            return { data, error: null };
+        }
+
+        async function sbDirectUpsert(tableName, rowPayload) {
+            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?on_conflict=id`;
+            const res = await supabaseSafeFetch(url, {
+                method: 'POST',
+                headers: buildSupabaseHeaders({
+                    'Prefer': 'resolution=merge-duplicates,return=minimal'
+                }),
+                body: JSON.stringify([rowPayload])
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                return { error: { status: res.status, message: errText || `HTTP ${res.status}` } };
+            }
+            return { error: null };
+        }
+
+        async function sbDirectDelete(tableName, id) {
+            const url = `${SUPABASE_URL}/rest/v1/${encodeURIComponent(tableName)}?id=eq.${encodeURIComponent(id)}`;
+            const res = await supabaseSafeFetch(url, {
+                method: 'DELETE',
+                headers: buildSupabaseHeaders()
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                return { error: { status: res.status, message: errText || `HTTP ${res.status}` } };
+            }
+            return { error: null };
+        }
+
         function initSupabaseClient() {
             try {
                 if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-                        auth: { persistSession: false, autoRefreshToken: false }
+                        auth: { persistSession: false, autoRefreshToken: false },
+                        global: { fetch: supabaseSafeFetch }
                     });
                 }
             } catch (err) {
@@ -1829,11 +1907,11 @@
             }
         }
 
-        function manualForceSync() {
+        async function manualForceSync() {
             isSyncingNow = false;
             setSyncPill('Syncing...', false);
-            syncAllFromCloud(false);
-            showToast('Refreshing latest posts...');
+            await syncAllFromCloud(false);
+            showToast(lastCloudSyncNote || 'Latest posts refreshed!');
         }
 
         async function uploadImageToCloudOrDataUrl(file, folder = 'hub', maxWidth = 850, quality = 0.72) {
@@ -1858,21 +1936,22 @@
 
         async function saveSettingToCloud(keyId, payload) {
             safeSet(keyId, payload);
-            if (supabaseClient) {
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 try {
-                    const { error } = await supabaseClient
-                        .from('ih_site_settings')
-                        .upsert([{ id: keyId, data: payload, updated_at: new Date().toISOString() }], { onConflict: 'id' });
+                    const { error } = await sbDirectUpsert('ih_site_settings', {
+                        id: keyId,
+                        data: payload,
+                        updated_at: new Date().toISOString()
+                    });
                     if (error) {
                         console.error('Supabase Setting Save Error:', error);
-                        setSyncPill('Sync Error', false);
-                        showToast('Cloud Sync Error: ' + error.message);
+                        setSyncPill('Local Saved', true);
                         return false;
                     }
-                    setSyncPill('Live Multi-Device Sync', true);
+                    setSyncPill('Live Synced', true);
                 } catch (err) {
                     console.error('Supabase Setting Exception:', err);
-                    setSyncPill('Offline / Local', false);
+                    setSyncPill('Local Saved', true);
                     return false;
                 }
             }
@@ -1889,15 +1968,12 @@
         }
 
         async function resilientSupabaseWrite(tableName, rowPayload, isUpsert = false) {
-            if (!supabaseClient) return { ok: false, error: null };
+            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return { ok: false, error: null };
             let candidate = { ...rowPayload };
             const strippedCols = [];
 
             for (let attempt = 0; attempt < 6; attempt++) {
-                const query = isUpsert
-                    ? supabaseClient.from(tableName).upsert([candidate], { onConflict: 'id' })
-                    : supabaseClient.from(tableName).insert([candidate]);
-                const { error } = await query;
+                const { error } = await sbDirectUpsert(tableName, candidate);
                 if (!error) {
                     return { ok: true, strippedCols };
                 }
@@ -1919,7 +1995,7 @@
             safeSet(storageKey, current);
             markIdPendingSync(withTimestamp.id);
 
-            if (supabaseClient) {
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 try {
                     const res = await resilientSupabaseWrite(tableName, withTimestamp, true);
                     if (!res.ok) {
@@ -1948,7 +2024,7 @@
             safeSet(storageKey, current);
             markIdPendingSync(id);
 
-            if (supabaseClient) {
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 try {
                     const res = await resilientSupabaseWrite(tableName, merged, true);
                     if (!res.ok) {
@@ -1972,15 +2048,14 @@
             const updated = safeGet(storageKey, []).filter(item => String(item.id) !== String(id));
             safeSet(storageKey, updated);
 
-            if (supabaseClient) {
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 try {
-                    const { error } = await supabaseClient.from(tableName).delete().eq('id', id);
+                    const { error } = await sbDirectDelete(tableName, id);
                     if (error) {
                         console.error(`Supabase Delete Error (${tableName}):`, error);
-                        setSyncPill('Delete Sync Error', false);
-                        showToast(`Cloud Delete Error: ${error.message}`);
+                        setSyncPill('Local Saved', true);
                     } else {
-                        setSyncPill('Live Multi-Device Sync', true);
+                        setSyncPill('Live Synced', true);
                     }
                 } catch (err) {
                     console.error(`Supabase Delete Exception (${tableName}):`, err);
@@ -2022,7 +2097,7 @@
         }
 
         async function pushUnsyncedLocalRows(tableName, cloudRows, localRows) {
-            if (!supabaseClient || !Array.isArray(cloudRows) || !Array.isArray(localRows)) return;
+            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !Array.isArray(cloudRows) || !Array.isArray(localRows)) return;
             const cloudIds = new Set(cloudRows.map(r => String(r?.id || '')));
             const pendingSet = getPendingSyncSet();
             const deletedSet = getDeletedIdsSet();
@@ -2066,16 +2141,10 @@
 
         async function fetchTableSafe(tableName) {
             try {
-                let res = await promiseWithTimeout(
-                    supabaseClient.from(tableName).select('*').order('created_at', { ascending: false }),
-                    6000
-                );
+                let res = await sbDirectSelect(tableName, true);
                 if (res.error) {
                     // Fallback if created_at column does not exist yet
-                    res = await promiseWithTimeout(
-                        supabaseClient.from(tableName).select('*'),
-                        6000
-                    );
+                    res = await sbDirectSelect(tableName, false);
                 }
                 return res;
             } catch (err) {
@@ -2146,16 +2215,15 @@
             ]);
         }
 
+        let lastCloudSyncNote = '';
+
         async function syncAllFromCloud(silent = false) {
             if (isSyncingNow) return;
             if (silent && isLightboxOpen()) {
                 return;
             }
             isSyncingNow = true;
-            if (!supabaseClient) {
-                initSupabaseClient();
-            }
-            if (!supabaseClient) {
+            if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
                 setSyncPill('Local Ready', true);
                 isSyncingNow = false;
                 return;
@@ -2164,7 +2232,7 @@
             try {
                 const [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes] = await promiseWithTimeout(
                     Promise.all([
-                        supabaseClient.from('ih_site_settings').select('*'),
+                        sbDirectSelect('ih_site_settings', false),
                         fetchTableSafe('ih_updates'),
                         fetchTableSafe('ih_digital_works'),
                         fetchTableSafe('ih_digital_feedbacks'),
@@ -2178,12 +2246,15 @@
 
                 const results = [settingsRes, updRes, worksRes, fbRes, clsRes, instRes, bayRes, filesRes];
                 const successCount = results.filter(r => !r?.error).length;
+                const firstErr = results.find(r => r?.error)?.error;
                 if (successCount === 0) {
+                    lastCloudSyncNote = firstErr ? `Cloud status: ${firstErr.status || ''} ${firstErr.message || ''}` : 'Offline mode';
                     setSyncPill('Local Ready', true);
                     return;
                 }
 
-                setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Synced • Local Ready', true);
+                lastCloudSyncNote = `Synced ${successCount}/${results.length} cloud tables`;
+                setSyncPill(successCount === results.length ? 'Live Synced' : 'Synced • Ready', true);
 
                 if (!settingsRes.error && Array.isArray(settingsRes.data)) {
                     const cloudSettingIds = new Set(settingsRes.data.map(r => r.id));
@@ -2565,15 +2636,12 @@
         }
 
         async function refreshVisitorLogs() {
-            if (supabaseClient) {
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 try {
-                    const { data, error } = await supabaseClient
-                        .from('ih_visitors')
-                        .select('*')
-                        .order('created_at', { ascending: false })
-                        .limit(200);
-                    if (!error && Array.isArray(data)) {
-                        safeSet(KEYS.visitors, mergeById(data, safeGet(KEYS.visitors, [])));
+                    let res = await sbDirectSelect('ih_visitors', true);
+                    if (res.error) res = await sbDirectSelect('ih_visitors', false);
+                    if (!res.error && Array.isArray(res.data)) {
+                        safeSet(KEYS.visitors, mergeById(res.data.slice(0, 200), safeGet(KEYS.visitors, [])));
                     }
                 } catch (_) {}
             }
@@ -4277,10 +4345,32 @@
 
       window.addEventListener('DOMContentLoaded', updateInstallButtonsState);
 
+      (async function clearStaleSwCachesOnce() {
+        const BUILD_TAG = 'ih_build_2026_12_08_v4';
+        try {
+          if (localStorage.getItem('ih_active_build') !== BUILD_TAG) {
+            localStorage.setItem('ih_active_build', BUILD_TAG);
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              for (const r of regs) {
+                await r.update().catch(() => {});
+              }
+            }
+          }
+        } catch (_) {}
+      })();
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js')
-            .then((reg) => console.log('Service Worker registered:', reg.scope))
+          navigator.serviceWorker.register('sw.js?v=4')
+            .then((reg) => {
+              reg.update().catch(() => {});
+              console.log('Service Worker registered:', reg.scope);
+            })
             .catch((err) => console.log('Service Worker failed:', err));
         });
       }
