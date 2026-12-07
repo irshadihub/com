@@ -707,7 +707,10 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Admin Unlocked</span>
                     <h1 class="text-2xl font-black text-slate-900 mt-1">Irshadi Hub Customizer</h1>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="syncAllFromCloud(false); showToast('Syncing all data with cloud...');" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync Now
+                    </button>
                     <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">View Site</button>
                     <button type="button" onclick="logoutAdminSession()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Logout</button>
                 </div>
@@ -1671,14 +1674,17 @@
                 };
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
-                if (item) return {
-                    type, id,
-                    section: 'Digital Service • Customer Feedback',
-                    title: `${item.client_name} (${item.rating || 5} ★)`,
-                    description: item.comment || 'Verified Customer Feedback at Irshadi Hub',
-                    imageUrl: resolveAbsoluteImageUrl(item.image_url),
-                    youtubeUrl: ''
-                };
+                if (item) {
+                    const parsedFb = parseFeedbackIconAndComment(item);
+                    return {
+                        type, id,
+                        section: 'Digital Service • Customer Feedback',
+                        title: `${item.client_name} (${item.rating || 5} ★)`,
+                        description: parsedFb.cleanComment || 'Verified Customer Feedback at Irshadi Hub',
+                        imageUrl: resolveAbsoluteImageUrl(item.image_url),
+                        youtubeUrl: ''
+                    };
+                }
             } else if (type === 'class') {
                 item = safeGet(KEYS.classes, []).find(c => String(c.id) === String(id));
                 if (item) return {
@@ -1863,18 +1869,52 @@
             return true;
         }
 
+        function extractMissingColumnName(errorMsg) {
+            const msg = String(errorMsg || '');
+            const m1 = msg.match(/Could not find the '([^']+)' column/i);
+            if (m1 && m1[1]) return m1[1];
+            const m2 = msg.match(/column "([^"]+)" of relation/i);
+            if (m2 && m2[1]) return m2[1];
+            return '';
+        }
+
+        async function resilientSupabaseWrite(tableName, rowPayload, isUpsert = false) {
+            if (!supabaseClient) return { ok: false, error: null };
+            let candidate = { ...rowPayload };
+            const strippedCols = [];
+
+            for (let attempt = 0; attempt < 6; attempt++) {
+                const query = isUpsert
+                    ? supabaseClient.from(tableName).upsert([candidate], { onConflict: 'id' })
+                    : supabaseClient.from(tableName).insert([candidate]);
+                const { error } = await query;
+                if (!error) {
+                    return { ok: true, strippedCols };
+                }
+                const missingCol = extractMissingColumnName(error.message);
+                if (missingCol && Object.prototype.hasOwnProperty.call(candidate, missingCol)) {
+                    strippedCols.push(missingCol);
+                    delete candidate[missingCol];
+                    continue;
+                }
+                return { ok: false, error };
+            }
+            return { ok: false, error: { message: 'Schema mismatch retry limit reached' } };
+        }
+
         async function insertRowToCloud(tableName, storageKey, rowObj) {
+            const withTimestamp = { created_at: new Date().toISOString(), ...rowObj };
             const current = safeGet(storageKey, []);
-            current.unshift(rowObj);
+            current.unshift(withTimestamp);
             safeSet(storageKey, current);
 
             if (supabaseClient) {
                 try {
-                    const { error } = await supabaseClient.from(tableName).insert([rowObj]);
-                    if (error) {
-                        console.error(`Supabase Insert Error (${tableName}):`, error);
+                    const res = await resilientSupabaseWrite(tableName, withTimestamp, false);
+                    if (!res.ok) {
+                        console.error(`Supabase Insert Error (${tableName}):`, res.error);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Sync Error (${tableName}): ${error.message}`);
+                        showToast(`Cloud Sync Error (${tableName}): ${res.error?.message || 'Failed'}`);
                         return false;
                     }
                     setSyncPill('Live Multi-Device Sync', true);
@@ -1897,11 +1937,11 @@
 
             if (supabaseClient) {
                 try {
-                    const { error } = await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
-                    if (error) {
-                        console.error(`Supabase Update Error (${tableName}):`, error);
+                    const res = await resilientSupabaseWrite(tableName, merged, true);
+                    if (!res.ok) {
+                        console.error(`Supabase Update Error (${tableName}):`, res.error);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Update Error (${tableName}): ${error.message}`);
+                        showToast(`Cloud Update Error (${tableName}): ${res.error?.message || 'Failed'}`);
                     } else {
                         setSyncPill('Live Multi-Device Sync', true);
                     }
@@ -1930,6 +1970,17 @@
             }
         }
 
+        async function pushUnsyncedLocalRows(tableName, cloudRows, localRows) {
+            if (!supabaseClient || !Array.isArray(cloudRows) || !Array.isArray(localRows)) return;
+            const cloudIds = new Set(cloudRows.map(r => String(r?.id || '')));
+            const missingInCloud = localRows.filter(item => item && item.id && !cloudIds.has(String(item.id)));
+            for (const row of missingInCloud) {
+                try {
+                    await resilientSupabaseWrite(tableName, row, true);
+                } catch (_) {}
+            }
+        }
+
         function mergeById(cloudRows, localRows) {
             const map = new Map();
             (Array.isArray(cloudRows) ? cloudRows : []).forEach(item => {
@@ -1940,7 +1991,11 @@
                     map.set(String(item.id), item);
                 }
             });
-            return Array.from(map.values());
+            return Array.from(map.values()).sort((a, b) => {
+                const ta = a.created_at ? Date.parse(a.created_at) : 0;
+                const tb = b.created_at ? Date.parse(b.created_at) : 0;
+                return (tb || 0) - (ta || 0);
+            });
         }
 
         async function fetchTableSafe(tableName) {
@@ -2013,13 +2068,41 @@
                     });
                 }
 
-                if (!updRes.error && Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
-                if (!worksRes.error && Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
-                if (!fbRes.error && Array.isArray(fbRes.data)) safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
-                if (!clsRes.error && Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
-                if (!instRes.error && Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
-                if (!bayRes.error && Array.isArray(bayRes.data)) safeSet(KEYS.bayans, mergeById(bayRes.data, safeGet(KEYS.bayans, [])));
-                if (!filesRes.error && Array.isArray(filesRes.data)) safeSet(KEYS.files, mergeById(filesRes.data, safeGet(KEYS.files, [])));
+                if (!updRes.error && Array.isArray(updRes.data)) {
+                    const localUpd = safeGet(KEYS.updates, []);
+                    await pushUnsyncedLocalRows('ih_updates', updRes.data, localUpd);
+                    safeSet(KEYS.updates, mergeById(updRes.data, localUpd));
+                }
+                if (!worksRes.error && Array.isArray(worksRes.data)) {
+                    const localWorks = safeGet(KEYS.works, []);
+                    await pushUnsyncedLocalRows('ih_digital_works', worksRes.data, localWorks);
+                    safeSet(KEYS.works, mergeById(worksRes.data, localWorks));
+                }
+                if (!fbRes.error && Array.isArray(fbRes.data)) {
+                    const localFb = safeGet(KEYS.feedbacks, []);
+                    await pushUnsyncedLocalRows('ih_digital_feedbacks', fbRes.data, localFb);
+                    safeSet(KEYS.feedbacks, mergeById(fbRes.data, localFb));
+                }
+                if (!clsRes.error && Array.isArray(clsRes.data)) {
+                    const localCls = safeGet(KEYS.classes, []);
+                    await pushUnsyncedLocalRows('ih_tuition_classes', clsRes.data, localCls);
+                    safeSet(KEYS.classes, mergeById(clsRes.data, localCls));
+                }
+                if (!instRes.error && Array.isArray(instRes.data)) {
+                    const localInst = safeGet(KEYS.institutes, []);
+                    await pushUnsyncedLocalRows('ih_tuition_institutes', instRes.data, localInst);
+                    safeSet(KEYS.institutes, mergeById(instRes.data, localInst));
+                }
+                if (!bayRes.error && Array.isArray(bayRes.data)) {
+                    const localBay = safeGet(KEYS.bayans, []);
+                    await pushUnsyncedLocalRows('ih_dawah_bayans', bayRes.data, localBay);
+                    safeSet(KEYS.bayans, mergeById(bayRes.data, localBay));
+                }
+                if (!filesRes.error && Array.isArray(filesRes.data)) {
+                    const localFiles = safeGet(KEYS.files, []);
+                    await pushUnsyncedLocalRows('ih_site_files', filesRes.data, localFiles);
+                    safeSet(KEYS.files, mergeById(filesRes.data, localFiles));
+                }
 
                 loadHeroConfig();
                 loadPageCustom();
@@ -2322,7 +2405,7 @@
 
             if (supabaseClient) {
                 try {
-                    await supabaseClient.from('ih_visitors').insert([entry]);
+                    await resilientSupabaseWrite('ih_visitors', entry, false);
                 } catch (_) {}
             }
             if (isAdminLoggedIn) renderVisitorLogs();
@@ -2642,6 +2725,18 @@
             renderDigitalWorks();
         });
 
+        function parseFeedbackIconAndComment(fb) {
+            const rawComment = String(fb?.comment || '');
+            let iconType = String(fb?.icon_type || '').trim();
+            let cleanComment = rawComment;
+            const tagMatch = rawComment.match(/^\[icon:([a-z]+)\]\s*/i);
+            if (tagMatch) {
+                if (!iconType) iconType = tagMatch[1].toLowerCase();
+                cleanComment = rawComment.slice(tagMatch[0].length);
+            }
+            return { iconType: iconType || 'verified', cleanComment };
+        }
+
         function getFeedbackBadgeMeta(iconType) {
             const map = {
                 design: { icon: 'fa-pen-nib', label: 'Graphic & Logo Client', bg: 'from-blue-600 to-indigo-700', pill: 'bg-blue-100 text-blue-800' },
@@ -2654,7 +2749,9 @@
         }
 
         function buildFeedbackCardHtml(fb) {
-            const badge = getFeedbackBadgeMeta(fb.icon_type || 'verified');
+            const parsedFb = parseFeedbackIconAndComment(fb);
+            const badge = getFeedbackBadgeMeta(parsedFb.iconType);
+            const displayComment = parsedFb.cleanComment;
             const starsCount = Math.min(5, Math.max(1, Number(fb.rating) || 5));
             const starsHtml = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
             const hasImage = Boolean(fb.image_url && String(fb.image_url).trim());
@@ -2699,9 +2796,9 @@
                                     <span class="text-[10px] text-slate-400 font-bold">(${starsCount}.0)</span>
                                 </div>
                             `}
-                            ${fb.comment ? `
+                            ${displayComment ? `
                                 <div class="${hasImage ? '' : 'p-3.5 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-100/80'}">
-                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body">${hasImage ? '' : '“'}${escapeHtml(fb.comment)}${hasImage ? '' : '”'}</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body">${hasImage ? '' : '“'}${escapeHtml(displayComment)}${hasImage ? '' : '”'}</p>
                                 </div>
                             ` : ''}
                         </div>
@@ -2728,7 +2825,8 @@
             if (homeCount) homeCount.textContent = `${list.length} Reviews`;
 
             document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => {
-                const badge = getFeedbackBadgeMeta(fb.icon_type || 'verified');
+                const parsedFb = parseFeedbackIconAndComment(fb);
+                const badge = getFeedbackBadgeMeta(parsedFb.iconType);
                 return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
@@ -2738,7 +2836,7 @@
                         }
                         <div class="min-w-0">
                             <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)} • ${'★'.repeat(Number(fb.rating) || 5)}</p>
-                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(fb.comment || '')}</p>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(parsedFb.cleanComment)}</p>
                         </div>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -2755,12 +2853,13 @@
         function editFeedbackItem(id) {
             const fb = safeGet(KEYS.feedbacks, []).find(i => String(i.id) === String(id));
             if (!fb) return;
+            const parsedFb = parseFeedbackIconAndComment(fb);
             document.getElementById('edit-dfb-id').value = fb.id;
             document.getElementById('dfb-name').value = fb.client_name || '';
             const iconSel = document.getElementById('dfb-icon-type');
-            if (iconSel) iconSel.value = fb.icon_type || 'verified';
+            if (iconSel) iconSel.value = parsedFb.iconType;
             document.getElementById('dfb-rating').value = String(fb.rating || 5);
-            document.getElementById('dfb-comment').value = fb.comment || '';
+            document.getElementById('dfb-comment').value = parsedFb.cleanComment;
             document.getElementById('dfb-form-heading').textContent = 'Edit Customer Feedback';
             document.getElementById('dfb-submit-btn').textContent = 'Save Feedback Changes';
             document.getElementById('dfb-cancel-btn').style.display = 'inline-block';
@@ -2786,11 +2885,15 @@
                 return;
             }
             const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'feedbacks') : '';
+            const chosenIcon = document.getElementById('dfb-icon-type')?.value || 'verified';
+            const encodedComment = chosenIcon !== 'verified' && commentText
+                ? `[icon:${chosenIcon}] ${commentText}`
+                : commentText;
             const payload = {
                 client_name: document.getElementById('dfb-name').value.trim(),
-                icon_type: document.getElementById('dfb-icon-type')?.value || 'verified',
+                icon_type: chosenIcon,
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
-                comment: commentText
+                comment: encodedComment
             };
             if (editId) {
                 if (imgUrl) payload.image_url = imgUrl;
@@ -3364,7 +3467,7 @@
                     files[idx] = updatedObj;
                     safeSet(KEYS.files, files);
                     if (supabaseClient) {
-                        try { await supabaseClient.from('ih_site_files').upsert([updatedObj], { onConflict: 'id' }); } catch (_) {}
+                        try { await resilientSupabaseWrite('ih_site_files', updatedObj, true); } catch (_) {}
                     }
                 }
                 showToast('File updated!');
@@ -3454,10 +3557,11 @@
             } else if (type === 'feedback') {
                 item = safeGet(KEYS.feedbacks, []).find(f => String(f.id) === String(id));
                 if (item) {
-                    const badge = getFeedbackBadgeMeta(item.icon_type || 'verified');
+                    const parsedFb = parseFeedbackIconAndComment(item);
+                    const badge = getFeedbackBadgeMeta(parsedFb.iconType);
                     tag = `Customer Feedback • ${badge.label} (${item.rating || 5} ★)`;
                     title = item.client_name;
-                    desc = item.comment;
+                    desc = parsedFb.cleanComment;
                     imgSrc = item.image_url || '';
                 }
             } else if (type === 'class') {
