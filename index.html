@@ -3284,7 +3284,8 @@
                     isShortVideo = isYouTubeShortUrl(item.youtube_url);
                     uploadDateStr = formatDisplayDate(item.upload_date || (item.created_at ? item.created_at.slice(0, 10) : ''));
                     durationStr = String(item.duration || '').trim();
-                    imgSrc = item.image_url || (!ytEmbed ? DEFAULT_HERO_IMG : '');
+                    // Only show static image when there is NO YouTube video (prevents duplicate video + thumbnail screen)
+                    imgSrc = ytEmbed ? '' : (item.image_url || DEFAULT_HERO_IMG);
                     extraShareUrl = item.youtube_url || '';
                 }
             }
