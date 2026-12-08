@@ -1843,7 +1843,13 @@
 
             if (supabaseClient) {
                 try {
-                    const { error } = await supabaseClient.from(tableName).insert([rowObj]);
+                    let { error } = await supabaseClient.from(tableName).insert([rowObj]);
+                    if (error && tableName === 'ih_digital_feedbacks' && rowObj.icon !== undefined) {
+                        const fallbackRow = { ...rowObj };
+                        delete fallbackRow.icon;
+                        const retry = await supabaseClient.from(tableName).insert([fallbackRow]);
+                        error = retry.error;
+                    }
                     if (error) {
                         console.error(`Supabase Insert Error (${tableName}):`, error);
                         setSyncPill('Sync Error', false);
@@ -1975,11 +1981,15 @@
 
                 setSyncPill(successCount === results.length ? 'Live Multi-Device Sync' : 'Partial Cloud Sync', true);
 
+                let backupFeedbacks = [];
                 if (!settingsRes.error && Array.isArray(settingsRes.data)) {
                     settingsRes.data.forEach(row => {
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
                         if (row.id === KEYS.dawahCustomTexts && row.data) safeSet(KEYS.dawahCustomTexts, row.data);
+                        if (row.id === 'ih_v6_digital_feedbacks_backup' && Array.isArray(row.data)) {
+                            backupFeedbacks = row.data;
+                        }
                         if (row.id === KEYS.heroImg && row.data?.image_url) {
                             try { localStorage.setItem(KEYS.heroImg, row.data.image_url); } catch (_) {}
                         }
@@ -1988,7 +1998,12 @@
 
                 if (!updRes.error && Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
                 if (!worksRes.error && Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
-                if (!fbRes.error && Array.isArray(fbRes.data)) safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
+                const cloudFbList = (!fbRes.error && Array.isArray(fbRes.data) && fbRes.data.length) ? fbRes.data : backupFeedbacks;
+                if (Array.isArray(cloudFbList) && cloudFbList.length) {
+                    safeSet(KEYS.feedbacks, mergeById(cloudFbList, safeGet(KEYS.feedbacks, [])));
+                } else if (!fbRes.error && Array.isArray(fbRes.data)) {
+                    safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
+                }
                 if (!clsRes.error && Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
                 if (!instRes.error && Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
                 if (!bayRes.error && Array.isArray(bayRes.data)) safeSet(KEYS.bayans, mergeById(bayRes.data, safeGet(KEYS.bayans, [])));
@@ -2732,6 +2747,9 @@
                 }
             }
             resetFeedbackForm();
+            try {
+                await saveSettingToCloud('ih_v6_digital_feedbacks_backup', safeGet(KEYS.feedbacks, []));
+            } catch (_) {}
             renderDigitalFeedbacks();
         });
 
