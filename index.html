@@ -2713,19 +2713,23 @@
                 client_name: document.getElementById('dfb-name').value.trim(),
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
                 icon: document.getElementById('dfb-icon')?.value || 'fa-quote-left',
-                comment: commentText
+                comment: commentText,
+                created_at: new Date().toISOString()
             };
             if (editId) {
                 if (imgUrl) payload.image_url = imgUrl;
                 await updateRowInCloud('ih_digital_feedbacks', KEYS.feedbacks, editId, payload);
-                showToast('Customer feedback updated!');
+                showToast('Customer feedback updated & synced!');
             } else {
-                await insertRowToCloud('ih_digital_feedbacks', KEYS.feedbacks, {
+                const newRow = {
                     id: 'dfb_' + Date.now(),
-                    ...payload,
-                    image_url: imgUrl
-                });
-                showToast('Customer feedback published & saved!');
+                    ...payload
+                };
+                if (imgUrl) newRow.image_url = imgUrl;
+                const ok = await insertRowToCloud('ih_digital_feedbacks', KEYS.feedbacks, newRow);
+                if (ok) {
+                    showToast('Customer feedback published & synced to all devices!');
+                }
             }
             resetFeedbackForm();
             renderDigitalFeedbacks();
