@@ -1786,7 +1786,10 @@
         function initSupabaseClient() {
             try {
                 if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
-                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+                        auth: { persistSession: false, autoRefreshToken: false },
+                        global: { headers: { 'Cache-Control': 'no-cache' } }
+                    });
                 }
             } catch (_) {
                 supabaseClient = null;
@@ -1836,6 +1839,19 @@
             return true;
         }
 
+        function extractMissingColumnName(errMsg) {
+            const msg = String(errMsg || '');
+            // PostgREST error: Could not find the 'icon' column of 'ih_digital_feedbacks' in the schema cache
+            let m = msg.match(/Could not find the ['"]([^'"]+)['"] column/i);
+            if (m && m[1]) return m[1];
+            // Postgres error: column "icon" of relation "..." does not exist
+            m = msg.match(/column ['"]([^'"]+)['"] of relation/i);
+            if (m && m[1]) return m[1];
+            m = msg.match(/column ['"]?([a-zA-Z0-9_]+)['"]? does not exist/i);
+            if (m && m[1]) return m[1];
+            return '';
+        }
+
         async function insertRowToCloud(tableName, storageKey, rowObj) {
             const current = safeGet(storageKey, []);
             current.unshift(rowObj);
@@ -1843,17 +1859,35 @@
 
             if (supabaseClient) {
                 try {
-                    let { error } = await supabaseClient.from(tableName).insert([rowObj]);
-                    if (error && tableName === 'ih_digital_feedbacks' && rowObj.icon !== undefined) {
-                        const fallbackRow = { ...rowObj };
-                        delete fallbackRow.icon;
-                        const retry = await supabaseClient.from(tableName).insert([fallbackRow]);
-                        error = retry.error;
+                    let candidate = { ...rowObj };
+                    // Ensure image_url is at least empty string if table requires NOT NULL
+                    if (tableName === 'ih_digital_feedbacks' && candidate.image_url === undefined) {
+                        candidate.image_url = '';
                     }
-                    if (error) {
-                        console.error(`Supabase Insert Error (${tableName}):`, error);
+                    let lastError = null;
+                    for (let attempt = 0; attempt < 6; attempt++) {
+                        const { error } = await supabaseClient.from(tableName).insert([candidate]);
+                        if (!error) {
+                            lastError = null;
+                            break;
+                        }
+                        lastError = error;
+                        const missingCol = extractMissingColumnName(error.message);
+                        if (missingCol && Object.prototype.hasOwnProperty.call(candidate, missingCol)) {
+                            delete candidate[missingCol];
+                            continue;
+                        }
+                        // Also handle null value in column "image_url" violates not-null constraint
+                        if (/null value in column ['"]image_url['"]/i.test(error.message)) {
+                            candidate.image_url = '';
+                            continue;
+                        }
+                        break;
+                    }
+                    if (lastError) {
+                        console.error(`Supabase Insert Error (${tableName}):`, lastError);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Sync Error (${tableName}): ${error.message}`);
+                        showToast(`Cloud Sync Error (${tableName}): ${lastError.message}`);
                         return false;
                     }
                     setSyncPill('Live Multi-Device Sync', true);
@@ -1876,11 +1910,30 @@
 
             if (supabaseClient) {
                 try {
-                    const { error } = await supabaseClient.from(tableName).upsert([merged], { onConflict: 'id' });
-                    if (error) {
-                        console.error(`Supabase Update Error (${tableName}):`, error);
+                    let candidate = { ...merged };
+                    let lastError = null;
+                    for (let attempt = 0; attempt < 6; attempt++) {
+                        const { error } = await supabaseClient.from(tableName).upsert([candidate], { onConflict: 'id' });
+                        if (!error) {
+                            lastError = null;
+                            break;
+                        }
+                        lastError = error;
+                        const missingCol = extractMissingColumnName(error.message);
+                        if (missingCol && Object.prototype.hasOwnProperty.call(candidate, missingCol)) {
+                            delete candidate[missingCol];
+                            continue;
+                        }
+                        if (/null value in column ['"]image_url['"]/i.test(error.message)) {
+                            candidate.image_url = '';
+                            continue;
+                        }
+                        break;
+                    }
+                    if (lastError) {
+                        console.error(`Supabase Update Error (${tableName}):`, lastError);
                         setSyncPill('Sync Error', false);
-                        showToast(`Cloud Update Error (${tableName}): ${error.message}`);
+                        showToast(`Cloud Update Error (${tableName}): ${lastError.message}`);
                     } else {
                         setSyncPill('Live Multi-Device Sync', true);
                     }
@@ -1998,11 +2051,15 @@
 
                 if (!updRes.error && Array.isArray(updRes.data)) safeSet(KEYS.updates, mergeById(updRes.data, safeGet(KEYS.updates, [])));
                 if (!worksRes.error && Array.isArray(worksRes.data)) safeSet(KEYS.works, mergeById(worksRes.data, safeGet(KEYS.works, [])));
-                const cloudFbList = (!fbRes.error && Array.isArray(fbRes.data) && fbRes.data.length) ? fbRes.data : backupFeedbacks;
-                if (Array.isArray(cloudFbList) && cloudFbList.length) {
-                    safeSet(KEYS.feedbacks, mergeById(cloudFbList, safeGet(KEYS.feedbacks, [])));
-                } else if (!fbRes.error && Array.isArray(fbRes.data)) {
-                    safeSet(KEYS.feedbacks, mergeById(fbRes.data, safeGet(KEYS.feedbacks, [])));
+                let mergedFb = safeGet(KEYS.feedbacks, []);
+                if (!fbRes.error && Array.isArray(fbRes.data) && fbRes.data.length) {
+                    mergedFb = mergeById(fbRes.data, mergedFb);
+                }
+                if (Array.isArray(backupFeedbacks) && backupFeedbacks.length) {
+                    mergedFb = mergeById(backupFeedbacks, mergedFb);
+                }
+                if (mergedFb.length || (!fbRes.error && Array.isArray(fbRes.data))) {
+                    safeSet(KEYS.feedbacks, mergedFb);
                 }
                 if (!clsRes.error && Array.isArray(clsRes.data)) safeSet(KEYS.classes, mergeById(clsRes.data, safeGet(KEYS.classes, [])));
                 if (!instRes.error && Array.isArray(instRes.data)) safeSet(KEYS.institutes, mergeById(instRes.data, safeGet(KEYS.institutes, [])));
@@ -3325,6 +3382,9 @@
         async function deleteById(tableName, storageKey, id, refreshFn) {
             if (!isAdminLoggedIn) return;
             await deleteRowFromCloud(tableName, storageKey, id);
+            if (storageKey === KEYS.feedbacks) {
+                try { await saveSettingToCloud('ih_v6_digital_feedbacks_backup', safeGet(KEYS.feedbacks, [])); } catch (_) {}
+            }
             if (typeof refreshFn === 'function') refreshFn();
             showToast('Deleted!');
         }
@@ -3593,7 +3653,7 @@
             if (historyLabels[target]) recordHistory(historyLabels[target], target);
 
             syncAdminUI();
-            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+            try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) {}
         }
 
         function toggleMobileDrawer() {
