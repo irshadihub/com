@@ -271,25 +271,6 @@
             </div>
         </section>
 
-        <!-- Irshadi Da'wah New Releases (Separate Section on Home Page) -->
-        <section class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="bg-gradient-to-b from-white to-emerald-50/40 rounded-3xl p-6 sm:p-8 border-2 border-emerald-200/80 shadow-md">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block"><i class="fa-solid fa-mosque mr-1"></i>Irshadi Da'wah • Latest Releases</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-emerald-950">Irshadi Da'wah — New Releases</h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span id="home-dawah-count-badge" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">0 Da'wah Releases</span>
-                        <button type="button" onclick="navigateTo('dawah')" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
-                            View All <i class="fa-solid fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-                <div id="home-dawah-releases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
         <!-- Recently Viewed History -->
         <section class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-200/80 shadow-md">
@@ -521,26 +502,12 @@
                 <p id="dawah-reminder-text" class="text-base sm:text-lg font-bold text-emerald-950 leading-relaxed"></p>
             </div>
 
-            <!-- Da'wah Folders (Grouped by Main Title / Series) -->
-            <div>
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block"><i class="fa-solid fa-folder-open mr-1"></i>Organized Series &amp; Topics</span>
-                        <h2 class="text-2xl font-extrabold text-emerald-950">Da'wah Video &amp; Post Folders</h2>
-                    </div>
-                    <button id="dawah-folder-back-btn" type="button" onclick="setDawahFolder('All')" style="display:none;" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">
-                        <i class="fa-solid fa-folder-tree mr-1.5"></i>All Folders
-                    </button>
-                </div>
-                <div id="dawah-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            </div>
-
             <!-- YouTube Videos, Bayans & Long Islamic Posts -->
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div>
-                        <span id="dawah-active-folder-label" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">YouTube Videos, Photos &amp; Long Islamic Posts</span>
-                        <h2 id="dawah-active-folder-heading" class="text-2xl font-extrabold text-emerald-950">Recent Bayans, Videos &amp; Islamic Articles</h2>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">YouTube Videos, Photos &amp; Long Islamic Posts</span>
+                        <h2 class="text-2xl font-extrabold text-emerald-950">Recent Bayans, Videos &amp; Islamic Articles</h2>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="setDawahFilter('All')" data-dw-filter="All" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-700 text-white cursor-pointer">All</button>
@@ -549,6 +516,7 @@
                         <button type="button" onclick="setDawahFilter('Article')" data-dw-filter="Article" class="dw-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer">Long Posts &amp; Photos</button>
                     </div>
                 </div>
+                <div id="dawah-folder-filters" class="flex flex-wrap items-center gap-2 mb-5"></div>
                 <div id="dawah-recent-bayans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
 
@@ -678,12 +646,12 @@
 
             <form id="admin-login-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Admin Username</label>
-                    <input id="admin-username" type="text" placeholder="@Noushad" required autocomplete="username" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Username</label>
+                    <input id="admin-username" type="text" value="@Noushad" placeholder="@Noushad" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Password</label>
-                    <input id="admin-password" type="password" placeholder="Enter password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                    <input id="admin-password" type="password" value="Noushad2614" placeholder="Noushad2614" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <p id="admin-login-err" style="display:none;" class="text-xs font-bold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-sm transition cursor-pointer">
@@ -824,8 +792,7 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-blue-200 shadow-sm">
-                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-1">Add Customer Feedback (Text &amp; Beautiful Icon Badge)</h2>
-                    <p class="text-xs text-slate-500 mb-4">Image upload தேவையில்லை — வாடிக்கையாளர் பெயர், சேவை, Icon மற்றும் கருத்தை Type செய்தால் அழகான Card-ஆகத் தோன்றும்.</p>
+                    <h2 id="dfb-form-heading" class="text-lg font-black text-blue-950 mb-4">Upload Customer Feedback (With Image)</h2>
                     <form id="adm-fb-form" class="space-y-4">
                         <input type="hidden" id="edit-dfb-id">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -834,32 +801,33 @@
                                 <input id="dfb-name" type="text" required placeholder="Customer name" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Badge Icon</label>
-                                <select id="dfb-icon" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                    <option value="fa-award|blue">🏆 Excellence Award (Blue)</option>
-                                    <option value="fa-circle-check|emerald">✅ Verified Client (Emerald)</option>
-                                    <option value="fa-heart|rose">❤️ Loved Service (Rose)</option>
-                                    <option value="fa-bolt|amber">⚡ Fast Delivery (Amber)</option>
-                                    <option value="fa-gem|indigo">💎 Premium Quality (Indigo)</option>
-                                    <option value="fa-thumbs-up|cyan">👍 Highly Recommended (Cyan)</option>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Rating</label>
+                                <select id="dfb-rating" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                    <option value="5">5 Stars</option>
+                                    <option value="4">4 Stars</option>
+                                    <option value="3">3 Stars</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Rating</label>
-                                <select id="dfb-rating" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
-                                    <option value="5">★★★★★ (5 Stars)</option>
-                                    <option value="4">★★★★☆ (4 Stars)</option>
-                                    <option value="3">★★★☆☆ (3 Stars)</option>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Icon Style</label>
+                                <select id="dfb-icon" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                    <option value="fa-quote-left">💬 Quote Badge</option>
+                                    <option value="fa-thumbs-up">👍 Thumbs Up</option>
+                                    <option value="fa-award">🏅 Excellence Award</option>
+                                    <option value="fa-star">⭐ Star Appreciation</option>
+                                    <option value="fa-heart">💚 Heartfelt Thanks</option>
+                                    <option value="fa-circle-check">✅ Verified Client</option>
+                                    <option value="fa-wand-magic-sparkles">✨ Creative Quality</option>
                                 </select>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Service Type / Role (Optional)</label>
-                            <input id="dfb-service" type="text" placeholder="e.g. Logo Design / Web Design / Tamil Typing" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Typed Feedback Text (கருத்தை டைப் செய்யவும்)</label>
+                            <textarea id="dfb-comment" rows="3" required placeholder="வாடிக்கையாளரின் கருத்தை அழகாக இங்கு டைப் செய்யவும்..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-blue-50/30 text-sm leading-relaxed"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Customer Feedback Message (Typing Text)</label>
-                            <textarea id="dfb-comment" rows="3" required placeholder="வாடிக்கையாளரின் கருத்தை இங்கு அழகாக Type செய்யவும்..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed"></textarea>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Feedback Screenshot Image <span class="text-[10px] font-normal text-slate-500">(Optional — Text Feedback Alone Works Best)</span></label>
+                            <input id="dfb-image-file" type="file" accept="image/*" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button id="dfb-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">Publish Customer Feedback</button>
@@ -937,20 +905,20 @@
 
                     <form id="adm-bayan-form" class="space-y-4">
                         <input type="hidden" id="edit-dwb-id">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-extrabold uppercase text-emerald-800 mb-1"><i class="fa-solid fa-folder-plus mr-1"></i>Folder Name / Main Series Title</label>
-                                <input id="dwb-folder" type="text" list="dwb-folder-suggestions" placeholder="e.g. தஃவா தொடர் / Jummah Bayans / Tafseer" class="w-full px-4 py-3 rounded-xl border border-emerald-300 bg-emerald-50/40 text-sm font-semibold">
-                                <datalist id="dwb-folder-suggestions"></datalist>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Video / Post Title (தலைப்பு)</label>
-                                <input id="dwb-title" type="text" required placeholder="e.g. பயான் தலைப்பு அல்லது இஸ்லாமியக் கருத்து தலைப்பு" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Folder Name (வீடியோக்களைப் பிரிக்கும் Folder)</label>
+                                <input id="dwb-folder" list="dawah-folder-datalist" type="text" placeholder="e.g. ரமழான் பயான் தொடர் / குர்ஆன் தஃப்ஸீர் / சிறிய துளிகள்" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                <datalist id="dawah-folder-datalist"></datalist>
                             </div>
                             <div>
                                 <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Category / Language / Venue</label>
                                 <input id="dwb-meta" type="text" required placeholder="e.g. YouTube Bayan • தமிழ் / Sinhala / Masjid" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Big / Full Title (பெரிய தலைப்பு)</label>
+                            <input id="dwb-title" type="text" required placeholder="e.g. விரிவான பெரிய தலைப்பு இங்கு எழுதவும்" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1188,9 +1156,8 @@
     <!-- HD Lightbox & Flexible Video / Shorts / Full Article Modal -->
     <div id="lightbox-modal" style="display:none;" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="closeLightbox()">
         <div id="lb-dialog" class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-400 flex flex-col my-auto transition-all duration-300" onclick="event.stopPropagation()">
-            <!-- Top Bar: Controls Only (No Title/Text above Video) -->
-            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950 text-white border-b border-white/10">
-                <span class="text-[11px] font-cinzel font-extrabold tracking-wider text-amber-400">IRSHADI HUB</span>
+            <div class="flex items-center justify-between px-5 py-3 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-b border-white/10">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Irshadi Hub Viewer</span>
                 <div class="flex items-center gap-2 shrink-0">
                     <button id="lb-aspect-toggle" type="button" onclick="toggleLightboxAspect()" style="display:none;" title="Switch Landscape / Shorts View" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-extrabold cursor-pointer">
                         <i class="fa-solid fa-expand mr-1"></i><span id="lb-aspect-label">Shorts / Wide</span>
@@ -1199,7 +1166,7 @@
                 </div>
             </div>
 
-            <!-- Flexible YouTube Video / Shorts Container -->
+            <!-- Flexible YouTube Video / Shorts Container (Top) -->
             <div id="lb-video-wrap" style="display:none;" class="bg-black w-full flex items-center justify-center">
                 <div id="lb-video-ratio" class="w-full aspect-video max-h-[75vh] transition-all duration-300">
                     <iframe id="lb-video-frame" src="" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -1211,15 +1178,15 @@
                 <img id="lb-img" src="" alt="" class="w-full max-h-[62vh] object-contain">
             </div>
 
-            <!-- Bottom Section: Title, Date, Duration & All Text Below Video -->
-            <div class="p-5 sm:p-6 bg-white border-t border-slate-100 space-y-3 max-h-[45vh] overflow-y-auto">
-                <div>
+            <!-- Below Video/Media: Title, Date, Badges & All Text -->
+            <div class="p-5 sm:p-6 bg-white border-t-2 border-slate-100 space-y-4 max-h-[48vh] overflow-y-auto">
+                <div class="space-y-1.5 border-b border-slate-100 pb-3">
                     <span id="lb-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 block"></span>
-                    <h3 id="lb-title" class="font-extrabold text-base sm:text-xl text-slate-900 leading-snug mt-0.5"></h3>
-                    <div id="lb-meta-badges" style="display:none;" class="flex flex-wrap items-center gap-2 mt-2"></div>
+                    <h3 id="lb-title" class="font-extrabold text-base sm:text-xl text-slate-950 leading-snug block"></h3>
+                    <div id="lb-meta-badges" style="display:none;" class="flex flex-wrap items-center gap-2 pt-1"></div>
                 </div>
-                <p id="lb-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body pt-1"></p>
-                <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <p id="lb-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body"></p>
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
                     <button id="lb-dl-og-btn" type="button" style="display:none;" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold cursor-pointer">
                         <i class="fa-solid fa-file-code mr-1"></i>Download Share Page
                     </button>
@@ -1294,8 +1261,8 @@
         const STORAGE_BUCKET = 'completed-works';
 
         const WHATSAPP_NUMBER = '94741764088';
-        const ADMIN_USERNAME = '@Noushad';
-        const ADMIN_PASS = ['Noushad', '2614'].join('');
+        const ADMIN_EMAIL = 'moulaviushanmohammadnowshar@gmail.com';
+        const ADMIN_PASS = ['Irshadi', '4088'].join('');
         const SITE_NAME = 'Irshadi Hub';
         const DEFAULT_BASE_URL = 'https://irshadihub.github.io/com/';
         const DEFAULT_HERO_IMG = 'My Pic.jpeg';
@@ -1439,6 +1406,11 @@
         let activeWorkFilter = 'All';
         let activeDawahFilter = 'All';
         let activeDawahFolder = 'All';
+
+        function setDawahFolder(folderName) {
+            activeDawahFolder = folderName || 'All';
+            renderRecentBayans();
+        }
 
         try { document.getElementById('footer-year').textContent = new Date().getFullYear(); } catch (_) {}
 
@@ -2643,61 +2615,53 @@
             renderDigitalWorks();
         });
 
-        function getFeedbackBadgeMeta(rawIconVal) {
-            const val = String(rawIconVal || 'fa-award|blue');
-            const [iconCls, colorKey] = val.includes('|') ? val.split('|') : [val, 'blue'];
-            const themes = {
-                blue: { bg: 'from-blue-500 to-indigo-600', card: 'from-white to-blue-50/60 border-blue-200', pill: 'bg-blue-100 text-blue-800', iconBg: 'bg-blue-100 text-blue-700' },
-                emerald: { bg: 'from-emerald-500 to-teal-600', card: 'from-white to-emerald-50/60 border-emerald-200', pill: 'bg-emerald-100 text-emerald-800', iconBg: 'bg-emerald-100 text-emerald-700' },
-                rose: { bg: 'from-rose-500 to-pink-600', card: 'from-white to-rose-50/60 border-rose-200', pill: 'bg-rose-100 text-rose-800', iconBg: 'bg-rose-100 text-rose-700' },
-                amber: { bg: 'from-amber-500 to-orange-600', card: 'from-white to-amber-50/60 border-amber-200', pill: 'bg-amber-100 text-amber-800', iconBg: 'bg-amber-100 text-amber-700' },
-                indigo: { bg: 'from-indigo-500 to-purple-600', card: 'from-white to-indigo-50/60 border-indigo-200', pill: 'bg-indigo-100 text-indigo-800', iconBg: 'bg-indigo-100 text-indigo-700' },
-                cyan: { bg: 'from-cyan-500 to-blue-600', card: 'from-white to-cyan-50/60 border-cyan-200', pill: 'bg-cyan-100 text-cyan-800', iconBg: 'bg-cyan-100 text-cyan-700' }
-            };
-            return { iconCls: iconCls || 'fa-award', theme: themes[colorKey] || themes.blue };
-        }
-
         function renderDigitalFeedbacks() {
             const list = safeGet(KEYS.feedbacks, []);
             document.getElementById('digital-feedback-grid').innerHTML = list.length ? list.map(fb => {
-                const { iconCls, theme } = getFeedbackBadgeMeta(fb.icon_badge);
-                const starsCount = Number(fb.rating) || 5;
-                const starsHtml = Array.from({ length: 5 }, (_, idx) =>
-                    `<i class="fa-solid fa-star ${idx < starsCount ? 'text-amber-400' : 'text-slate-200'}"></i>`
-                ).join('');
+                const iconClass = fb.icon || 'fa-quote-left';
+                const stars = '★'.repeat(Number(fb.rating) || 5);
                 return `
-                <article onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="bg-gradient-to-br ${theme.card} rounded-3xl border-2 p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition flex flex-col justify-between cursor-pointer relative overflow-hidden">
-                    <i class="fa-solid fa-quote-right absolute top-4 right-5 text-4xl text-slate-200/70 pointer-events-none"></i>
+                <article class="bg-gradient-to-br from-white via-blue-50/30 to-indigo-50/40 rounded-2xl border-2 border-blue-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${theme.bg} text-white flex items-center justify-center text-xl shadow-md shrink-0">
-                                <i class="fa-solid ${escapeAttr(iconCls)}"></i>
+                        ${fb.image_url ? `<img src="${escapeAttr(fb.image_url)}" alt="${escapeAttr(fb.client_name)}" onclick="openItemByRef('feedback', '${escapeAttr(fb.id)}')" class="w-full h-44 object-cover bg-slate-900 cursor-pointer">` : ''}
+                        <div class="p-5">
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center text-base shadow shrink-0">
+                                        <i class="fa-solid ${escapeAttr(iconClass)}"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-extrabold text-base text-blue-950 truncate">${escapeHtml(fb.client_name)}</h3>
+                                        <span class="text-xs font-bold text-amber-500 block">${stars}</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold shrink-0">
+                                    <i class="fa-solid fa-shield-check mr-1"></i>Feedback
+                                </span>
                             </div>
-                            <div class="min-w-0">
-                                <h3 class="font-extrabold text-base text-slate-900 truncate">${escapeHtml(fb.client_name)}</h3>
-                                ${fb.service_tag ? `<span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full ${theme.pill} text-[10px] font-extrabold">${escapeHtml(fb.service_tag)}</span>` : `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-circle-check"></i> Verified Client</span>`}
-                            </div>
+                            ${fb.comment ? `
+                                <div class="p-3.5 rounded-2xl bg-white border border-blue-100 shadow-inner">
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body"><i class="fa-solid fa-quote-left text-blue-400 mr-1.5 text-xs"></i>${escapeHtml(fb.comment)}</p>
+                                </div>
+                            ` : ''}
+                            ${shareRowHtml('feedback', fb.id, fb.client_name)}
                         </div>
-                        <div class="flex items-center gap-1 text-xs mb-3">${starsHtml}</div>
-                        ${fb.comment ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed long-post-body bg-white/80 p-3.5 rounded-2xl border border-slate-100">“${escapeHtml(fb.comment)}”</p>` : ''}
-                    </div>
-                    <div>
-                        ${shareRowHtml('feedback', fb.id, fb.client_name)}
                     </div>
                 </article>
                 `;
-            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No customer feedbacks added yet.</p>`;
+            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No customer feedback added yet.</p>`;
 
             document.getElementById('adm-fb-list').innerHTML = list.length ? list.map(fb => {
-                const { iconCls, theme } = getFeedbackBadgeMeta(fb.icon_badge);
+                const iconClass = fb.icon || 'fa-quote-left';
                 return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-xl ${theme.iconBg} flex items-center justify-center text-base shrink-0">
-                            <i class="fa-solid ${escapeAttr(iconCls)}"></i>
-                        </div>
+                        ${fb.image_url
+                            ? `<img src="${escapeAttr(fb.image_url)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">`
+                            : `<div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid ${escapeAttr(iconClass)}"></i></div>`
+                        }
                         <div class="min-w-0">
-                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)} <span class="text-amber-500">(${Number(fb.rating) || 5}★)</span></p>
+                            <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(fb.client_name)}</p>
                             <p class="text-[11px] text-slate-500 truncate">${escapeHtml(fb.comment || '')}</p>
                         </div>
                     </div>
@@ -2717,9 +2681,8 @@
             if (!fb) return;
             document.getElementById('edit-dfb-id').value = fb.id;
             document.getElementById('dfb-name').value = fb.client_name || '';
-            document.getElementById('dfb-icon').value = fb.icon_badge || 'fa-award|blue';
             document.getElementById('dfb-rating').value = String(fb.rating || 5);
-            document.getElementById('dfb-service').value = fb.service_tag || '';
+            if (document.getElementById('dfb-icon')) document.getElementById('dfb-icon').value = fb.icon || 'fa-quote-left';
             document.getElementById('dfb-comment').value = fb.comment || '';
             document.getElementById('dfb-form-heading').textContent = 'Edit Customer Feedback';
             document.getElementById('dfb-submit-btn').textContent = 'Save Feedback Changes';
@@ -2730,7 +2693,7 @@
         function resetFeedbackForm() {
             document.getElementById('adm-fb-form').reset();
             document.getElementById('edit-dfb-id').value = '';
-            document.getElementById('dfb-form-heading').textContent = 'Add Customer Feedback (Text & Beautiful Icon Badge)';
+            document.getElementById('dfb-form-heading').textContent = 'Upload Customer Feedback (Text + Icon / Optional Image)';
             document.getElementById('dfb-submit-btn').textContent = 'Publish Customer Feedback';
             document.getElementById('dfb-cancel-btn').style.display = 'none';
         }
@@ -2739,21 +2702,28 @@
             e.preventDefault();
             if (!isAdminLoggedIn) return;
             const editId = document.getElementById('edit-dfb-id').value;
+            const file = document.getElementById('dfb-image-file').files[0];
+            const commentText = document.getElementById('dfb-comment').value.trim();
+            if (!editId && !file && !commentText) {
+                showToast('Please type feedback text or select an image!');
+                return;
+            }
+            const imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'feedbacks') : '';
             const payload = {
                 client_name: document.getElementById('dfb-name').value.trim(),
-                icon_badge: document.getElementById('dfb-icon').value,
                 rating: parseInt(document.getElementById('dfb-rating').value, 10) || 5,
-                service_tag: document.getElementById('dfb-service').value.trim(),
-                comment: document.getElementById('dfb-comment').value.trim(),
-                image_url: ''
+                icon: document.getElementById('dfb-icon')?.value || 'fa-quote-left',
+                comment: commentText
             };
             if (editId) {
+                if (imgUrl) payload.image_url = imgUrl;
                 await updateRowInCloud('ih_digital_feedbacks', KEYS.feedbacks, editId, payload);
                 showToast('Customer feedback updated!');
             } else {
                 await insertRowToCloud('ih_digital_feedbacks', KEYS.feedbacks, {
                     id: 'dfb_' + Date.now(),
-                    ...payload
+                    ...payload,
+                    image_url: imgUrl
                 });
                 showToast('Customer feedback published & saved!');
             }
@@ -2935,11 +2905,6 @@
         });
 
         /* --- Da'wah YouTube Video + Photo + Long Islamic Posts --- */
-        function setDawahFolder(folderName) {
-            activeDawahFolder = folderName || 'All';
-            renderRecentBayans();
-        }
-
         function setDawahFilter(filterType) {
             activeDawahFilter = filterType;
             document.querySelectorAll('.dw-filter-btn').forEach(btn => {
@@ -2958,156 +2923,29 @@
             return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
         }
 
-        function buildDawahCardHtml(b, sourcePage = 'dawah') {
-            const ytId = extractYouTubeId(b.youtube_url);
-            const isShort = isYouTubeShortUrl(b.youtube_url);
-            const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
-            const fullText = String(b.description || '');
-            const isLong = fullText.length > 210 || fullText.split('\n').length > 4;
-            const previewText = isLong ? fullText.slice(0, 210).trim() + '...' : fullText;
-            const displayDate = formatDisplayDate(b.upload_date || (b.created_at ? b.created_at.slice(0, 10) : ''));
-            const durationTxt = String(b.duration || '').trim();
-            const folderName = String(b.folder_name || '').trim();
-
-            return `
-            <article class="bg-white rounded-2xl border border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-                <div>
-                    ${thumb ? `
-                        <div onclick="recordHistory('Da\'wah: ${escapeAttr(b.title)}', '${sourcePage}'); openItemByRef('bayan', '${escapeAttr(b.id)}')" class="relative w-full aspect-[1200/628] bg-slate-900 cursor-pointer group overflow-hidden">
-                            <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            ${ytId ? `
-                                <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
-                                    <span class="w-14 h-14 rounded-full ${isShort ? 'bg-pink-600' : 'bg-red-600'} text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
-                                        <i class="fa-solid fa-play ml-0.5"></i>
-                                    </span>
-                                </div>
-                            ` : ''}
-                        </div>
-                    ` : ''}
-                    <!-- Video Title, Date, Duration & All Text Below Media -->
-                    <div class="p-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-extrabold text-emerald-700">${escapeHtml(b.meta)}</span>
-                            <div class="flex items-center gap-1.5">
-                                ${folderName ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold"><i class="fa-solid fa-folder mr-1"></i>${escapeHtml(folderName)}</span>` : ''}
-                                ${ytId
-                                    ? (isShort
-                                        ? `<span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-extrabold"><i class="fa-solid fa-bolt mr-1"></i>Shorts</span>`
-                                        : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold"><i class="fa-brands fa-youtube mr-1"></i>Video</span>`)
-                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Post</span>`
-                                }
-                            </div>
-                        </div>
-                        <h3 onclick="recordHistory('Da\'wah: ${escapeAttr(b.title)}', '${sourcePage}'); openItemByRef('bayan', '${escapeAttr(b.id)}')" class="font-extrabold text-base text-emerald-950 hover:text-emerald-700 cursor-pointer">${escapeHtml(b.title)}</h3>
-                        ${(displayDate || durationTxt) ? `
-                            <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] font-semibold text-slate-500">
-                                ${displayDate ? `<span><i class="fa-regular fa-calendar mr-1 text-emerald-600"></i>${escapeHtml(displayDate)}</span>` : ''}
-                                ${durationTxt ? `<span><i class="fa-regular fa-clock mr-1 text-amber-600"></i>${escapeHtml(durationTxt)}</span>` : ''}
-                            </div>
-                        ` : ''}
-                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>
-                        <button type="button" onclick="recordHistory('Da\'wah: ${escapeAttr(b.title)}', '${sourcePage}'); openItemByRef('bayan', '${escapeAttr(b.id)}')" class="mt-2.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer">
-                            <span>${ytId ? (isShort ? 'Watch Short &amp; Read Details' : 'Watch Video &amp; Read Details') : 'Read Full Islamic Post'}</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </button>
-                        ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
-                    </div>
-                </div>
-            </article>
-            `;
-        }
-
-        function renderHomeDawahReleases() {
-            const allList = safeGet(KEYS.bayans, []);
-            const badge = document.getElementById('home-dawah-count-badge');
-            const grid = document.getElementById('home-dawah-releases-grid');
-            if (badge) badge.textContent = `${allList.length} Da'wah Releases`;
-            if (!grid) return;
-            const latest = allList.slice(0, 6);
-            grid.innerHTML = latest.length
-                ? latest.map(b => buildDawahCardHtml(b, 'home')).join('')
-                : `<p class="text-xs text-slate-500 col-span-full">No Irshadi Da'wah releases posted yet.</p>`;
-        }
-
         function renderRecentBayans() {
             const allList = safeGet(KEYS.bayans, []);
-            renderHomeDawahReleases();
-
-            // Build Folders grouped by folder_name
-            const folderMap = new Map();
-            allList.forEach(b => {
-                const fname = String(b.folder_name || '').trim() || 'General Da'wah';
-                if (!folderMap.has(fname)) folderMap.set(fname, []);
-                folderMap.get(fname).push(b);
-            });
-
-            const folderNames = Array.from(folderMap.keys());
-            const datalist = document.getElementById('dwb-folder-suggestions');
-            if (datalist) {
-                datalist.innerHTML = folderNames
-                    .filter(fn => fn !== 'General Da'wah')
-                    .map(fn => `<option value="${escapeAttr(fn)}">`)
-                    .join('');
+            const folders = Array.from(new Set(allList.map(b => String(b.folder || '').trim()).filter(Boolean)));
+            const dlEl = document.getElementById('dawah-folder-datalist');
+            if (dlEl) {
+                dlEl.innerHTML = folders.map(fn => `<option value="${escapeAttr(fn)}"></option>`).join('');
             }
-
-            if (activeDawahFolder !== 'All' && !folderMap.has(activeDawahFolder)) {
-                activeDawahFolder = 'All';
-            }
-
-            const foldersGrid = document.getElementById('dawah-folders-grid');
-            const backBtn = document.getElementById('dawah-folder-back-btn');
-            const folderLabelEl = document.getElementById('dawah-active-folder-label');
-            const folderHeadingEl = document.getElementById('dawah-active-folder-heading');
-
-            if (backBtn) backBtn.style.display = activeDawahFolder !== 'All' ? 'inline-flex' : 'none';
-            if (folderLabelEl) {
-                folderLabelEl.textContent = activeDawahFolder !== 'All'
-                    ? `Folder • ${activeDawahFolder}`
-                    : 'YouTube Videos, Photos & Long Islamic Posts';
-            }
-            if (folderHeadingEl) {
-                folderHeadingEl.textContent = activeDawahFolder !== 'All'
-                    ? `📁 ${activeDawahFolder}`
-                    : 'Recent Bayans, Videos & Islamic Articles';
-            }
-
-            if (foldersGrid) {
-                if (!folderNames.length) {
-                    foldersGrid.innerHTML = `<p class="text-xs text-slate-500 col-span-full">No folders created yet.</p>`;
-                } else {
-                    const allCard = `
-                        <button type="button" onclick="setDawahFolder('All')" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer flex items-center gap-3.5 ${activeDawahFolder === 'All' ? 'bg-emerald-700 text-white border-emerald-700 shadow-md' : 'bg-white hover:bg-emerald-50 text-emerald-950 border-emerald-200'}">
-                            <div class="w-11 h-11 rounded-xl ${activeDawahFolder === 'All' ? 'bg-white/20 text-amber-300' : 'bg-emerald-100 text-emerald-700'} flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-layer-group"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="font-extrabold text-sm truncate">All Folders</p>
-                                <span class="text-[11px] font-bold ${activeDawahFolder === 'All' ? 'text-emerald-100' : 'text-slate-500'}">${allList.length} Items Total</span>
-                            </div>
-                        </button>
-                    `;
-                    const folderCards = folderNames.map(fname => {
-                        const count = folderMap.get(fname).length;
-                        const isSel = activeDawahFolder === fname;
-                        return `
-                            <button type="button" onclick="setDawahFolder('${escapeAttr(fname)}')" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer flex items-center gap-3.5 ${isSel ? 'bg-emerald-700 text-white border-emerald-700 shadow-md' : 'bg-white hover:bg-emerald-50 text-emerald-950 border-emerald-200'}">
-                                <div class="w-11 h-11 rounded-xl ${isSel ? 'bg-white/20 text-amber-300' : 'bg-amber-100 text-amber-700'} flex items-center justify-center text-lg shrink-0">
-                                    <i class="fa-solid ${isSel ? 'fa-folder-open' : 'fa-folder'}"></i>
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="font-extrabold text-sm truncate">${escapeHtml(fname)}</p>
-                                    <span class="text-[11px] font-bold ${isSel ? 'text-emerald-100' : 'text-slate-500'}">${count} ${count === 1 ? 'Item' : 'Items'}</span>
-                                </div>
-                            </button>
-                        `;
+            const folderFilterEl = document.getElementById('dawah-folder-filters');
+            if (folderFilterEl) {
+                if (folders.length) {
+                    const folderTabs = ['All', ...folders];
+                    folderFilterEl.innerHTML = folderTabs.map(fn => {
+                        const isAct = activeDawahFolder === fn;
+                        const label = fn === 'All' ? '📁 All Folders' : `📁 ${fn}`;
+                        return `<button type="button" onclick="setDawahFolder('${escapeAttr(fn)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${isAct ? 'bg-emerald-900 text-amber-300 shadow' : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'}">${escapeHtml(label)}</button>`;
                     }).join('');
-                    foldersGrid.innerHTML = allCard + folderCards;
+                } else {
+                    folderFilterEl.innerHTML = '';
                 }
             }
 
             const filtered = allList.filter(b => {
-                const fname = String(b.folder_name || '').trim() || 'General Da'wah';
-                if (activeDawahFolder !== 'All' && fname !== activeDawahFolder) return false;
+                if (activeDawahFolder !== 'All' && String(b.folder || '').trim() !== activeDawahFolder) return false;
                 const hasYt = Boolean(extractYouTubeId(b.youtube_url));
                 const isShort = isYouTubeShortUrl(b.youtube_url);
                 if (activeDawahFilter === 'Video') return hasYt && !isShort;
@@ -3116,21 +2954,77 @@
                 return true;
             });
 
-            document.getElementById('dawah-recent-bayans-grid').innerHTML = filtered.length
-                ? filtered.map(b => buildDawahCardHtml(b, 'dawah')).join('')
-                : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos, shorts or posts in this folder yet.</p>`;
+            document.getElementById('dawah-recent-bayans-grid').innerHTML = filtered.length ? filtered.map(b => {
+                const ytId = extractYouTubeId(b.youtube_url);
+                const isShort = isYouTubeShortUrl(b.youtube_url);
+                const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
+                const fullText = String(b.description || '');
+                const isLong = fullText.length > 210 || fullText.split('\n').length > 4;
+                const previewText = isLong ? fullText.slice(0, 210).trim() + '...' : fullText;
+                const displayDate = formatDisplayDate(b.upload_date || (b.created_at ? b.created_at.slice(0, 10) : ''));
+                const durationTxt = String(b.duration || '').trim();
+                const folderName = String(b.folder || '').trim();
+
+                return `
+                <article class="bg-white rounded-2xl border border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        ${thumb ? `
+                            <div onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="relative w-full aspect-[1200/628] bg-slate-900 cursor-pointer group overflow-hidden">
+                                <img src="${escapeAttr(thumb)}" alt="${escapeAttr(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                ${ytId ? `
+                                    <div class="absolute inset-0 bg-black/25 flex items-center justify-center">
+                                        <span class="w-14 h-14 rounded-full ${isShort ? 'bg-pink-600' : 'bg-red-600'} text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition">
+                                            <i class="fa-solid fa-play ml-0.5"></i>
+                                        </span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                        <div class="p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <span class="text-[11px] font-extrabold text-emerald-700">${escapeHtml(b.meta)}</span>
+                                ${ytId
+                                    ? (isShort
+                                        ? `<span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-extrabold"><i class="fa-solid fa-bolt mr-1"></i>Short</span>`
+                                        : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold"><i class="fa-brands fa-youtube mr-1"></i>Video</span>`)
+                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Post</span>`
+                                }
+                            </div>
+                            ${folderName ? `
+                                <div class="mb-1.5">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold">
+                                        <i class="fa-solid fa-folder-open text-amber-600"></i>${escapeHtml(folderName)}
+                                    </span>
+                                </div>
+                            ` : ''}
+                            <h3 class="font-extrabold text-base sm:text-lg text-emerald-950 leading-snug">${escapeHtml(b.title)}</h3>
+                            ${(displayDate || durationTxt) ? `
+                                <div class="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] font-semibold text-slate-500">
+                                    ${displayDate ? `<span><i class="fa-regular fa-calendar mr-1 text-emerald-600"></i>${escapeHtml(displayDate)}</span>` : ''}
+                                    ${durationTxt ? `<span><i class="fa-regular fa-clock mr-1 text-amber-600"></i>${escapeHtml(durationTxt)}</span>` : ''}
+                                </div>
+                            ` : ''}
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed long-post-body">${escapeHtml(previewText)}</p>
+                            <button type="button" onclick="openItemByRef('bayan', '${escapeAttr(b.id)}')" class="mt-2.5 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1 cursor-pointer">
+                                <span>${ytId ? (isShort ? 'Watch Short &amp; Read Details' : 'Watch Video &amp; Read Details') : 'Read Full Islamic Post'}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </button>
+                            ${shareRowHtml('bayan', b.id, b.title, b.youtube_url || '')}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Da'wah videos, shorts or posts added yet.</p>`;
 
             document.getElementById('adm-bayans-list').innerHTML = allList.map(b => {
                 const ytId = extractYouTubeId(b.youtube_url);
                 const thumb = b.image_url || (ytId ? getYouTubeThumbUrl(b.youtube_url) : '');
                 const displayDate = formatDisplayDate(b.upload_date || '');
-                const folderName = String(b.folder_name || '').trim();
                 return `
                 <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         ${thumb ? `<img src="${escapeAttr(thumb)}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0">` : `<div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open"></i></div>`}
                         <div class="min-w-0">
-                            ${folderName ? `<span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold mb-0.5"><i class="fa-solid fa-folder mr-1"></i>${escapeHtml(folderName)}</span>` : ''}
                             <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(b.title)}</p>
                             <p class="text-[11px] text-emerald-700 truncate">${ytId ? (isYouTubeShortUrl(b.youtube_url) ? 'Short • ' : 'Video • ') : ''}${escapeHtml(b.meta)}${displayDate ? ' • ' + escapeHtml(displayDate) : ''}${b.duration ? ' (' + escapeHtml(b.duration) + ')' : ''}</p>
                         </div>
@@ -3150,7 +3044,7 @@
             const b = safeGet(KEYS.bayans, []).find(i => String(i.id) === String(id));
             if (!b) return;
             document.getElementById('edit-dwb-id').value = b.id;
-            document.getElementById('dwb-folder').value = b.folder_name || '';
+            if (document.getElementById('dwb-folder')) document.getElementById('dwb-folder').value = b.folder || '';
             document.getElementById('dwb-title').value = b.title || '';
             document.getElementById('dwb-meta').value = b.meta || '';
             document.getElementById('dwb-youtube-url').value = b.youtube_url || '';
@@ -3167,7 +3061,6 @@
         function resetBayanForm() {
             document.getElementById('adm-bayan-form').reset();
             document.getElementById('edit-dwb-id').value = '';
-            document.getElementById('dwb-folder').value = '';
             document.getElementById('dwb-upload-date').value = new Date().toISOString().slice(0, 10);
             document.getElementById('dwb-form-heading').textContent = 'Upload Da\'wah YouTube Video / Short, Photo & Long Islamic Post';
             document.getElementById('dwb-submit-btn').textContent = 'Publish Da\'wah Post / Video';
@@ -3266,8 +3159,9 @@
             }
 
             const uploadDateVal = document.getElementById('dwb-upload-date').value || new Date().toISOString().slice(0, 10);
+            const folderVal = document.getElementById('dwb-folder')?.value?.trim() || '';
             const payload = {
-                folder_name: document.getElementById('dwb-folder').value.trim(),
+                folder: folderVal,
                 title: document.getElementById('dwb-title').value.trim(),
                 meta: document.getElementById('dwb-meta').value.trim(),
                 youtube_url: ytRawUrl,
@@ -3615,14 +3509,17 @@
             if (isAdminLoggedIn) renderSharePagesManager();
         }
 
+        const ADMIN_USER = '@Noushad';
+        const ADMIN_SECRET = 'Noushad2614';
+
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const username = document.getElementById('admin-username').value.trim();
+            const user = document.getElementById('admin-username').value.trim();
             const pass = document.getElementById('admin-password').value;
             const errEl = document.getElementById('admin-login-err');
             errEl.style.display = 'none';
-            if (username.toLowerCase() !== ADMIN_USERNAME.toLowerCase() || pass !== ADMIN_PASS) {
-                errEl.textContent = 'Invalid username or password. Please enter @Noushad and your password.';
+            if (user.toLowerCase() !== ADMIN_USER.toLowerCase() || pass !== ADMIN_SECRET) {
+                errEl.textContent = 'Invalid username or password.';
                 errEl.style.display = 'block';
                 return;
             }
