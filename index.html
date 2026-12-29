@@ -520,6 +520,18 @@
                 <div id="dawah-recent-bayans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
 
+            <!-- Islamic Quotes & Imam Statements (Client Appreciation Card Style) -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block">Islamic Reflections &amp; Wisdom</span>
+                        <h2 class="text-2xl font-extrabold text-emerald-950">Islamic Quotes &amp; Imam Statements</h2>
+                    </div>
+                    <span id="dawah-quotes-count-badge" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">0 Quotes</span>
+                </div>
+                <div id="dawah-quotes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-3xl border border-emerald-200 shadow-sm">
                     <h2 class="text-2xl font-extrabold text-emerald-950 mb-4">Featured Da'wah Reflections</h2>
@@ -970,6 +982,53 @@
                     <div id="adm-bayans-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
                 </div>
 
+                <!-- ISLAMIC QUOTES & IMAM STATEMENTS ADMIN FORM -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-5">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold uppercase">Unlimited Islamic Quotes</span>
+                        <h2 id="dwq-form-heading" class="text-lg font-black text-emerald-950 mt-1">Add Islamic Quote / Imam Statement (Da'wah)</h2>
+                        <p class="text-xs text-slate-500">நல்ல இஸ்லாமியக் கருத்துக்கள் மற்றும் இமாம்களின் கூற்றுக்களை எத்தனை வேண்டுமானாலும் இங்கு பதிவிடலாம்.</p>
+                    </div>
+                    <form id="adm-quote-form" class="space-y-4">
+                        <input type="hidden" id="edit-dwq-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Imam / Scholar / Source Name</label>
+                                <input id="dwq-author" type="text" required placeholder="e.g. இமாம் ஷாஃபிஈ (ரஹ்)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Language (மொழி)</label>
+                                <select id="dwq-lang" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                    <option value="ta">தமிழ் (Tamil)</option>
+                                    <option value="si">සිංහල (Sinhala)</option>
+                                    <option value="en">English</option>
+                                    <option value="ar">العربية (Arabic)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Card Icon Style</label>
+                                <select id="dwq-icon" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm">
+                                    <option value="fa-quote-left">❝ Quote Badge</option>
+                                    <option value="fa-mosque">🕌 Mosque</option>
+                                    <option value="fa-book-quran">📖 Qur'an / Hadith</option>
+                                    <option value="fa-star-and-crescent">☪ Crescent</option>
+                                    <option value="fa-feather-pointed">✒ Scholar Wisdom</option>
+                                    <option value="fa-heart">💚 Heart Reminder</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Quote / Statement Text (கருத்தை டைப் செய்யவும்)</label>
+                            <textarea id="dwq-text" rows="4" required placeholder="இஸ்லாமியக் கருத்து அல்லது இமாமின் கூற்றை இங்கே எழுதவும்..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-emerald-50/30 text-sm leading-relaxed"></textarea>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="dwq-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">Publish Islamic Quote</button>
+                            <button id="dwq-cancel-btn" type="button" onclick="resetQuoteForm()" style="display:none;" class="px-4 py-3 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer">Cancel Edit</button>
+                        </div>
+                    </form>
+                    <div id="adm-quotes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
+                </div>
+
                 <!-- EDITABLE IRSHADI DA'WAH ISLAMIC TEXTS (REMINDER, ARTICLES, SHORT REMINDERS, Q&A) -->
                 <div class="bg-white p-6 sm:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1291,6 +1350,7 @@
             bayans: 'ih_v6_dawah_bayans',
             files: 'ih_v6_site_files',
             dawahCustomTexts: 'ih_v6_dawah_custom_texts',
+            dawahQuotes: 'ih_v6_dawah_quotes',
             visitors: 'ih_v6_visitors',
             history: 'ih_v6_history',
             adminAuth: 'ih_v6_admin_auth'
@@ -1672,6 +1732,16 @@
                     imageUrl: resolveAbsoluteImageUrl(item.image_url),
                     youtubeUrl: ''
                 };
+            } else if (type === 'quote') {
+                item = safeGet(KEYS.dawahQuotes, []).find(q => String(q.id) === String(id));
+                if (item) return {
+                    type, id,
+                    section: 'Irshadi Da\'wah • Islamic Quote',
+                    title: item.author || 'Islamic Quote',
+                    description: item.text || 'Islamic Quote & Imam Statement at Irshadi Hub',
+                    imageUrl: resolveAbsoluteImageUrl(''),
+                    youtubeUrl: ''
+                };
             } else if (type === 'bayan') {
                 item = safeGet(KEYS.bayans, []).find(b => String(b.id) === String(id));
                 if (item) return {
@@ -2040,6 +2110,7 @@
                         if (row.id === KEYS.heroProfile && row.data) safeSet(KEYS.heroProfile, row.data);
                         if (row.id === KEYS.pageCustom && row.data) safeSet(KEYS.pageCustom, row.data);
                         if (row.id === KEYS.dawahCustomTexts && row.data) safeSet(KEYS.dawahCustomTexts, row.data);
+                        if (row.id === KEYS.dawahQuotes && Array.isArray(row.data)) safeSet(KEYS.dawahQuotes, row.data);
                         if (row.id === 'ih_v6_digital_feedbacks_backup' && Array.isArray(row.data)) {
                             backupFeedbacks = row.data;
                         }
@@ -2073,6 +2144,7 @@
                 renderDigitalFeedbacks();
                 renderTuitionData();
                 renderRecentBayans();
+                renderDawahQuotes();
                 setDawahLang(currentDawahLang);
                 renderSiteFiles();
                 renderSharePagesManager();
@@ -3434,6 +3506,14 @@
             } else if (type === 'institute') {
                 item = safeGet(KEYS.institutes, []).find(i => String(i.id) === String(id));
                 if (item) { tag = `Institute • ${item.location}`; title = item.name; desc = item.description; imgSrc = item.image_url || ''; }
+            } else if (type === 'quote') {
+                item = safeGet(KEYS.dawahQuotes, []).find(q => String(q.id) === String(id));
+                if (item) {
+                    tag = `Irshadi Da'wah • Islamic Quote`;
+                    title = item.author || 'Islamic Quote';
+                    desc = item.text || '';
+                    imgSrc = '';
+                }
             } else if (type === 'bayan') {
                 item = safeGet(KEYS.bayans, []).find(b => String(b.id) === String(id));
                 if (item) {
@@ -3576,7 +3656,7 @@
             if (type && id) {
                 if (type === 'work' || type === 'feedback') navigateTo('digital');
                 else if (type === 'class' || type === 'institute') navigateTo('tuition');
-                else if (type === 'bayan') navigateTo('dawah');
+                else if (type === 'bayan' || type === 'quote') navigateTo('dawah');
                 else navigateTo('home');
                 openItemByRef(type, id);
             }
@@ -3817,6 +3897,124 @@
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener');
         });
 
+        /* --- Irshadi Da'wah: Islamic Quotes & Imam Statements --- */
+        function renderDawahQuotes() {
+            const list = safeGet(KEYS.dawahQuotes, []);
+            const badge = document.getElementById('dawah-quotes-count-badge');
+            if (badge) badge.textContent = `${list.length} Quotes`;
+
+            const grid = document.getElementById('dawah-quotes-grid');
+            if (grid) {
+                grid.innerHTML = list.length ? list.map(q => {
+                    const iconClass = q.icon || 'fa-quote-left';
+                    const isAr = q.lang === 'ar';
+                    const dirAttr = isAr ? 'dir="rtl"' : '';
+                    const fontCls = isAr ? 'font-amiri text-base sm:text-lg' : 'text-xs sm:text-sm';
+                    return `
+                    <article onclick="openItemByRef('quote', '${escapeAttr(q.id)}')" class="bg-gradient-to-br from-white via-emerald-50/30 to-teal-50/40 rounded-2xl border-2 border-emerald-200/80 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between cursor-pointer">
+                        <div class="p-5 flex flex-col h-full justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center text-base shadow shrink-0">
+                                            <i class="fa-solid ${escapeAttr(iconClass)}"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h3 class="font-extrabold text-sm sm:text-base text-emerald-950 truncate">${escapeHtml(q.author || 'Islamic Quote')}</h3>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Da'wah Wisdom</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ${dirAttr} class="p-4 rounded-2xl bg-white border border-emerald-100 shadow-inner">
+                                    <p class="${fontCls} text-slate-700 leading-relaxed long-post-body"><i class="fa-solid fa-quote-left text-emerald-500 mr-1.5 text-xs"></i>${escapeHtml(q.text)}</p>
+                                </div>
+                            </div>
+                            ${shareRowHtml('quote', q.id, q.author || 'Islamic Quote')}
+                        </div>
+                    </article>
+                    `;
+                }).join('') : `<p class="text-xs text-slate-500 col-span-full">No Islamic quotes added yet.</p>`;
+            }
+
+            const admList = document.getElementById('adm-quotes-list');
+            if (admList) {
+                admList.innerHTML = list.length ? list.map(q => `
+                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid ${escapeAttr(q.icon || 'fa-quote-left')}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-extrabold text-xs text-slate-900 truncate">${escapeHtml(q.author)}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(q.text)}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" onclick="editQuoteItem('${escapeAttr(q.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-950 text-xs font-bold cursor-pointer">Edit</button>
+                            <button type="button" onclick="deleteQuoteItem('${escapeAttr(q.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold cursor-pointer">Delete</button>
+                        </div>
+                    </div>
+                `).join('') : `<p class="text-xs text-slate-500">No quotes published yet.</p>`;
+            }
+        }
+
+        function editQuoteItem(id) {
+            const q = safeGet(KEYS.dawahQuotes, []).find(i => String(i.id) === String(id));
+            if (!q) return;
+            document.getElementById('edit-dwq-id').value = q.id;
+            document.getElementById('dwq-author').value = q.author || '';
+            document.getElementById('dwq-lang').value = q.lang || 'ta';
+            document.getElementById('dwq-icon').value = q.icon || 'fa-quote-left';
+            document.getElementById('dwq-text').value = q.text || '';
+            document.getElementById('dwq-form-heading').textContent = 'Edit Islamic Quote / Imam Statement';
+            document.getElementById('dwq-submit-btn').textContent = 'Save Quote Changes';
+            document.getElementById('dwq-cancel-btn').style.display = 'inline-block';
+            document.getElementById('adm-quote-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuoteForm() {
+            const form = document.getElementById('adm-quote-form');
+            if (form) form.reset();
+            document.getElementById('edit-dwq-id').value = '';
+            document.getElementById('dwq-form-heading').textContent = 'Add Islamic Quote / Imam Statement (Da\'wah)';
+            document.getElementById('dwq-submit-btn').textContent = 'Publish Islamic Quote';
+            document.getElementById('dwq-cancel-btn').style.display = 'none';
+        }
+
+        async function deleteQuoteItem(id) {
+            if (!isAdminLoggedIn) return;
+            const updated = safeGet(KEYS.dawahQuotes, []).filter(q => String(q.id) !== String(id));
+            await saveSettingToCloud(KEYS.dawahQuotes, updated);
+            renderDawahQuotes();
+            showToast('Islamic quote deleted!');
+        }
+
+        document.getElementById('adm-quote-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const editId = document.getElementById('edit-dwq-id').value;
+            const payload = {
+                author: document.getElementById('dwq-author').value.trim(),
+                lang: document.getElementById('dwq-lang').value,
+                icon: document.getElementById('dwq-icon').value || 'fa-quote-left',
+                text: document.getElementById('dwq-text').value.trim(),
+                created_at: new Date().toISOString()
+            };
+            const list = safeGet(KEYS.dawahQuotes, []);
+            if (editId) {
+                const idx = list.findIndex(i => String(i.id) === String(editId));
+                if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+                await saveSettingToCloud(KEYS.dawahQuotes, list);
+                showToast('Islamic quote updated & synced!');
+            } else {
+                list.unshift({ id: 'dwq_' + Date.now(), ...payload });
+                await saveSettingToCloud(KEYS.dawahQuotes, list);
+                showToast('Islamic quote published & synced to all devices!');
+            }
+            resetQuoteForm();
+            renderDawahQuotes();
+        });
+
         function escapeHtml(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         }
@@ -3846,6 +4044,7 @@
             renderDigitalFeedbacks();
             renderTuitionData();
             renderRecentBayans();
+            renderDawahQuotes();
             renderUpdates();
             renderHistory();
             renderSiteFiles();
