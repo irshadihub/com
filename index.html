@@ -62,25 +62,30 @@
         .long-post-body {
             white-space: pre-line;
         }
-        /* Permanent Fix: Future-la upload panra entha image-um cut aagama full-a kaatta */
-        #public-updates-grid img,
-        #digital-works-grid img,
-        #digital-feedback-grid img,
-        #tuition-classes-grid img,
-        #tuition-institutes-grid img,
-        #dawah-recent-bayans-grid img,
-        #lb-img {
-            object-fit: contain !important;
-            background-color: #f8fafc;
-        }
+        /* Card images stay normal (palaya maari object-cover); click panni paakum pothu (#lb-img) full image cut aagama alaga theriyum */
         #lb-dialog {
             max-height: 92vh !important;
             overflow-y: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
         }
         #lb-img-wrap {
-            max-height: 60vh;
-            overflow: hidden;
-            background-color: #0f172a;
+            background-color: #0f172a !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+        #lb-img {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 75vh !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 auto !important;
         }
     </style>
     <link rel="manifest" href="manifest.json">
@@ -1254,11 +1259,11 @@
 
             <!-- Image Container -->
             <div id="lb-img-wrap" class="bg-slate-950 flex items-center justify-center">
-                <img id="lb-img" src="" alt="" class="w-full max-h-[62vh] object-contain">
+                <img id="lb-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain mx-auto">
             </div>
 
             <!-- Below Video/Media: Title, Date, Badges & All Text -->
-            <div class="p-5 sm:p-6 bg-white border-t-2 border-slate-100 space-y-4 max-h-[48vh] overflow-y-auto">
+            <div class="p-5 sm:p-6 bg-white border-t-2 border-slate-100 space-y-4">
                 <div class="space-y-1.5 border-b border-slate-100 pb-3">
                     <span id="lb-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 block"></span>
                     <h3 id="lb-title" class="font-extrabold text-base sm:text-xl text-slate-950 leading-snug block"></h3>
