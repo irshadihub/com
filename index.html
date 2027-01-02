@@ -62,6 +62,26 @@
         .long-post-body {
             white-space: pre-line;
         }
+        /* Permanent Fix: Future-la upload panra entha image-um cut aagama full-a kaatta */
+        #public-updates-grid img,
+        #digital-works-grid img,
+        #digital-feedback-grid img,
+        #tuition-classes-grid img,
+        #tuition-institutes-grid img,
+        #dawah-recent-bayans-grid img,
+        #lb-img {
+            object-fit: contain !important;
+            background-color: #f8fafc;
+        }
+        #lb-dialog {
+            max-height: 92vh !important;
+            overflow-y: auto !important;
+        }
+        #lb-img-wrap {
+            max-height: 60vh;
+            overflow: hidden;
+            background-color: #0f172a;
+        }
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
@@ -2614,7 +2634,7 @@
             if (!isAdminLoggedIn) return;
             const editId = document.getElementById('edit-upd-id').value;
             const file = document.getElementById('upd-image-file').files[0];
-            const imageUrl = file ? await uploadOgReadyThumbnail(file, 'updates') : '';
+            const imageUrl = file ? await uploadImageToCloudOrDataUrl(file, 'updates', 1200, 0.85) : '';
             const payload = {
                 title: document.getElementById('upd-title').value.trim(),
                 category: document.getElementById('upd-category').value,
@@ -3297,7 +3317,7 @@
             const editId = document.getElementById('edit-dwb-id').value;
             const file = document.getElementById('dwb-image-file').files[0];
             const ytRawUrl = document.getElementById('dwb-youtube-url').value.trim();
-            let imgUrl = file ? await uploadOgReadyThumbnail(file, 'bayans') : '';
+            let imgUrl = file ? await uploadImageToCloudOrDataUrl(file, 'bayans', 1200, 0.85) : '';
 
             // If no custom image uploaded, auto-convert YouTube thumbnail to clean 1200x628 (stripping top/bottom black bars)
             if (!imgUrl && ytRawUrl) {
